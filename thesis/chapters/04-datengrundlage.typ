@@ -46,3 +46,11 @@ Auf eine Bereinigung wurde bewusst verzichtet, um die Robustheit gegenüber real
 == Stichprobe <sec:stichprobe>
 
 Es wurden 50 Artikel zufällig gezogen. Dabei wurde nur auf Artikel 9 und 16 verzichtet, da diese beiden Artikel als Beispiele für Few-Shot Prompts dienen sollen.
+
+// TODO Stichpunkte 4.4 (Stand 22.11.)
+// - genau genommen 80 Artikel gezogen (ref/sample.tsv), annotiert die ersten 50 (ref/annotated.txt)
+//   → entweder so offen schreiben (übrige 30 als Reserve) oder Satz oben so lassen; nicht verschweigen, falls im Repo sichtbar
+// - keine getrennte Testmenge: dieselben 50 Artikel für Pilotlauf, Fehleranalyse und Bewertung von Prompt v2
+//   → Einschränkung in @evaluation (7.1/7.5) benennen
+// - 10 der 50 Entwicklungsartikel ohne Ereignis in der Überschrift (Markierung B, Regel B aus @sec:definition)
+// - evtl.: Zusammensetzung der Stichprobe nach Artikeltyp neben @tab:artikeltypen stellen (zeigt, dass sie repräsentativ ist)

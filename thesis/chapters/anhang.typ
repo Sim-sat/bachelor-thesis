@@ -2,9 +2,16 @@
 
 = Prompts <anhang-prompts>
 
-// Vollständige Prompts, Beispielausgaben, zusätzliche Tabellen.
+// Prompt wird aus der Kopie von runs/2026-11-19_haiku_medium/meta.json gelesen (figures/prompt-v1.json).
+// {published}, {headline} und {body} werden pro Artikel ersetzt.
+// TODO: Pydantic-Schema einfügen oder auf @tab:schema verweisen; später Prompt v2 genauso.
 
-Text …
+#let meta-v1 = json("../figures/prompt-v1.json")
+#figure(
+  align(left, text(size: 8pt, raw(meta-v1.prompt, block: true))),
+  caption: [Prompt v1 (Pilotlauf, Modell #raw(meta-v1.model), effort #raw(meta-v1.effort))],
+  kind: raw,
+) <prompt-v1>
 
 = Skripte zur Datenanalyse <anhang-skripte>
 

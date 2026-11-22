@@ -18,6 +18,7 @@ Jedes Geschehen wird pro Artikel nur einmal erfasst, auch wenn es mehrfach erwä
 
 Subevents werden mit dem übergeordneten Geschehen zusammengefasst (z.~B. die Ankunft eines Staatsgasts zu Beginn eines Gipfels). Ebenso gehören unmittelbare Wirkungen zum Geschehen selbst („ein Raketenangriff zerstört fünf Häuser und tötet zehn Menschen“ ist ein Ereignis). Handeln allerdings andere Akteure, wird es als ein Ereignis erfasst, auch wenn es kausal zusammenhängt oder zeitgleich eintritt (z.~B. König Harald stirbt, Haakon wird König).
 Membership-Events werden einzeln betrachtet, wenn sie im Artikel einzeln genannt werden. Wahlen in 5 Ländern haben jeweils unterschiedliche Akteure, Abläufe und Ergebnisse. Werden sie nur aufgezählt ("zwei weitere Landtagswahlen") wird die Menge als ein Ereignis erfasst. Davon zu unterscheiden ist ein einzelnes Geschehen an mehreren Orten: Ein Taifun über vier Provinzen bleibt ein Ereignis, da es nur einen Taifun gibt.
+
 == Ereignisschema
 
 Aus der Definition folgt das Schema in @tab:schema, das Beispiel steht in @tab:schema-beispiel. Da alle Artikel Englisch sind, wird die Beschreibung ebenfalls auf Englisch erstellt um Übersetzungsfehler zu vermeiden. Außerdem sollte die Fähigkeit des #acr("LLM") Texte zu übersetzen, sollte nicht Bestandteil dieser Untersuchung sein.
@@ -98,4 +99,19 @@ Als Evaluation wird das Wikipedia-Portal "Current events" vom September 2026 ver
 // - Gewichtung: Gruppengröße vs. Jev vs. Claude
 // - Alle Extraktionsvarianten werden gegen dieselbe Referenzannotation ausgewertet
 // - Offen: konkrete Modelle und Prompt-Varianten festlegen (nach Prototyp)
+//
+// TODO Stichpunkte 5.5 (Stand 22.11.)
+// - Ausgangspunkt Prompt v1: Definition aus @sec:definition, keine Beispiele, Structured Output
+// - Prompt v1 wird zuerst in einem Pilotlauf auf den 50 annotierten Artikeln geprüft
+// - Prompt v2 wird in genau einem Schritt aus den Fehlerkategorien des Pilotlaufs abgeleitet (@evaluation);
+//   nur allgemeine Regeln, keine Anpassung an einzelne Artikel, kein weiteres Nachbessern (v3, v4 …), z. B.:
+//   - geplante Ereignisse auch mit grobem Datum ("next year") aufnehmen
+//   - beiläufig erwähnte Hintergrundereignisse aufnehmen
+//   - Äußerungen, Statistiken und Ereignisse mit nur bekanntem Meldedatum ausschließen
+//   - vage Zeitangaben nicht präziser machen als im Text
+//   - optional Few-Shot mit Artikel 9 und 16 (@sec:stichprobe)
+// - Einstellungen: Modell claude-haiku-5-5, effort medium; Temperatur nicht einstellbar (kurz begründen)
+// - zweistufiges Vorgehen: Varianten nur auf den annotierten Artikeln vergleichen,
+//   mit der besten Variante einmal alle 475 Artikel extrahieren → Grundlage für Gruppierung/Gewichtung
+// - Varianten für Gruppierung/Gewichtung bleiben wie in den Kommentaren oben
 
