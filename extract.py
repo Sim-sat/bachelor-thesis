@@ -63,10 +63,15 @@ class Events(BaseModel):
 
 
 EFFORT = "medium"
-RUN = pathlib.Path("runs") / f"{datetime.date.today()}_haiku_{EFFORT}"
-RUN.mkdir(parents=True, exist_ok=True)
+THINKING = {"type": "adaptive", "display": "summarized"}  # display ändert nur, was zurückkommt
+base = pathlib.Path("runs") / f"{datetime.date.today()}_haiku_{EFFORT}"
+RUN, i = base, 2
+while RUN.exists():  # mehrere Läufe am selben Tag: _2, _3, …
+    RUN, i = base.with_name(f"{base.name}_{i}"), i + 1
+RUN.mkdir(parents=True)
 (RUN / "meta.json").write_text(json.dumps(
-    {"model": MODEL, "effort": EFFORT, "sdk": importlib.metadata.version("anthropic"), "prompt": PROMPT}, indent=2))
+    {"model": MODEL, "effort": EFFORT, "thinking": THINKING, "sdk": importlib.metadata.version("anthropic"),
+     "prompt": PROMPT}, indent=2))
 
 client = anthropic.Anthropic()  # Reads ANTHROPIC_API_KEY.
 lines = open(sys.argv[1], encoding="utf-8").readlines()
@@ -80,6 +85,7 @@ with open(RUN / "raw.jsonl", "w") as raw, open(RUN / "events.csv", "w", newline=
         r = client.messages.parse(
             model=MODEL,
             max_tokens=16000,
+            thinking=THINKING,
             output_config={"effort": EFFORT},
             messages=[{"role": "user", "content": PROMPT.format(**a)}],
             output_format=Events,

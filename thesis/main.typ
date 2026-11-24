@@ -1,6 +1,3 @@
-// Bachelorarbeit – Einstieg
-// Kompilieren: typst compile thesis/main.typ
-
 #import "template.typ": *
 
 #show: thesis.with(
@@ -13,14 +10,10 @@
   logo: "feu-logo_blau_2018.jpg",
 )
 
-// ---------------------------------------------------------------- Verzeichnisse (römisch)
-
 #outline(depth: 3)
 #list-of(image, [Abbildungsverzeichnis])
 #list-of(table, [Tabellenverzeichnis])
 #list-of(raw, [Quelltextverzeichnis])
-
-// ---------------------------------------------------------------- Hauptteil (arabisch)
 
 #show: main-matter
 
@@ -33,8 +26,6 @@
 #include "chapters/07-evaluation.typ"
 #include "chapters/08-diskussion.typ"
 #include "chapters/09-fazit.typ"
-
-// ---------------------------------------------------------------- Schlussteil (römisch, fortgesetzt)
 
 #show: back-matter
 

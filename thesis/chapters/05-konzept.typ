@@ -110,7 +110,7 @@ Als Evaluation wird das Wikipedia-Portal "Current events" vom September 2026 ver
 //   - Äußerungen, Statistiken und Ereignisse mit nur bekanntem Meldedatum ausschließen
 //   - vage Zeitangaben nicht präziser machen als im Text
 //   - optional Few-Shot mit Artikel 9 und 16 (@sec:stichprobe)
-// - Einstellungen: Modell claude-haiku-5-5, effort medium; Temperatur nicht einstellbar (kurz begründen)
+// - Einstellungen: Modell claude-haiku-5-5, effort medium
 // - zweistufiges Vorgehen: Varianten nur auf den annotierten Artikeln vergleichen,
 //   mit der besten Variante einmal alle 475 Artikel extrahieren → Grundlage für Gruppierung/Gewichtung
 // - Varianten für Gruppierung/Gewichtung bleiben wie in den Kommentaren oben

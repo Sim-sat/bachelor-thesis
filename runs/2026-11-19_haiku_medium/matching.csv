@@ -50,7 +50,7 @@ line,id,date,date_precision,status,description,match,sim
 55,R4,2026-09-02,day,occurred,Jordan's air defence system intercepts Iranian missiles.,,0.79
 55,L1,2026-09-03,day,occurred,"Iran's military attacks the Ahmad al-Jaber air base in Kuwait, used by US forces, with missiles and drones.",R1,0.62
 55,L2,2026-09-03,day,occurred,"Iran's military attacks the Al Minhad air base in the UAE, used by US forces, with missiles and drones.",R2,0.80
-55,L3,2026-09-03,day,occurred,Kuwait's air defences intercept Iranian missile and drone attacks.,R4,0.79
+55,L3,2026-09-03,day,occurred,Kuwait's air defences intercept Iranian missile and drone attacks.,,manuell
 55,R1,2026-09-03,day,occurred,"The Iranian army hits a satellite communication system, equipment depots and an aircraft hangar of the US.",,0.62
 55,R2,2026-09-03,day,occurred,The Iranian army hits the US army at Al Minhad air base in the UAE.,,0.80
 59,L1,1934-03-25,day,occurred,"Gloria Steinem is born in Toledo, Ohio.",R18,0.66
@@ -326,7 +326,7 @@ line,id,date,date_precision,status,description,match,sim
 287,L3,2026-09-17,day,occurred,"Magdalena Andersson sends an invitation to the Left, Centre and Green parties for initial coalition talks.",R2,0.93
 287,R2,2026-09-17,day,occurred,"Magdalena Andersson invites the Left, Centre and Green parties to initial coalition talks.",,0.93
 296,R1,2026-01-01,year,occurred,Max becomes Russia's most-used messaging app.,,0.69
-296,L1,2026-03-01,month,occurred,"The director of a Moscow school calls staff in and tells them that all school communication, including chats with parents and homework, must move to the Max app.",R1,0.69
+296,L1,2026-03-01,month,occurred,"The director of a Moscow school calls staff in and tells them that all school communication, including chats with parents and homework, must move to the Max app.",,manuell
 303,L1,1993-01-01,year,occurred,Jean Fridh moves to Sweden at the age of 37 to live with her Swedish husband.,R1,0.86
 303,R1,1993-01-01,year,occurred,"Jean Fridh, a British woman, moves to Sweden to live with her Swedish husband and children.",,0.86
 310,R18,2022-01-01,year,occurred,Russia invades Ukraine.,,
@@ -337,6 +337,7 @@ line,id,date,date_precision,status,description,match,sim
 310,R12,2026-09-01,month,occurred,Diesel prices reach €2.37 a litre in France.,,
 310,R13,2026-09-01,month,occurred,"The French prime minister extends emergency fuel subsidies until the end of the year for the agriculture, fishing and construction sectors.",,0.90
 310,R16,2026-09-01,month,occurred,The AfD heavily defeats Merz's CDU in the Saxony-Anhalt state election.,,0.83
+310,R17,2026-09-01,month,planned,Two more German state elections are held.,,0.82
 310,R6,2026-09-16,day,occurred,"Diesel prices in Germany reach a record high, averaging €2.45 a litre.",,
 310,R7,2026-09-16,day,occurred,"Petrol prices in Germany reach a record high, averaging €2.31 a litre.",,
 310,R8,2026-09-16,day,occurred,"Petrol prices in the Netherlands reach a record high, averaging €2.73 a litre.",,
@@ -346,7 +347,6 @@ line,id,date,date_precision,status,description,match,sim
 310,R11,2026-09-17,day,occurred,French fishers block access to two ports and a fuel depot in southern France.,,0.86
 310,L1,2026-09-18,day,occurred,Germany's finance minister Lars Klingbeil called on the European Commission at a meeting of EU finance ministers in Dublin to propose ways to tax oil companies' profits.,R5,0.89
 310,R5,2026-09-18,day,occurred,Lars Klingbeil requests that the European Commission propose ways to tax oil companies.,,0.89
-310,R17,2026-09-19,day,planned,Two more German state elections are held.,,0.82
 310,L9,2026-09-20,day,planned,"Two further state elections in Germany take place, likely bringing gains for the far-right AfD.",R17,0.82
 310,L7,2026-10-01,day,planned,"German chancellor Friedrich Merz's government announced a cut of €0.17 a litre in petrol and diesel taxes, set to take effect until the end of the year.",R15,0.77
 310,R15,2026-10-01,day,planned,"Germany cuts fuel tax, lowering prices by €0.17 until the end of the year.",,0.77

@@ -12,8 +12,8 @@ Um die Ereignisextraktion des #acr("LLM")s zu beurteilen, ist eine Vergleichsgru
     columns: 4,
     align: (left, right, right, right),
     table.header([*Präzision*], [*vor 2026*], [*ab 2026*], [*gesamt*]),
-    [`day`], [3], [86], [89],
-    [`month`], [19], [69], [88],
+    [`day`], [3], [85], [88],
+    [`month`], [19], [70], [89],
     [`year`], [89], [25], [114],
     [*gesamt*], [111], [180], [291],
   ),
@@ -22,9 +22,6 @@ Um die Ereignisextraktion des #acr("LLM")s zu beurteilen, ist eine Vergleichsgru
 
 Da nur eine Person annotiert hat, kann es trotz sorgfältiger Überlegung zu Unstimmigkeiten kommen. Um dem entgegenzuwirken, werden zehn Artikel nach vier Wochen erneut annotiert und mit der ersten Fassung verglichen.
 
-== Überarbeitung nach Pilotlauf
-
-Nach dem Pilotlauf wurden alle Ereignisse ohne Gegenstück manuell geprüft, um Fehler der Referenzannotation zu finden und zu beheben. Dabei wurde ausschließlich nach der Richtlinie entschieden und nicht danach, ob das Modell ein Ereignis gefunden hat oder nicht. Insgesamt wurden 12 Ereignisse ergänzt, ein Ereignis gestrichen und vier korrigiert (zwei vertauschte Preisangaben und zwei falsche Datumsangaben). Ereignisse, die weder in der Referenzannotation noch vom Modell gefunden wurden, fehlen weiterhin, weshalb der Recall tendenziell zu hoch ausfallen kann.
 
 
 == Vorgehen der Bewertung
@@ -36,33 +33,59 @@ Bei gefundenen Paaren können die Attribute `date`, `date_precision` und `status
 - falsch positiv: ein #acr("LLM")-Ereignis ohne Gegenstück in der Referenzannotation
 - falsch negativ: ein Ereignis der Referenzannotation, das nicht gefunden wurde
 
-Um die automatische Zuordnung zu überprüfen, wurden alle 119 Ereignisse ohne Gegenstück manuell geprüft. Dabei fand sich nur ein Paar (Ähnlichkeit 0,59), das das Skript übersehen hat. Zusätzlich fiel über die Datumsprüfung ein falsch zugeordnetes Paar auf. Beide Fälle wurden manuell korrigiert.
+Das #acr("LLM") ist nicht deterministisch, daher wird jede Prompt-Variante dreimal ausgeführt und der Mittelwert berichtet. Die Paare aller Läufe werden gleich geprüft und korrigiert.
+
+Um die automatische Zuordnung zu überprüfen, wurden alle 119 Ereignisse des Pilotlaufs ohne Gegenstück manuell geprüft. Dabei fand sich nur ein Paar (Ähnlichkeit 0,59), das das Skript übersehen hat. Zusätzlich fielen über die Datumsprüfung drei falsch zugeordnete Paare auf, bei denen ähnlich formulierte, aber verschiedene Ereignisse verbunden wurden. Alle Fälle wurden manuell korrigiert. Die Paare von Lauf 2 und 3 wurden genauso korrigiert. Falsche Paare mit gleichem Datum findet die Prüfung natürlich nicht.
+
+== Überarbeitung nach Pilotlauf
+
+Nach dem Pilotlauf wurden alle Ereignisse ohne Gegenstück manuell geprüft, um Fehler der Referenzannotation zu finden und zu beheben. Dabei wurde ausschließlich nach der Richtlinie entschieden und nicht danach, ob das Modell ein Ereignis gefunden hat oder nicht. Insgesamt wurden 12 Ereignisse ergänzt, ein Ereignis gestrichen und fünf korrigiert (zwei vertauschte Preisangaben und drei falsche Datumsangaben). Ereignisse, die weder in der Referenzannotation noch vom Modell gefunden wurden, fehlen weiterhin, weshalb der Recall tendenziell zu hoch ausfallen kann.
+
 
 == Bewertung der Gruppierung
 
-Die Referenzannotation wurde manuell gruppiert. Wie bei der Extraktion wird sich manuell mit der Ausgabe verglichen.
+Die Referenzannotation wurde manuell gruppiert. Wie bei der Extraktion wird die Ausgabe manuell damit verglichen.
 
 == Bewertung der Gewichtung
 
-Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl and wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der als international oder global wichtig eingestuften Ereignisgruppen dort auftauchen. // wird noch geändert
+Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der als international oder global wichtig eingestuften Ereignisgruppen dort auftauchen. // wird noch geändert
 
 == Ergebnisse Extraktion
 
+=== Pilotlauf
+
+Der Pilotlauf mit Prompt v1 (@prompt-v1) findet 295 Ereignisse in den Artikeln. Im Vergleich zur Referenzannotation mit 291 Ereignissen ist das keine große Abweichung. Allerdings konnten daraus nur 239 Paare gebildet werden. 52 Ereignisse der Referenzannotation wurden nicht gefunden und sind somit falsch negativ. 56 Ereignisse wurden von dem #acr("LLM") gefunden, die nicht in der Referenzannotation stehen, und gelten somit als falsch positiv. Somit können folgende Metriken nach @sec:evaluationsgrundlagen berechnet werden:
+- $"Precision" = 239 / 295 = "0,810"$
+- $"Recall" = 239 / 291 = "0,821"$
+- $"F1" = (2 dot "precision" dot "recall") / ("precision" + "recall") = "0,816"$
+
+@tab:pilot zeigt zusätzlich zwei Wiederholungen mit identischem Prompt.
+
 #figure(
   table(
-    columns: 2,
-    align: (left, right),
-    table.header([*Metrik*], [*Prompt v1*]),
-    [Precision], [0,817],
-    [Recall], [0,828],
-    [F1], [0,823],
+    columns: 5,
+    align: (left, right, right, right, right),
+    table.header([*Metrik*], [*Lauf 1*], [*Lauf 2*], [*Lauf 3*], [*Mittel*]),
+    [extrahierte Ereignisse], [295], [285], [278], [286],
+    [Paare], [239], [232], [228], [233],
     table.hline(),
-    [`date` korrekt], [0,963],
-    [`date_precision` korrekt], [0,979],
-    [`status` korrekt], [1,000],
+    [Precision], [0,810], [0,814], [0,820], [0,815],
+    [Recall], [0,821], [0,797], [0,784], [0,801],
+    [F1], [0,816], [0,806], [0,801], [0,808],
+    table.hline(),
+    [`date` korrekt], [0,971], [0,957], [0,952], [0,960],
+    [`date_precision` korrekt], [0,979], [0,974], [0,969], [0,974],
+    [`status` korrekt], [1,000], [1,000], [1,000], [1,000],
   ),
-  caption: [Ergebnisse des Pilotlaufs (295 extrahierte Ereignisse, 291 in der Referenz, 241 Paare); Attribute bezogen auf die Paare],
+  caption: [Ergebnisse von Prompt v1 in drei Läufen (Lauf 1 = Pilotlauf; 291 Ereignisse in der Referenz); Attribute bezogen auf die Paare],
 ) <tab:pilot>
+
+Von den 239 gefundenen Paaren hatten 7 das falsche Datum. Auffällig ist dabei, dass das #acr("LLM") bei vier Ereignissen eine zu präzise Datumsangabe verwendet hat. Beispielsweise wurde die Freigabe des Schiffes Lutuf zwei Wochen nach der Kaperung desselben Schiffes im August berichtet. Je nach Zeitpunkt im August kann das Ereignis natürlich auch im September liegen. Das Modell hat an dieser Stelle zwar Recht#footnote[#link("https://ltdn.org/en/somalia-lutuf-freed-as-turkey-extends-its-reach-into-maritime-security/")], kann dies aber nicht mit denen im Artikel vorhandenen Informationen begründen, sondern nur mit Weltwissen oder durch Zufall. Ein weiterer Fehler entstand durch die Verwendung des Wortes "overnight". Die Referenzannotation benutzt den vorherigen Tag, dies wurde dem Modell allerdings im Prompt nicht mitgeteilt, weshalb die Datierung auf den Tag des Morgens valide ist. Außerdem gab es in einem Fall ein Formatfehler. Es wurde ein Ereignis als `2026-06-01` mit precision `year` berichtet, was per Definition aber `2026-01-01` lauten müsste. Weltwissen wurde mutmaßlich auch im Fall einer Wahl in Deutschland verwendet, bei der das Modell aus "this weekend" auf Sonntag geschlossen hat, obwohl per Definition hier keine tagesgenaue Präzision vorhanden ist. Das Attribut `status` war in 100~% der Fälle korrekt.
+Wenn man dies mit #cite(<Tan2023>, form: "normal") vergleicht, die eine korrekte Monatsauflösung in 30.5% der Fälle hatte, ist das ein überraschend gutes Ergebnis.
+
+
+Das Modell schnitt am schlechtesten ab bei geplanten Ereignissen, wo nur 20 der 38 Ereignisse gefunden wurden. Der Großteil davon sind angekündigte Wahlen wie in Artikel 265 "pointing to elections in Poland, Italy, Spain, Greece and France". Die meisten geplanten Ereignisse stehen nur nebenbei im Artikel und sind nur mit dem Jahr oder Monat datiert. Es ist zu testen, ob ein expliziter Hinweis im Prompt die Erkennung dieser Ereignisse verbessert, oder ob ein Few-Shot-Prompt (@sec:varianten) notwendig ist, um dort bessere Ergebnisse zu erreichen. Der Zeitpunkt der Ereignisse spielt allerdings kaum eine Rolle. Hintergrundereignisse vor 2026 wurden fast genauso gut gefunden, wie solche aus 2026. Die Abweichung von 0,01 beim Recall ist nicht aussagekräftig genug, um daraus einen anderen Schluss zu ziehen.
+
 
 #figure(
   table(
@@ -71,40 +94,39 @@ Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/
     table.header([*Art*], [*Referenz*], [*gefunden*], [*Recall*]),
     [geplant], [38], [20], [0,53],
     [eingetreten vor 2026], [111], [95], [0,86],
-    [eingetreten ab 2026], [142], [126], [0,89],
+    [eingetreten ab 2026], [142], [124], [0,87],
     table.hline(),
-    [*gesamt*], [291], [241], [0,83],
+    [*gesamt*], [291], [239], [0,82],
   ),
   caption: [Recall des Pilotlaufs nach Art des Ereignisses],
 ) <tab:pilot-recall>
 
-// TODO Stichpunkte 7.5 (Stand 22.11., Lauf 1 = Pilotlauf mit Prompt v1)
-// - Struktur: erst Pilotlauf v1 + Fehleranalyse, dann daraus abgeleitete Regeln, dann Ergebnis v2 im Vergleich
-// - Zahlen gegen die überarbeitete Referenz (291 Ereignisse)
-// - Lauf 1: 295 LLM-Ereignisse, 291 Referenz, 241 Paare → 54 falsch positiv, 50 falsch negativ
-// - Precision 0,817 · Recall 0,828 · F1 0,823 (Tabelle; später Spalte für Prompt v2 daneben)
-// - Einschränkung v2: Regeln aus Fehlerkategorien derselben 50 Artikel abgeleitet und dort bewertet
-//   → Verbesserung eher überschätzt; jede neue Regel mit ihrer Fehlerkategorie und Anzahl belegen
-// - optional Plausibilitätscheck: 5 nicht annotierte Artikel aus dem Lauf über alle 475 ansehen,
-//   ob die Fehlerkategorien dort auch seltener sind (keine Messung, nur Hinweis)
-// - Attribute der 241 Paare: date 96,3 % (9 falsch), date_precision 97,9 %, status 100 %
-// - Recall nach Art (Vorschlag für Tabelle):
-//   - geplant: 20 von 38 gefunden (≈ 0,53) → größte Schwäche
-//   - vor 2026: 95 von 111 (≈ 0,86), meist beiläufig erwähnte Hintergrundereignisse verpasst
-//   - eingetreten ab 2026: 126 von 142 (≈ 0,89)
-// - verpasst (FN): geplante Ereignisse mit grobem Datum ("next year"-Wahlen), beiläufige historische Ereignisse
-// - falsch positiv (FP), Kategorien aus ref/revision_lauf1.csv (Anzahl je Kategorie noch auszählen):
-//   - Regel B: nur das Meldedatum bekannt
-//   - Äußerungen (Reden, Posts, Stellungnahmen, Magazinbeiträge)
-//   - Statistiken / Trends
-//   - Dubletten: ein Ereignis in zwei geteilt (2 L3, 404 L1, 181 L4)
-// - die 9 Datumsfehler einzeln einordnen (gute Tabelle oder Aufzählung):
-//   - Rückfall auf den Publikationstag statt Vortag: 55 (09-03 statt 09-02), 334 (09-21 statt 09-20)
-//   - Weltwissen / falscher Tag: 310 (09-20 statt 09-19)
-//   - zu präzise bei vagen Angaben: 396 (Tag statt Monat), 163 (Tag statt Monat), 131 (Monat statt Jahr)
-//   - Zeitangabe aus falschem Satz: 296, 233 (Monat statt Jahr)
-//   - Formatfehler: 420 (Präzision year, aber Monat 06 statt 01)
-// - Bezug zu @sec:zeitausdruecke: Tan2023 fand 30,5 % korrekte Monate bei gpt-3.5 → hier deutlich besser, auch auf Tagesebene
-// - Überleitung: Fehlermuster sind Grundlage für Prompt v2 (@sec:varianten)
+Die falsch positiven Ereignisse lassen sich in zwei Hauptkategorien einteilen. Zuerst wurden 22 Ereignisse von dem #acr("LLM") gefunden, deren Datum aber nur aus der Meldung bekannt ist. Darüber hinaus wurden 16 Ereignisse gefunden, die eine Äußerung darstellen, wie zum Beispiel Werbespots oder Reden. Die weiteren falsch Positiven Ereignisse sind in @tab:pilot-fp zu finden.
+
+#figure(
+  table(
+    columns: 2,
+    align: (left, right),
+    table.header([*Ursache*], [*Anzahl*]),
+    [Datum nur aus der Meldung bekannt oder nicht im Text], [22],
+    [Äußerung (Rede, Stellungnahme, Beitrag, Werbespot)], [16],
+    [Zustand, Statistik oder Bewertung], [7],
+    [Dublette oder Teil eines anderen Ereignisses], [4],
+    [nicht fest geplant oder bedingt], [2],
+    [Datum aus Weltwissen oder zu unsicher], [2],
+    [sonstige Grenzfälle], [3],
+    table.hline(),
+    [*gesamt*], [56],
+  ),
+  caption: [Falsch positive Ereignisse des Pilotlaufs nach Ursache],
+) <tab:pilot-fp>
+
+Zwischen den drei Läufen schwankt der F1-Wert von 0.801 bis 0.816, Precision ist stabil bei 0.81 bis 0.82, aber der Recall schwankt etwas stärker von 0.78 bis 0.82. Der Unterschied liegt vorallem in der Menge. Lauf 2 und 3 haben mit 285 und 278 weniger Ereignisse gefunden, was zu einer höheren Precision und niedrigerem Recall führt. 19 Artikel liefern bei allen drei Läufen die gleiche Anzahl an Ereignissen, bei neun Artikel schwankt die Anzahl sogar um mehr als drei. Zu den neun Artikel gehören vorallem Artikel mit vielen Grenzfällen, Hintergrundereignissen und Aufzählungen. Aus der Schwankung folgt, dass Unterschiede von Varianten unter 2-3 Prozentpunkten keine belastbaren Aussagen zulassen.
+
+Um Hinweise auf die Fehler im Prompt zu erhalten wurde der Aufruf für zwei Artikel mit der Ausgabe der "Gedanken" des Modells wiederholt. Dabei ist dem Modell ein Widerspruch im Prompt aufgefallen, da ein Zeitschriftenartikel explizit ausgeschlossen wird, aber Veröffentlichungen gleichzeitig als Event gelten. Außerdem ist sich das Modell unsicher bei der Regel, dass das Datum der Meldung eines Ereignisses nicht ausreicht. Hier könnte man versuchen durch genauere Beschreibung ein besseres Ergebnis zu erzielen. Zusätzlich wird im Prompt v2 "overnight" erklärt sowie darauf hingewiesen die gröbere Präzision im Zweifel zu verwenden.
+
+=== Prompt v2
+
+=== Vergleich v1 und v2
 
 == Ergebnisse Gruppierung/Gewichtung
