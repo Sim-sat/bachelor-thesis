@@ -114,4 +114,7 @@ Als Evaluation wird das Wikipedia-Portal "Current events" vom September 2026 ver
 // - zweistufiges Vorgehen: Varianten nur auf den annotierten Artikeln vergleichen,
 //   mit der besten Variante einmal alle 475 Artikel extrahieren → Grundlage für Gruppierung/Gewichtung
 // - Varianten für Gruppierung/Gewichtung bleiben wie in den Kommentaren oben
+//
+// Stand 24.11.: v2 abgeleitet und eingefroren (je 3 Läufe v1 und v2, Vergleich über den Mittelwert);
+//   v2 = Regeln aus der Richtlinie, die in v1 fehlten (Details in @evaluation); Few-Shot noch offen
 

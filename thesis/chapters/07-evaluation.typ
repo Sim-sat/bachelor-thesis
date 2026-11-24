@@ -36,6 +36,7 @@ Bei gefundenen Paaren können die Attribute `date`, `date_precision` und `status
 Das #acr("LLM") ist nicht deterministisch, daher wird jede Prompt-Variante dreimal ausgeführt und der Mittelwert berichtet. Die Paare aller Läufe werden gleich geprüft und korrigiert.
 
 Um die automatische Zuordnung zu überprüfen, wurden alle 119 Ereignisse des Pilotlaufs ohne Gegenstück manuell geprüft. Dabei fand sich nur ein Paar (Ähnlichkeit 0,59), das das Skript übersehen hat. Zusätzlich fielen über die Datumsprüfung drei falsch zugeordnete Paare auf, bei denen ähnlich formulierte, aber verschiedene Ereignisse verbunden wurden. Alle Fälle wurden manuell korrigiert. Die Paare von Lauf 2 und 3 wurden genauso korrigiert. Falsche Paare mit gleichem Datum findet die Prüfung natürlich nicht.
+// TODO v2: Paare der drei v2-Läufe genauso korrigiert (4 / 4 / 5 Korrekturen; u. a. 185 bzw. 163 vertauscht, 296, 459, 377, 404)
 
 == Überarbeitung nach Pilotlauf
 
@@ -83,7 +84,6 @@ Der Pilotlauf mit Prompt v1 (@prompt-v1) findet 295 Ereignisse in den Artikeln. 
 Von den 239 gefundenen Paaren hatten 7 das falsche Datum. Auffällig ist dabei, dass das #acr("LLM") bei vier Ereignissen eine zu präzise Datumsangabe verwendet hat. Beispielsweise wurde die Freigabe des Schiffes Lutuf zwei Wochen nach der Kaperung desselben Schiffes im August berichtet. Je nach Zeitpunkt im August kann das Ereignis natürlich auch im September liegen. Das Modell hat an dieser Stelle zwar Recht#footnote[#link("https://ltdn.org/en/somalia-lutuf-freed-as-turkey-extends-its-reach-into-maritime-security/")], kann dies aber nicht mit denen im Artikel vorhandenen Informationen begründen, sondern nur mit Weltwissen oder durch Zufall. Ein weiterer Fehler entstand durch die Verwendung des Wortes "overnight". Die Referenzannotation benutzt den vorherigen Tag, dies wurde dem Modell allerdings im Prompt nicht mitgeteilt, weshalb die Datierung auf den Tag des Morgens valide ist. Außerdem gab es in einem Fall ein Formatfehler. Es wurde ein Ereignis als `2026-06-01` mit precision `year` berichtet, was per Definition aber `2026-01-01` lauten müsste. Weltwissen wurde mutmaßlich auch im Fall einer Wahl in Deutschland verwendet, bei der das Modell aus "this weekend" auf Sonntag geschlossen hat, obwohl per Definition hier keine tagesgenaue Präzision vorhanden ist. Das Attribut `status` war in 100~% der Fälle korrekt.
 Wenn man dies mit #cite(<Tan2023>, form: "normal") vergleicht, die eine korrekte Monatsauflösung in 30.5% der Fälle hatte, ist das ein überraschend gutes Ergebnis.
 
-
 Das Modell schnitt am schlechtesten ab bei geplanten Ereignissen, wo nur 20 der 38 Ereignisse gefunden wurden. Der Großteil davon sind angekündigte Wahlen wie in Artikel 265 "pointing to elections in Poland, Italy, Spain, Greece and France". Die meisten geplanten Ereignisse stehen nur nebenbei im Artikel und sind nur mit dem Jahr oder Monat datiert. Es ist zu testen, ob ein expliziter Hinweis im Prompt die Erkennung dieser Ereignisse verbessert, oder ob ein Few-Shot-Prompt (@sec:varianten) notwendig ist, um dort bessere Ergebnisse zu erreichen. Der Zeitpunkt der Ereignisse spielt allerdings kaum eine Rolle. Hintergrundereignisse vor 2026 wurden fast genauso gut gefunden, wie solche aus 2026. Die Abweichung von 0,01 beim Recall ist nicht aussagekräftig genug, um daraus einen anderen Schluss zu ziehen.
 
 
@@ -123,10 +123,58 @@ Die falsch positiven Ereignisse lassen sich in zwei Hauptkategorien einteilen. Z
 
 Zwischen den drei Läufen schwankt der F1-Wert von 0.801 bis 0.816, Precision ist stabil bei 0.81 bis 0.82, aber der Recall schwankt etwas stärker von 0.78 bis 0.82. Der Unterschied liegt vorallem in der Menge. Lauf 2 und 3 haben mit 285 und 278 weniger Ereignisse gefunden, was zu einer höheren Precision und niedrigerem Recall führt. 19 Artikel liefern bei allen drei Läufen die gleiche Anzahl an Ereignissen, bei neun Artikel schwankt die Anzahl sogar um mehr als drei. Zu den neun Artikel gehören vorallem Artikel mit vielen Grenzfällen, Hintergrundereignissen und Aufzählungen. Aus der Schwankung folgt, dass Unterschiede von Varianten unter 2-3 Prozentpunkten keine belastbaren Aussagen zulassen.
 
-Um Hinweise auf die Fehler im Prompt zu erhalten wurde der Aufruf für zwei Artikel mit der Ausgabe der "Gedanken" des Modells wiederholt. Dabei ist dem Modell ein Widerspruch im Prompt aufgefallen, da ein Zeitschriftenartikel explizit ausgeschlossen wird, aber Veröffentlichungen gleichzeitig als Event gelten. Außerdem ist sich das Modell unsicher bei der Regel, dass das Datum der Meldung eines Ereignisses nicht ausreicht. Hier könnte man versuchen durch genauere Beschreibung ein besseres Ergebnis zu erzielen. Zusätzlich wird im Prompt v2 "overnight" erklärt sowie darauf hingewiesen die gröbere Präzision im Zweifel zu verwenden.
-
+Um Hinweise auf die Fehler im Prompt zu erhalten wurde der Aufruf für zwei Artikel mit der Ausgabe der "Gedanken" des Modells wiederholt. Dabei ist dem Modell ein Widerspruch im Prompt aufgefallen, da ein Zeitschriftenartikel explizit ausgeschlossen wird, aber Veröffentlichungen gleichzeitig als Event gelten. Außerdem ist sich das Modell unsicher bei der Regel, dass das Datum der Meldung eines Ereignisses nicht ausreicht. Hier könnte man versuchen durch genauere Beschreibung ein besseres Ergebnis zu erzielen. Genau das wird im Prompt v2 versucht.
 === Prompt v2
 
+Der Prompt v2 @prompt-v2 nimmt wie beschrieben die im Pilotlauf gesammelten Erkentnisse mit auf und erreicht dadurch messbar bessere Ergebnisse. Dem Prompt wurde die fehlende Bedeutung von "overnight" hinzugefügt und nochmal darauf hingewiesen, dass das Datum einer Aussage nicht ausreichend ist, um ein Ergebnis zu erkennen. Das Publikationsdatum darf explizit nicht als Ersatz benutzt werden. Die Regel für das Format des Datums wurde mit zwei Beispielen verstärkt und auch der Hinweis auf die Benutzung der gröberen Zeitangabe wurde hinzugefügt. . Außerdem wurde noch mal auf geplante Ergebnisse in der Zukunft hingewiesen, die auch in Aufzählungen und nur mit Jahresangabe gültige Ereignisse sind.
+
 === Vergleich v1 und v2
+
+#figure(
+  table(
+    columns: 6,
+    align: (left, right, right, right, right, right),
+    table.header([*Metrik*], [*v1 Mittel*], [*v1 Spanne*], [*v2 Mittel*], [*v2 Spanne*], [*Differenz*]),
+    [extrahierte Ereignisse], [286], [278–295], [281], [278–286], [−5],
+    [Paare], [233], [228–239], [240], [237–242], [+7],
+    table.hline(),
+    [Precision], [0,815], [0,810–0,820], [0,854], [0,846–0,864], [+0,039],
+    [Recall], [0,801], [0,784–0,821], [0,826], [0,814–0,832], [+0,025],
+    [F1], [0,808], [0,801–0,816], [0,840], [0,833–0,848], [+0,032],
+    table.hline(),
+    [`date` korrekt], [0,960], [0,952–0,971], [0,988], [0,983–0,992], [+0,028],
+    [`date_precision` korrekt], [0,974], [0,969–0,979], [0,989], [0,988–0,992], [+0,015],
+    [`status` korrekt], [1,000], [1,000], [1,000], [1,000], [0],
+  ),
+  caption: [Prompt v1 und v2 im Vergleich, je drei Läufe (291 Ereignisse in der Referenz); Attribute bezogen auf die Paare],
+) <tab:vergleich>
+
+#figure(
+  table(
+    columns: 6,
+    align: (left, right, right, right, right, right),
+    table.header([*Art*], [*Referenz*], [*v1 gefunden*], [*v1 Recall*], [*v2 gefunden*], [*v2 Recall*]),
+    [geplant], [38], [17,7], [0,46], [32,3], [0,85],
+    [eingetreten vor 2026], [111], [91,3], [0,82], [92,3], [0,83],
+    [eingetreten ab 2026], [142], [124,0], [0,87], [115,7], [0,81],
+    table.hline(),
+    [*gesamt*], [291], [233,0], [0,80], [240,3], [0,83],
+  ),
+  caption: [Recall nach Art des Ereignisses, Mittel aus je drei Läufen],
+) <tab:vergleich-recall>
+
+// TODO Stichpunkte Vergleich (Stand 24.11.)
+// - F1 +3,2 Punkte; schlechtester v2-Lauf (0,833) über bestem v1-Lauf (0,816), Spannen überschneiden sich nicht → kein Zufall
+// - Precision steigt am stärksten (+3,9): weniger FP durch die Regeln zu Aussagen und Meldungsdatum
+// - geplante Ereignisse fast verdoppelt (Recall 0,46 → 0,85): die Regel "auch mit grober Zeit" wirkt
+// - Datum: 98,8 % korrekt; verbleibend 131 Lutuf (jetzt month statt day, Referenz year), 163 Nats-Bericht (day statt month),
+//   233 Ankündigung vs. Beitritt, 400 "begins on Friday" im Freitags-Briefing (Regel fehlt im Prompt, nur Lauf 1)
+// - Verlust bei eingetretenen Ereignissen ab 2026 (Recall 0,87 → 0,81): v2 lässt Ereignisse weg, die über eine Aussage
+//   berichtet werden, obwohl sie ein eigenes Datum haben → Regel zu Aussagen zu streng angewendet;
+//   von v1 in ≥ 2 Läufen gefunden, von v2 in ≤ 1: 55 Angriff "This morning" (nur über Erklärung des Militärs berichtet),
+//   283 "War reignites in Yemen", 218 Sumar-Stellungnahme im Kongress, 117 Rettung in Putian, 163 Flugausfälle am Folgetag,
+//   317 Angriffe auf Wahlsysteme, 396 Brand an der Starlink-Station, 398 US-Invasion Venezuelas
+//   → Zielkonflikt Precision/Recall
+// - Fazit: v2 wird eingefroren und für alle 475 Artikel verwendet (→ Ergebnisse Gruppierung/Gewichtung)
 
 == Ergebnisse Gruppierung/Gewichtung
