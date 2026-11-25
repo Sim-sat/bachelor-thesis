@@ -2,6 +2,7 @@ import csv
 import datetime
 import importlib.metadata
 import json
+import os
 import pathlib
 import sys
 from typing import Literal
@@ -68,20 +69,34 @@ class Events(BaseModel):
     events: list[Event]
 
 
-EFFORT = "medium"
+EFFORT = os.environ.get("EFFORT", "medium")  # Testlauf: EFFORT=max
 THINKING = {"type": "adaptive", "display": "summarized"}  # display ändert nur, was zurückkommt
 base = pathlib.Path("runs") / f"{datetime.date.today()}_haiku_{EFFORT}"
 RUN, i = base, 2
 while RUN.exists():  # mehrere Läufe am selben Tag: _2, _3, …
     RUN, i = base.with_name(f"{base.name}_{i}"), i + 1
 RUN.mkdir(parents=True)
-(RUN / "meta.json").write_text(json.dumps(
-    {"prompt_version": PROMPT_VERSION, "model": MODEL, "effort": EFFORT, "thinking": THINKING, "sdk": importlib.metadata.version("anthropic"),
-     "prompt": PROMPT}, indent=2))
-
 client = anthropic.Anthropic()  # Reads ANTHROPIC_API_KEY.
 lines = open(sys.argv[1], encoding="utf-8").readlines()
 todo = [l.split()[0] for l in open("ref/annotated.txt") if l.strip()]  # "B" = Überschrift ohne Ereignis
+
+# Few-Shot (FEWSHOT=1): Artikel 9 und 16 mit der eigenen Annotation (ref/pilot.csv) als vorgemachte Beispiele,
+# gleicher Prompt wie v2; die Artikel gehören nicht zu den 50 ausgewerteten
+examples = []
+if os.environ.get("FEWSHOT"):
+    PROMPT_VERSION += "+fewshot"
+    ann = list(csv.DictReader(open("ref/pilot.csv", encoding="utf-8")))
+    for n in (9, 16):
+        a = json.loads(lines[n - 1])
+        evs = [{k: e[k] for k in ("description", "date", "date_precision", "status")}
+               for e in ann if e["article_id"] == a["id"]]
+        assert evs, n
+        examples += [{"role": "user", "content": PROMPT.format(**a)},
+                     {"role": "assistant", "content": json.dumps({"events": evs}, ensure_ascii=False)}]
+
+(RUN / "meta.json").write_text(json.dumps(
+    {"prompt_version": PROMPT_VERSION, "model": MODEL, "effort": EFFORT, "thinking": THINKING, "sdk": importlib.metadata.version("anthropic"),
+     "prompt": PROMPT, "examples": examples}, indent=2, ensure_ascii=False))
 
 with open(RUN / "raw.jsonl", "w") as raw, open(RUN / "events.csv", "w", newline="") as f:
     out = csv.writer(f)
@@ -93,7 +108,7 @@ with open(RUN / "raw.jsonl", "w") as raw, open(RUN / "events.csv", "w", newline=
             max_tokens=16000,
             thinking=THINKING,
             output_config={"effort": EFFORT},
-            messages=[{"role": "user", "content": PROMPT.format(**a)}],
+            messages=examples + [{"role": "user", "content": PROMPT.format(**a)}],
             output_format=Events,
         )
         raw.write(json.dumps({"line": n, "response": r.to_dict()}, default=str) + "\n")

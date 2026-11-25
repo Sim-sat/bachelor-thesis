@@ -23,29 +23,35 @@ Auf eine Bereinigung wurde bewusst verzichtet, um die Robustheit gegenüber real
 
 #figure(
   table(
-    columns: (auto, auto, auto),
-    align: (left, right, right),
-    table.header([*Artikeltyp*], [*Anzahl*], [*Anteil*]),
-    [News], [283], [59,6 %],
-    [Features], [71], [14,9 %],
-    [Explainers], [36], [7,6 %],
-    [Newsletter], [27], [5,7 %],
-    [Analysis], [20], [4,2 %],
-    [Ohne Tag], [14], [2,9 %],
-    [Letters], [13], [2,7 %],
-    [Obituaries], [5], [1,1 %],
-    [Callout], [3], [0,6 %],
-    [Profiles], [2], [0,4 %],
-    [Interview], [1], [0,2 %],
+    columns: (auto, auto, auto, auto, auto),
+    align: (left, right, right, right, right),
+    table.header(
+      table.cell(rowspan: 2, align: horizon)[*Artikeltyp*],
+      table.cell(colspan: 2)[*Korpus*],
+      table.cell(colspan: 2)[*Stichprobe*],
+      [*Anzahl*], [*Anteil*], [*Anzahl*], [*Anteil*],
+    ),
+    [News], [283], [59,6 %], [24], [48 %],
+    [Features], [71], [14,9 %], [5], [10 %],
+    [Explainers], [36], [7,6 %], [6], [12 %],
+    [Newsletter], [27], [5,7 %], [4], [8 %],
+    [Analysis], [20], [4,2 %], [4], [8 %],
+    [Ohne Tag], [14], [2,9 %], [1], [2 %],
+    [Letters], [13], [2,7 %], [5], [10 %],
+    [Obituaries], [5], [1,1 %], [1], [2 %],
+    [Callout], [3], [0,6 %], [0], [0 %],
+    [Profiles], [2], [0,4 %], [0], [0 %],
+    [Interview], [1], [0,2 %], [0], [0 %],
     table.hline(),
-    [*Gesamt*], [*475*], [*100 %*],
+    [*Gesamt*], [*475*], [*100 %*], [*50*], [*100 %*],
   ),
-  caption: [Zusammensetzung des Korpus nach Artikeltyp (Guardian-Tone-Tags, Hauptkategorie nach Priorität)],
+  caption: [Zusammensetzung des Korpus und der Stichprobe (@sec:stichprobe) nach Artikeltyp (Guardian-Tone-Tags, Hauptkategorie nach Priorität)],
 ) <tab:artikeltypen>
 
 == Stichprobe <sec:stichprobe>
 
-Es wurden 50 Artikel zufällig gezogen. Dabei wurde nur auf Artikel 9 und 16 verzichtet, da diese beiden Artikel als Beispiele für Few-Shot Prompts dienen sollen.
+Um die Extraktion zu bewerten wurden 50 der 475 Artikel zufällig gezogen (mit der Python Methode `random.sample` mit Seed 2026), sodass sich die Stichprobe reproduzieren lässt. Nur die Artikel 9 und 16 wurden ausgeommen, da sie als Beispiele für die Few-Shot-Extraktion (@sec:varianten) dienen sollen. Die Artikel Artikel wurden nach der Richtlinie aus @sec:definition annotiert und ergeben 291 Ereignisse (@tab:referenz). Alle Varianten teilen sich die Referenzannotation.
+
 
 // TODO Stichpunkte 4.4 (Stand 22.11.)
 // - genau genommen 80 Artikel gezogen (ref/sample.tsv), annotiert die ersten 50 (ref/annotated.txt)

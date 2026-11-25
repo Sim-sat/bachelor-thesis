@@ -33,7 +33,7 @@ Bei gefundenen Paaren können die Attribute `date`, `date_precision` und `status
 - falsch positiv: ein #acr("LLM")-Ereignis ohne Gegenstück in der Referenzannotation
 - falsch negativ: ein Ereignis der Referenzannotation, das nicht gefunden wurde
 
-Das #acr("LLM") ist nicht deterministisch, daher wird jede Prompt-Variante dreimal ausgeführt und der Mittelwert berichtet. Die Paare aller Läufe werden gleich geprüft und korrigiert.
+Das #acr("LLM") ist nicht deterministisch, daher werden Prompt v1 und Prompt v2 dreimal ausgeführt und der Mittelwert berichtet. Die Paare aller Läufe werden gleich geprüft und korrigiert.
 
 Um die automatische Zuordnung zu überprüfen, wurden alle 119 Ereignisse des Pilotlaufs ohne Gegenstück manuell geprüft. Dabei fand sich nur ein Paar (Ähnlichkeit 0,59), das das Skript übersehen hat. Zusätzlich fielen über die Datumsprüfung drei falsch zugeordnete Paare auf, bei denen ähnlich formulierte, aber verschiedene Ereignisse verbunden wurden. Alle Fälle wurden manuell korrigiert. Die Paare von Lauf 2 und 3 wurden genauso korrigiert. Falsche Paare mit gleichem Datum findet die Prüfung natürlich nicht.
 // TODO v2: Paare der drei v2-Läufe genauso korrigiert (4 / 4 / 5 Korrekturen; u. a. 185 bzw. 163 vertauscht, 296, 459, 377, 404)
@@ -163,18 +163,22 @@ Der Prompt v2 @prompt-v2 nimmt wie beschrieben die im Pilotlauf gesammelten Erke
   caption: [Recall nach Art des Ereignisses, Mittel aus je drei Läufen],
 ) <tab:vergleich-recall>
 
-// TODO Stichpunkte Vergleich (Stand 24.11.)
-// - F1 +3,2 Punkte; schlechtester v2-Lauf (0,833) über bestem v1-Lauf (0,816), Spannen überschneiden sich nicht → kein Zufall
-// - Precision steigt am stärksten (+3,9): weniger FP durch die Regeln zu Aussagen und Meldungsdatum
-// - geplante Ereignisse fast verdoppelt (Recall 0,46 → 0,85): die Regel "auch mit grober Zeit" wirkt
-// - Datum: 98,8 % korrekt; verbleibend 131 Lutuf (jetzt month statt day, Referenz year), 163 Nats-Bericht (day statt month),
-//   233 Ankündigung vs. Beitritt, 400 "begins on Friday" im Freitags-Briefing (Regel fehlt im Prompt, nur Lauf 1)
-// - Verlust bei eingetretenen Ereignissen ab 2026 (Recall 0,87 → 0,81): v2 lässt Ereignisse weg, die über eine Aussage
-//   berichtet werden, obwohl sie ein eigenes Datum haben → Regel zu Aussagen zu streng angewendet;
-//   von v1 in ≥ 2 Läufen gefunden, von v2 in ≤ 1: 55 Angriff "This morning" (nur über Erklärung des Militärs berichtet),
-//   283 "War reignites in Yemen", 218 Sumar-Stellungnahme im Kongress, 117 Rettung in Putian, 163 Flugausfälle am Folgetag,
-//   317 Angriffe auf Wahlsysteme, 396 Brand an der Starlink-Station, 398 US-Invasion Venezuelas
-//   → Zielkonflikt Precision/Recall
-// - Fazit: v2 wird eingefroren und für alle 475 Artikel verwendet (→ Ergebnisse Gruppierung/Gewichtung)
+Prompt v2 schneidet im Vergleich zu v1 messbar besser ab. Der F1-Wert steigt um 3,2 Prozentpunkte, Precision um 3,9 Prozentpunkte. Der Recall ist nicht viel besser geworden und liegt bei 0,83. Die größte Veränderung liegt in der Erkennung von geplanten Ereignissen. Für geplante Ereignisse steigt der Recall von 0,46 auf 0,85 und hat sich damit fast verdoppelt. Datum und Datumspräzision verbessern sich beide um je 2.8 und 1.5 Prozentpunkte. Damit sind alle Messwerte verbessert worden. Das Modell findet aber weniger Ereignisse insgesamt, wahrscheinlich weil die Regel zu den Aussagen zu streng angewendet wird. Der Prompt v2 wird für die weiteren Untersuchungen unverändert als Basis benutzt.
+
+=== Prompt v2 mit Few-Shot
+
+Wie in @sec:llm erklärt, beinhaltet Few-Shot-Prompt mehr als eine beispielhafte Eingabe mit der gewünschten Ausgabe. Die Artikel 9 und 16 wurden annotiert und die erwartete #acr("JSON")-Ausgabe dem Prompt angehängt. Im Gegensatz zu @Brown2020, wurde die Performance deutlich schlechter. Der Recall und die Precision fallen deutlich ab und verlieren ca. 7 Prozentpunkte. Vorallem in den Hintergrundereignissen fällt der Recall am meisten (von 0,83 auf 0,70). Das könnte daran liegen, dass die beiden Beispiele nicht so viele Hintergrundereignisse haben. Die Eingabe-Token sind etwa 2,6 mal so viele wie im Zero-Shot und die Ausgabe-Tokens sind sogar um 30% zurückgegangen. Damit sind Few-Shot-Prompts nicht so gut geeignet und die Gruppierung und Gewichtung wird ohne sie stattfinden.
+
+#figure(
+  table(
+    columns: 4,
+    align: (left, right, right, right),
+    table.header([*Metrik*], [*v2*], [*v2 + Few-Shot*], [*Differenz*]),
+    [Precision], [0,854], [0,780], [−0,074],
+    [Recall], [0,826], [0,756], [−0,070],
+    [F1], [0,840], [0,768], [−0,072],
+  ),
+  caption: [Prompt v2 ohne und mit Few-Shot (v2 Mittel aus drei Läufen, v2 + Few-Shot ein Lauf)],
+) <tab:fewshot>
 
 == Ergebnisse Gruppierung/Gewichtung

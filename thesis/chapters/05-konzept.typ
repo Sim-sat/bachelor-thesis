@@ -94,27 +94,5 @@ Als Evaluation wird das Wikipedia-Portal "Current events" vom September 2026 ver
 
 == Varianten <sec:varianten>
 
-// - Extraktion: Modellwahl, Einstellungen (Reasoning), Prompt; optional Freitext vs. JSON-Schema
-// - Gruppierung: Embeddings vs. LLM vs. Kombination
-// - Gewichtung: Gruppengröße vs. Jev vs. Claude
-// - Alle Extraktionsvarianten werden gegen dieselbe Referenzannotation ausgewertet
-// - Offen: konkrete Modelle und Prompt-Varianten festlegen (nach Prototyp)
-//
-// TODO Stichpunkte 5.5 (Stand 22.11.)
-// - Ausgangspunkt Prompt v1: Definition aus @sec:definition, keine Beispiele, Structured Output
-// - Prompt v1 wird zuerst in einem Pilotlauf auf den 50 annotierten Artikeln geprüft
-// - Prompt v2 wird in genau einem Schritt aus den Fehlerkategorien des Pilotlaufs abgeleitet (@evaluation);
-//   nur allgemeine Regeln, keine Anpassung an einzelne Artikel, kein weiteres Nachbessern (v3, v4 …), z. B.:
-//   - geplante Ereignisse auch mit grobem Datum ("next year") aufnehmen
-//   - beiläufig erwähnte Hintergrundereignisse aufnehmen
-//   - Äußerungen, Statistiken und Ereignisse mit nur bekanntem Meldedatum ausschließen
-//   - vage Zeitangaben nicht präziser machen als im Text
-//   - optional Few-Shot mit Artikel 9 und 16 (@sec:stichprobe)
-// - Einstellungen: Modell claude-haiku-5-5, effort medium
-// - zweistufiges Vorgehen: Varianten nur auf den annotierten Artikeln vergleichen,
-//   mit der besten Variante einmal alle 475 Artikel extrahieren → Grundlage für Gruppierung/Gewichtung
-// - Varianten für Gruppierung/Gewichtung bleiben wie in den Kommentaren oben
-//
-// Stand 24.11.: v2 abgeleitet und eingefroren (je 3 Läufe v1 und v2, Vergleich über den Mittelwert);
-//   v2 = Regeln aus der Richtlinie, die in v1 fehlten (Details in @evaluation); Few-Shot noch offen
+Alle Extraktionsvarianten benutzen das Modell `claude-haiku-5-5` mit dem Standard-Effort `medium` sowie das feste Ausgabeschema (@tab:schema) und werden mit derselben Referenzannotation verglichen. Zuerst wird ein Pilotlauf mit dem Zero-Shot-Prompt v1 (@prompt-v1) durchgeführt und die Ereignisse werden analysiert. Aus der Fehleranalyse wird in einem Schritt Prompt v2 (@prompt-v2) abgeleitet. Dabei werden keine artikelspezifischen Änderungen vorgenommen, sondern nur allgemeine, etwa das Auflösen von Unklarheiten im Prompt oder der Hinweis auf Regeln der Richtlinie, die nicht beachtet wurden. Anschließend werden die Artikel 9 und 16 (@sec:stichprobe) als Few-Shot-Beispiele ergänzt, um zu untersuchen, ob vorgemachte Beispiele die Ergebnisse verbessern. Da das Modell nicht deterministisch ist, wird über den Mittelwert mehrerer Läufe verglichen (@evaluation). Weil Ableitung und Bewertung auf denselben 50 Artikeln erfolgen, wird diese Einschränkung in @diskussion aufgegriffen. Mit der besten Variante werden schließlich alle 475 Artikel extrahiert, die die Grundlage für Gruppierung und Gewichtung bilden.
 
