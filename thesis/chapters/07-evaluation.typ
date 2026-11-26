@@ -36,7 +36,6 @@ Bei gefundenen Paaren können die Attribute `date`, `date_precision` und `status
 Das #acr("LLM") ist nicht deterministisch, daher werden Prompt v1 und Prompt v2 dreimal ausgeführt und der Mittelwert berichtet. Die Paare aller Läufe werden gleich geprüft und korrigiert.
 
 Um die automatische Zuordnung zu überprüfen, wurden alle 119 Ereignisse des Pilotlaufs ohne Gegenstück manuell geprüft. Dabei fand sich nur ein Paar (Ähnlichkeit 0,59), das das Skript übersehen hat. Zusätzlich fielen über die Datumsprüfung drei falsch zugeordnete Paare auf, bei denen ähnlich formulierte, aber verschiedene Ereignisse verbunden wurden. Alle Fälle wurden manuell korrigiert. Die Paare von Lauf 2 und 3 wurden genauso korrigiert. Falsche Paare mit gleichem Datum findet die Prüfung natürlich nicht.
-// TODO v2: Paare der drei v2-Läufe genauso korrigiert (4 / 4 / 5 Korrekturen; u. a. 185 bzw. 163 vertauscht, 296, 459, 377, 404)
 
 == Überarbeitung nach Pilotlauf
 
@@ -167,7 +166,7 @@ Prompt v2 schneidet im Vergleich zu v1 messbar besser ab. Der F1-Wert steigt um 
 
 === Prompt v2 mit Few-Shot
 
-Wie in @sec:llm erklärt, beinhaltet Few-Shot-Prompt mehr als eine beispielhafte Eingabe mit der gewünschten Ausgabe. Die Artikel 9 und 16 wurden annotiert und die erwartete #acr("JSON")-Ausgabe dem Prompt angehängt. Im Gegensatz zu @Brown2020, wurde die Performance deutlich schlechter. Der Recall und die Precision fallen deutlich ab und verlieren ca. 7 Prozentpunkte. Vorallem in den Hintergrundereignissen fällt der Recall am meisten (von 0,83 auf 0,70). Das könnte daran liegen, dass die beiden Beispiele nicht so viele Hintergrundereignisse haben. Die Eingabe-Token sind etwa 2,6 mal so viele wie im Zero-Shot und die Ausgabe-Tokens sind sogar um 30% zurückgegangen. Damit sind Few-Shot-Prompts nicht so gut geeignet und die Gruppierung und Gewichtung wird ohne sie stattfinden.
+Wie in @sec:llm erklärt, beinhaltet einen Few-Shot-Prompt mehr als eine beispielhafte Eingabe mit der gewünschten Ausgabe. Die Artikel 9 und 16 wurden annotiert und die erwartete #acr("JSON")-Ausgabe dem Prompt angehängt. Im Gegensatz zu @Brown2020 wurde die Performance deutlich schlechter. Der Recall und die Precision fallen deutlich ab und verlieren ca. 7 Prozentpunkte. Vor allem in den Hintergrundereignissen fällt der Recall am meisten (von 0,83 auf 0,70). Das könnte daran liegen, dass die beiden Beispiele nicht so viele Hintergrundereignisse haben. Die Eingabe-Token sind etwa 2,6 mal so viele wie im Zero-Shot und die Ausgabe-Tokens sind sogar um 30 % zurückgegangen. Damit sind Few-Shot-Prompts nicht so gut geeignet und die Gruppierung und Gewichtung wird ohne sie stattfinden.
 
 #figure(
   table(

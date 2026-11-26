@@ -71,7 +71,8 @@ class Events(BaseModel):
 
 EFFORT = os.environ.get("EFFORT", "medium")  # Testlauf: EFFORT=max
 THINKING = {"type": "adaptive", "display": "summarized"}  # display ändert nur, was zurückkommt
-base = pathlib.Path("runs") / f"{datetime.date.today()}_haiku_{EFFORT}"
+ALL = bool(os.environ.get("ALL"))  # ALL=1: alle Artikel statt nur der 50 annotierten
+base = pathlib.Path("runs") / f"{datetime.date.today()}_haiku_{EFFORT}{'_all' if ALL else ''}"
 RUN, i = base, 2
 while RUN.exists():  # mehrere Läufe am selben Tag: _2, _3, …
     RUN, i = base.with_name(f"{base.name}_{i}"), i + 1
@@ -79,6 +80,8 @@ RUN.mkdir(parents=True)
 client = anthropic.Anthropic()  # Reads ANTHROPIC_API_KEY.
 lines = open(sys.argv[1], encoding="utf-8").readlines()
 todo = [l.split()[0] for l in open("ref/annotated.txt") if l.strip()]  # "B" = Überschrift ohne Ereignis
+if ALL:
+    todo = [str(n) for n in range(1, len(lines) + 1)]
 
 # Few-Shot (FEWSHOT=1): Artikel 9 und 16 mit der eigenen Annotation (ref/pilot.csv) als vorgemachte Beispiele,
 # gleicher Prompt wie v2; die Artikel gehören nicht zu den 50 ausgewerteten
@@ -117,4 +120,5 @@ with open(RUN / "raw.jsonl", "w") as raw, open(RUN / "events.csv", "w", newline=
             continue
         for e in r.parsed_output.events:
             out.writerow([n, a["id"], e.description, e.date, e.date_precision, e.status])
+        raw.flush(); f.flush()  # Zwischenstand sichern
         print(f"Zeile {n}: {len(r.parsed_output.events)} Ereignisse", file=sys.stderr)
