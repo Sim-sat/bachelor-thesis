@@ -11,6 +11,9 @@ Für die Few-Shot-Variante werden die Artikel 9 und 16 mit Prompt v2 als Eingabe
 
 == Gruppierung <sec:impl-gruppierung>
 
+Aus @sec:impl-extraktion wurden aus den 2465 Ereignissen 3034416 Paare gebildet, nach Datumsvorauswahl waren es nur noch 396810 (-87%) und nach der dem Benutzen des Satz-Embedding-Modells `all-mpnet-base-v2` mit Schwellwert 0,4 waren es noch 10560 Paare. Diese Paare wurden an Jev mit der Frage `Do both descriptions refer to the same real-world event?` gegeben. Geantwortet wird entweder `same` oder `different`. 2580 Paare wurden als gleich befunden mit 4,99 Mio. Eingabe Token, mit Kosten von ca 0,20\$. Das Ergebnis waren 1867 Gruppen, mit 240 Gruppen, die mehr als ein Ereignis beinhalten. Anschließend wurde die gesamte Gruppe an das Modell `claude-haiku-5-5` gegeben, um eine Beschreibung und ein Datum zu bestimmen. Dabei wird nur übernommen, was alle Gruppen gemeinsam haben. Notwendig waren 240 Aufrufe mit Kosten von ca 0,02\$.
+
+
 == Gewichtung <sec:impl-gewichtung>
 
 == Automatische Zuordnung für die Evaluation <sec:impl-zuordnung>

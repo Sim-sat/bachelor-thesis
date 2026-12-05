@@ -44,7 +44,12 @@ Nach dem Pilotlauf wurden alle Ereignisse ohne Gegenstück manuell geprüft, um 
 
 == Bewertung der Gruppierung
 
-Die Referenzannotation wurde manuell gruppiert. Wie bei der Extraktion wird die Ausgabe manuell damit verglichen.
+Eine vollständige gruppierte Referenz wäre bei 2464 Ereignissen zu aufwendig. Deshalb wird in zwei Stufen bewertet. Im ersten Schritt wird eine geschichtete Stichprobe // Quelle?
+mit je 34 Einträgen pro Ähnlichkeitsbereich gezogen (0,1 Schritte der Ähnlichkeit ab 0,4 // noch umschreiben
+). Je Bereich wird die Hälfte der Paare zur Wahl der Schwelle der Embedding-Variante verwendet, die andere Hälfte zur Bewertung aller Verfahren. Die Markierung erfolgt nur mit der Beschreibung und dem Datum, nicht mit dem vollständigen Artikeltext. Precision, Recall und F1 werden mit der Bereichsgröße gewichtet, da ansonsten die hohen Bereiche überrepräsentiert wären.
+
+Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Ereignisse ihr zugeordnet sind und nicht dazu passen. Dadurch wird die Reinheit der Gruppen überprüft.
+
 
 == Bewertung der Gewichtung
 
@@ -180,4 +185,65 @@ Wie in @sec:llm erklärt, beinhaltet einen Few-Shot-Prompt mehr als eine beispie
   caption: [Prompt v2 ohne und mit Few-Shot (v2 Mittel aus drei Läufen, v2 + Few-Shot ein Lauf)],
 ) <tab:fewshot>
 
-== Ergebnisse Gruppierung/Gewichtung
+== Ergebnisse Gruppierung
+
+
+// TODO Stichpunkte (Tabellen):
+// - Paare markiert: 106 j, 88 n, 10 unklar; Anteil gleich je Bereich 1/34 ... 33/34
+// - Bewertungshälfte, gewichtet: Embedding (Schwelle 0,67) P 0,81 R 0,72 F1 0,76 |
+//   Haiku 0,84/0,72/0,77 | Jev 0,90/0,81/0,85; Haiku und Jev stimmen zu 95 % überein
+// - Paarbewertung nach Gruppierung zeigt Verkettung kaum (Bewertungshälfte: Jev 0,898 -> transitiv 0,894,
+//   Average 0,892) -> Ketten betreffen wenige große Gruppen, deshalb Reinheitsprüfung
+// - Reinheit 20 größte Gruppen (transitiv): 237/272 = 87,1 %, 12/20 ganz rein;
+//   Ketten: UNGA (16 von 20 falsch), Kyiv-Angriffe (5 von 8); Brücken über Monats-/Jahresangaben
+// - Average-Linkage: 98 % der Hauptereignis-Paare bleiben zusammen, 79 % der
+//   Fremdkörper werden abgetrennt; UNGA zerfällt in die Teilereignisse
+// - Verbleibend: Hamas-Angriff + "war in Gaza begins" (Fehlurteil Jev), Aufspaltung
+//   Houthi-Offensive / Perim
+// - Beispiele: Sammelereignisse aus der Extraktion (2 Wahlen in einem Ereignis),
+//   Datumsregel beim IGH-Gutachten (Juni/Juli -> 2024)
+
+#figure(
+  table(
+    columns: 4,
+    align: (left, right, right, right),
+    table.header([*Ähnlichkeit*], [*Paare gesamt*], [*gezogen*], [*davon gleich*]),
+    [0,4–0,5], [4.690], [34], [1],
+    [0,5–0,6], [2.508], [34], [6],
+    [0,6–0,7], [1.412], [34], [10],
+    [0,7–0,8], [967], [34], [25],
+    [0,8–0,9], [695], [34], [31],
+    [0,9–1,0], [288], [34], [33],
+    table.hline(),
+    [*gesamt*], [10.560], [204], [106],
+  ),
+  caption: [Geschichtete Stichprobe der Kandidatenpaare nach Ähnlichkeitsbereich und Anteil der als gleich markierten Paare (unklar als verschieden gezählt)],
+) <tab:paare-stichprobe>
+
+#figure(
+  table(
+    columns: 4,
+    align: (left, right, right, right),
+    table.header([*Verfahren*], [*Precision*], [*Recall*], [*F1*]),
+    [Embedding (Schwelle 0,67)], [0,809], [0,717], [0,760],
+    [Claude Haiku], [0,836], [0,718], [0,772],
+    [Jev], [0,898], [0,813], [0,853],
+  ),
+  caption: [Entscheidung über einzelne Paare auf der Bewertungshälfte (102 Paare), gewichtet mit der Größe der Bereiche],
+) <tab:paare-ergebnis>
+
+#figure(
+  table(
+    columns: 3,
+    align: (left, right, right),
+    table.header([*Metrik*], [*transitiv*], [*Average-Linkage*]),
+    [passende Ereignisse (Reinheit)], [237 von 272 (87,1 %)], [–],
+    [Gruppen ganz rein], [12 von 20], [–],
+    table.hline(),
+    [Hauptereignis-Paare zusammen], [1.585 von 1.585 (100 %)], [1.546 von 1.585 (97,5 %)],
+    [Fremdkörper beim Hauptereignis], [212 von 212 (100 %)], [45 von 212 (21,2 %)],
+  ),
+  caption: [Reinheit der 20 größten Gruppen der transitiven Gruppierung und Wirkung von Average-Linkage auf dieselben Ereignisse],
+) <tab:gruppen-reinheit>
+
+== Ergebnisse Gewichtung

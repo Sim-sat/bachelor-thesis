@@ -15,3 +15,7 @@
 // - Zuordnung: falsche Paare mit gleichem Datum findet die Datumsprüfung nicht
 // - Datumsauflösung sehr gut (v2 98,8 %) im Vergleich zu @Tan2023 (30,5 % Monat), aber andere Aufgabe und Modelle
 
+
+// TODO Gruppierung notieren: Sammelereignisse (Regel "ein Ereignis" verletzt); uneinheitliche Angaben
+// zum Angreifer (Pipeline); Markierung durch eine Person; 204 Paare auch zur Wahl von Jev
+// genutzt; Haiku-Prüfung großer Gruppen als Ausblick
