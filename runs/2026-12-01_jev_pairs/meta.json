@@ -1,0 +1,14 @@
+{
+  "events": "runs/2026-11-26_haiku_medium_all/events.csv",
+  "min_sim": 0.4,
+  "embedding": "all-mpnet-base-v2",
+  "date_rule": "enthalten oder ±1 Tag",
+  "jev_model": "jev-latest",
+  "jev_question": {
+    "instructions": "Do both descriptions refer to the same real-world event?",
+    "criteria": {
+      "same": "The same happening, possibly worded differently, or one being a direct part or immediate effect of the other.",
+      "different": "Different happenings, e.g. a different action, place or main actor, or a later reaction to the first."
+    }
+  }
+}

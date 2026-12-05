@@ -1,0 +1,8 @@
+{
+  "source": "runs/2026-12-01_jev_pairs/groups.csv",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt": "The following descriptions, taken from different news articles, all refer to the same real-world event.\nWrite one description of this event: one English sentence in the present tense, saying who did what and where if known.\nOnly state what the descriptions agree on; leave out details that only some of them mention or that contradict each other.\n\n{items}",
+  "date_rule": "genaueste Angaben; Spanne <= 1 Tag: häufigstes, sonst Monat bzw. Jahr, das alle umfasst",
+  "status_rule": "occurred, sobald ein Mitglied occurred"
+}
