@@ -48,7 +48,7 @@ Eine vollständige gruppierte Referenz wäre bei 2464 Ereignissen zu aufwendig. 
 mit je 34 Einträgen pro Ähnlichkeitsbereich gezogen (0,1 Schritte der Ähnlichkeit ab 0,4 // noch umschreiben
 ). Je Bereich wird die Hälfte der Paare zur Wahl der Schwelle der Embedding-Variante verwendet, die andere Hälfte zur Bewertung aller Verfahren. Die Markierung erfolgt nur mit der Beschreibung und dem Datum, nicht mit dem vollständigen Artikeltext. Precision, Recall und F1 werden mit der Bereichsgröße gewichtet, da ansonsten die hohen Bereiche überrepräsentiert wären.
 
-Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Ereignisse ihr zugeordnet sind und nicht dazu passen. Dadurch wird die Reinheit der Gruppen überprüft.
+Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Ereignisse ihr zugeordnet sind und nicht dazu passen, um die Reinheit der Gruppen zu überprüfen. Dieser Schritt ist notwendig, weil sonst kaum erkannt werden kann, ob Ketten aus Ereignissen entstehen, die zwei ungleiche Ereignisse über Umwege zu einer Gruppe zuordnen würden.
 
 
 == Bewertung der Gewichtung
@@ -187,21 +187,7 @@ Wie in @sec:llm erklärt, beinhaltet einen Few-Shot-Prompt mehr als eine beispie
 
 == Ergebnisse Gruppierung
 
-
-// TODO Stichpunkte (Tabellen):
-// - Paare markiert: 106 j, 88 n, 10 unklar; Anteil gleich je Bereich 1/34 ... 33/34
-// - Bewertungshälfte, gewichtet: Embedding (Schwelle 0,67) P 0,81 R 0,72 F1 0,76 |
-//   Haiku 0,84/0,72/0,77 | Jev 0,90/0,81/0,85; Haiku und Jev stimmen zu 95 % überein
-// - Paarbewertung nach Gruppierung zeigt Verkettung kaum (Bewertungshälfte: Jev 0,898 -> transitiv 0,894,
-//   Average 0,892) -> Ketten betreffen wenige große Gruppen, deshalb Reinheitsprüfung
-// - Reinheit 20 größte Gruppen (transitiv): 237/272 = 87,1 %, 12/20 ganz rein;
-//   Ketten: UNGA (16 von 20 falsch), Kyiv-Angriffe (5 von 8); Brücken über Monats-/Jahresangaben
-// - Average-Linkage: 98 % der Hauptereignis-Paare bleiben zusammen, 79 % der
-//   Fremdkörper werden abgetrennt; UNGA zerfällt in die Teilereignisse
-// - Verbleibend: Hamas-Angriff + "war in Gaza begins" (Fehlurteil Jev), Aufspaltung
-//   Houthi-Offensive / Perim
-// - Beispiele: Sammelereignisse aus der Extraktion (2 Wahlen in einem Ereignis),
-//   Datumsregel beim IGH-Gutachten (Juni/Juli -> 2024)
+Von den 204 Paaren der Stichprobe (@tab:paare-stichprobe) wurden 106 als gleich markiert. Der Anteil gleicher Paare steigt deutlich an mit steigender Ähnlichkeit. Während im Ähnlichkeitsbereich 0,4-0,5 nur ein Paar von 34 gleich markiert wurde, waren es im Ähnlichkeitsbereich 0,7-0,8 bereits 25 von 34. Eine hohe Ähnlichkeit reicht aber trotzdem nicht aus, um Gruppen zu bilden.
 
 #figure(
   table(
@@ -219,6 +205,19 @@ Wie in @sec:llm erklärt, beinhaltet einen Few-Shot-Prompt mehr als eine beispie
   ),
   caption: [Geschichtete Stichprobe der Kandidatenpaare nach Ähnlichkeitsbereich und Anteil der als gleich markierten Paare (unklar als verschieden gezählt)],
 ) <tab:paare-stichprobe>
+
+
+Es wurden drei Verfahren benutzt und verglichen:
+/ Embedding: es wurde ein Schwellwert von 0,67 benutzt, da dieser den höchsten F1-Wert mit 0,760 erreicht. Da auf der ersten Hälfte die Schwelle bestimmt wurde, wurden nur auf der anderen Hälfte bewertet.
+/ Claude Haiku: schneidet kaum besser ab, als der Embedding Ansatz, verursacht aber deutlich höhere Kosten.
+/ Jev: im Vergleich zu Claude Haiku schneidet Jev bei reduzierten Kosten von rund 70% besser ab als die anderen beiden Varianten. Jev erreicht einen F1-Wert von 0,853, und damit +0,081 gegenüber Haiku und +0,093 gegenüber dem Embedding. Precision und Recall steigen beide an. Verkettungen treten vor allem in großen Gruppen auf und können dort zu fehlerhaften Zuordnungen führen. Daher wurde die Reinheit der 20 größten zusätzlich geprüft.
+
+Bei transitiver Gruppierung passen 87,1% der Ereignisse, 12 von 20 Gruppen sind rein. Die Fehler kozentrieren sich auf wenige Gruppe wie die Gruppe der UN-Generalversammlung. Dort betreffen 4 der 20 Ereignisse nur das Treffen selbst und der Rest sind Randereignisse von anderen Akteuren wie Trump und Burnham. Außerdem entstehen sie ähnliche Ereignisse, die zu verschiedenen Zeitpunken stattfinden, aber ein Ereignis eine unspezifischere Datumsangaben hat wie z.~B. ein Angriff auf Tankstellen in Kyiv am 11.09.2026 und ein Angriff auf Rechenzentren am 23.09.2026, die über Ereignisse mit der Angabe ‚September 2026‘ verbunden wurden. Man könnte hier natürlich eine Übereinstimmung der Datumspräzision fordern, aber das würde die ohnehin schon geringe Gruppengrößen weiter verkleinern. Durch Average-Linkage bleiben die Hauptereignisse fast vollständig zusammen, nur 39 Paare werden hier verloren (97,5%). Dafür sinkt die Zahl der Paare aus Hauptereignis und Fremdkörper in derselben Gruppe von 212 auf nur noch 45 und erzeugt dadurch deutlich reinere Gruppen. Entscheidend ist auch die Reihenfolge: Werden die Links nicht nach der Wahrscheinlichkeit von Jev, sondern zufällig verarbeitet, bleiben nur 78–91 % der Paare eines Hauptereignisses zusammen. Vor allem die großen Gruppen, die durch ein falsches Ereignis verbunden wurden, zerfallen dadurch, wie die Gruppe der UN-Generalversammlung.
+
+Ebenso bleiben Fehlerurteile von Jev bestehen. Der Angriff der Hamas am 07.10.2023 und der Beginn des Krieges in Gaza werden als dasselbe Ereignis beurteilt und bilden eine Gruppe. Außerdem gibt es unreine Beschreibungen, die zwei Ereignisse beschreiben ("Wahl in Berlin und Mecklenburg-Vorpommern"). Diese gehören zu zwei Gruppen und sind damit eigentlich nicht vollständig korrekt in einer bestimmten Gruppe zuordbar. Diese Fehler werden nicht gemessen. Die Datumsregel, dass bei widersprüchlichen Datumangaben die unspezifischere genommen wird, wird in 3 von 204 Gruppen verwendet, etwa beim Gutachten des internationalen Gerichtshofs zur israelischen Besatzung, für das einmal Juni und einmal Juli 2024 berichtet wurde. Dort wurde dann das Jahr 2024 für die Gruppe gewählt.
+
+
+
 
 #figure(
   table(

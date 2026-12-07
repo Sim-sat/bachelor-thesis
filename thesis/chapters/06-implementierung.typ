@@ -11,7 +11,17 @@ Für die Few-Shot-Variante werden die Artikel 9 und 16 mit Prompt v2 als Eingabe
 
 == Gruppierung <sec:impl-gruppierung>
 
-Aus @sec:impl-extraktion wurden aus den 2465 Ereignissen 3034416 Paare gebildet, nach Datumsvorauswahl waren es nur noch 396810 (-87%) und nach der dem Benutzen des Satz-Embedding-Modells `all-mpnet-base-v2` mit Schwellwert 0,4 waren es noch 10560 Paare. Diese Paare wurden an Jev mit der Frage `Do both descriptions refer to the same real-world event?` gegeben. Geantwortet wird entweder `same` oder `different`. 2580 Paare wurden als gleich befunden mit 4,99 Mio. Eingabe Token, mit Kosten von ca 0,20\$. Das Ergebnis waren 1867 Gruppen, mit 240 Gruppen, die mehr als ein Ereignis beinhalten. Anschließend wurde die gesamte Gruppe an das Modell `claude-haiku-5-5` gegeben, um eine Beschreibung und ein Datum zu bestimmen. Dabei wird nur übernommen, was alle Gruppen gemeinsam haben. Notwendig waren 240 Aufrufe mit Kosten von ca 0,02\$.
+Aus @sec:impl-extraktion wurden aus den 2465 Ereignissen 3034416 Paare gebildet, nach Datumsvorauswahl waren es nur noch 396810 (-87%) und nach der dem Benutzen des Satz-Embedding-Modells `all-mpnet-base-v2` mit Schwellwert 0,4 waren es noch 10560 Paare. Anschließend wurden drei Varianten ausgeführt und am Ende miteinander verglichen.
+
+/ Embedding-Modell: das Embedding-Modell, das auch zur Vorauswahl benutzt wurde, wird mit einem Schwellwert von 0,67 verwendet, um Paare festzustellen. Die Schwelle wurde festgestellt indem in 0,01er Schritten der F1-Wert verglichen wurde. Der F1-Wert ist relativ stabil im Ähnlichkeitsbereich von 0,62 bis 0,70 und liegt immer über 0,70. Die Schwelle wurde mit der einen Hälfte der Stichprobe erstellt und auf der anderen Hälfte wird bewertet.
+Für beide folgenden Varianten wurden die Paare übergeben mit der Frage `Do both descriptions refer to the same real-world event?`. Geantwortet wird entweder `same` oder `different`. Same ist definiert als "The same happening, possibly worded differently, or one being a direct part or immediate effect of the other.", different ist definiert als "different: Different happenings, e.g. a different action, place or main actor, or a later reaction to the first." // eventuell in Anhang verschieben
+/ Claude Haiku 5.5: Lief nur auf der Stichprobe und hat dabei Kosten von ca 0,014\$ produziert.
+/ `jev-1.14.0`: Jev wurde mit Fragetyp `choice` statt `noul` verwendet, da er
+  - eine Wahrscheinlichkeit ausgibt, die im Nachgang verwendet wird um die Paare absteigend zu sortieren. Dies hat in Tests eine deutlich besseres Ergebnis erzeugt, als eine zufällige Sortierung.
+  - beiden Antworten eine Beschreibung mitgegeben werden kann
+  Da Jev auf der Stichprobe besser abschneidet als Claude bei deutlich geringeren Kosten wurde damit die gesamte Gruppierung durchgeführt. 2580 Paare wurden als gleich befunden mit 4,99 Mio. Eingabe Token, mit Kosten von ca 0,20\$. Das Ergebnis waren 1867 Gruppen, mit 240 Gruppen, die mehr als ein Ereignis beinhalten. Verwendet wurde ein average-linkage Verfahren, bei dem eine Verbindung von zwei Gruppen nur geschieht, wenn mindestens 50% der Paare eine Verbindung haben.
+
+Für die beste Variante werden anschließend pro Gruppe die gesamte Gruppe an das Modell `claude-haiku-5-5` gegeben, um eine Beschreibung und ein Datum zu bestimmen. Dabei wird nur übernommen, was alle Beschreibungen der Ereignisse gemeinsam haben. Notwendig waren 240 Aufrufe mit Kosten von ca 0,02\$. Jev kann hier nicht benutzt werden, da es keine Textausgabe produziert.
 
 
 == Gewichtung <sec:impl-gewichtung>
