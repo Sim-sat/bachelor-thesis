@@ -1,0 +1,13 @@
+{
+  "jev_model": "jev-latest",
+  "jev_question": {
+    "instructions": "Do both descriptions refer to the same real-world event?",
+    "criteria": {
+      "same": "The same happening, possibly worded differently, or one being a direct part or immediate effect of the other.",
+      "different": "Different happenings, e.g. a different action, place or main actor, or a later reaction to the first."
+    }
+  },
+  "claude_model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt": "Do both descriptions refer to the same real-world event?\n\nsame: The same happening, possibly worded differently, or one being a direct part or immediate effect of the other.\ndifferent: Different happenings, e.g. a different action, place or main actor, or a later reaction to the first.\n\nEvent A: {a}\nEvent B: {b}"
+}

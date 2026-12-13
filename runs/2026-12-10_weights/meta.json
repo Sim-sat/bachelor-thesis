@@ -1,0 +1,17 @@
+{
+  "source": "runs/2026-12-04_groups/groups.csv",
+  "jev_model": "jev-latest",
+  "jev_question": {
+    "instructions": "Global significance of this news event",
+    "criteria": [
+      "Local: relevant only to a city or region",
+      "National: relevant to one country",
+      "Regional: affects several countries",
+      "International: consequences for many countries or major power blocs",
+      "Global: worldwide consequences, historic significance"
+    ]
+  },
+  "claude_model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt": "Rate the global significance of this news event as a number from 0 to 4. Decimals are allowed.\n0 = Local: relevant only to a city or region\n1 = National: relevant to one country\n2 = Regional: affects several countries\n3 = International: consequences for many countries or major power blocs\n4 = Global: worldwide consequences, historic significance\n\nEvent: {event}"
+}

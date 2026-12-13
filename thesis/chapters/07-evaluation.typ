@@ -44,9 +44,8 @@ Nach dem Pilotlauf wurden alle Ereignisse ohne Gegenstück manuell geprüft, um 
 
 == Bewertung der Gruppierung
 
-Eine vollständige gruppierte Referenz wäre bei 2464 Ereignissen zu aufwendig. Deshalb wird in zwei Stufen bewertet. Im ersten Schritt wird eine geschichtete Stichprobe // Quelle?
-mit je 34 Einträgen pro Ähnlichkeitsbereich gezogen (0,1 Schritte der Ähnlichkeit ab 0,4 // noch umschreiben
-). Je Bereich wird die Hälfte der Paare zur Wahl der Schwelle der Embedding-Variante verwendet, die andere Hälfte zur Bewertung aller Verfahren. Die Markierung erfolgt nur mit der Beschreibung und dem Datum, nicht mit dem vollständigen Artikeltext. Precision, Recall und F1 werden mit der Bereichsgröße gewichtet, da ansonsten die hohen Bereiche überrepräsentiert wären.
+Eine vollständige gruppierte Referenz wäre bei 2464 Ereignissen zu aufwendig. Deshalb wird in zwei Stufen bewertet. Im ersten Schritt wird eine geschichtete Stichprobe mit je 34 Einträgen pro Ähnlichkeitsbereich gezogen (0,1 Schritte der Ähnlichkeit ab 0,4 // noch umschreiben
+). Je Bereich wird die Hälfte der Paare zur Wahl der Schwelle der Embedding-Variante verwendet, die andere Hälfte zur Bewertung aller Verfahren. Die Markierung erfolgt nur mit der Beschreibung und dem Datum, nicht mit dem vollständigen Artikeltext. Die Ergebnisse werden mit der Bereichsgröße gewichtet, da ansonsten die hohen Bereiche überrepräsentiert wären (vgl. @Cochran1977[Kap. 5]). Anschließend werden mit den gewichteten Werten Recall, Precision und F1 gebildet.
 
 Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Ereignisse ihr zugeordnet sind und nicht dazu passen, um die Reinheit der Gruppen zu überprüfen. Dieser Schritt ist notwendig, weil sonst kaum erkannt werden kann, ob Ketten aus Ereignissen entstehen, die zwei ungleiche Ereignisse über Umwege zu einer Gruppe zuordnen würden.
 

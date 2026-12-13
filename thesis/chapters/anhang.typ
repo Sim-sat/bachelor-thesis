@@ -21,6 +21,33 @@
   kind: raw,
 ) <prompt-v2>
 
+// Paarfrage aus runs/2026-11-29_judge/meta.json (figures/judge.json),
+// Gruppenbeschreibung aus runs/2026-12-04_groups/meta.json (figures/group-description.json).
+#let judge = json("../figures/judge.json")
+#let jq = judge.jev_question
+#figure(
+  align(left, text(size: 8pt, raw(
+    "instructions: " + jq.instructions + "\n\ncriteria:\n" +
+    jq.criteria.pairs().map(((k, v)) => "  " + k + ": " + v).join("\n") +
+    "\n\nstate:\n  event_a: {description, date, precision}\n  event_b: {description, date, precision}",
+    block: true))),
+  caption: [Frage an Jev zur Gruppierung (Fragetyp `Choice`)],
+  kind: raw,
+) <prompt-jev-paar>
+
+#figure(
+  align(left, text(size: 8pt, raw(judge.prompt, block: true))),
+  caption: [Prompt an Claude Haiku zum Vergleich der Paare (Modell #raw(judge.claude_model), effort #raw(judge.effort), Ausgabe `same: bool`)],
+  kind: raw,
+) <prompt-haiku-paar>
+
+#let gd = json("../figures/group-description.json")
+#figure(
+  align(left, text(size: 8pt, raw(gd.prompt, block: true))),
+  caption: [Prompt zur Beschreibung der Gruppen (Modell #raw(gd.model), effort #raw(gd.effort)); `{items}` enthält die Beschreibungen aller Mitglieder],
+  kind: raw,
+) <prompt-gruppe>
+
 = Skripte zur Datenanalyse <anhang-skripte>
 
 #figure(
@@ -65,3 +92,33 @@
   ),
   caption: [Vortest der Gewichtung mit zehn Aufrufen je Ereignis],
 ) <tab:vortest>
+
+#pagebreak(weak: true)
+#figure(
+  text(size: 8pt, table(
+    columns: (auto, auto, 1fr, auto, auto),
+    align: (right, left, left, center, center),
+    table.header([*Nr.*], [*Datum*], [*Beschreibung*], [*passt*], [*AL*]),
+    [1], [09/2026], [Andy Burnham meets US president Donald Trump at the UN General Assembly in New York.], [n], [B],
+    [2], [09/2026], [Donald Trump is expected to hold meetings with senior European leaders at the UN General Assembly in New York City.], [n], [F],
+    [3], [09/2026], [The UN General Assembly convenes in New York.], [j], [A],
+    [4], [09/2026], [Trump meets the six Gulf Cooperation Council member states at the UN General Assembly in New York.], [n], [G],
+    [5], [09/2026], [Volodymyr Zelenskyy and Donald Trump are scheduled to meet in New York during the UN General Assembly.], [n], [C],
+    [6], [09/2026], [Donald Trump and Volodymyr Zelenskyy are expected to hold a face-to-face meeting on the sidelines of the UN General Assembly in New York.], [n], [C],
+    [7], [09/2026], [Heads of government meet at the UN General Assembly in New York.], [j], [A],
+    [8], [09/2026], [Iranian president Masoud Pezeshkian addresses the UN General Assembly in New York.], [n], [E],
+    [9], [22.09.], [The UN General Assembly general debate begins in New York.], [j], [A],
+    [10], [22.09.], [The UN General Assembly opens in New York.], [j], [A],
+    [11], [22.09.], [Donald Trump addresses the United Nations General Assembly in New York.], [n], [D],
+    [12], [22.09.], [Most of the Iranian delegation walks out of the hall during Donald Trump's speech at the UN General Assembly in New York.], [n], [D],
+    [13], [22.09.], [Volodymyr Zelenskyy met Donald Trump at the UN headquarters in New York to discuss efforts to end the war with Russia, including a possible energy ceasefire.], [n], [C],
+    [14], [22.09.], [Andy Burnham meets Donald Trump face-to-face in New York on the sidelines of the UN general assembly.], [n], [B],
+    [15], [22.09.], [Donald Trump meets Prime Minister Andy Burnham on the fringes of the UN General Assembly in New York.], [n], [B],
+    [16], [22.09.], [Donald Trump holds his first in-person meeting with Andy Burnham at the UN in New York.], [n], [B],
+    [17], [22.09.], [Volodymyr Zelenskyy meets Donald Trump in the United States.], [n], [C],
+    [18], [23.09.], [Iranian President Masoud Pezeshkian is due to address the UN General Assembly in New York.], [n], [E],
+    [19], [23.09.], [Delcy Rodríguez addresses the UN General Assembly in New York.], [n], [H],
+    [20], [23.09.], [Zelenskyy meets world leaders at the UN General Assembly in New York.], [n], [A],
+  )),
+  caption: [Gruppe zur UN-Generalversammlung bei transitiver Gruppierung: manuelle Markierung (passt zum Hauptereignis j/n) und Gruppe nach Average-Linkage (AL, Buchstaben nach Größe)],
+) <tab:unga>
