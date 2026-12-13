@@ -26,6 +26,41 @@ Für die beste Variante werden anschließend pro Gruppe die gesamte Gruppe an da
 
 == Gewichtung <sec:impl-gewichtung>
 
+// Stichpunkte, noch ausformulieren
+- Skript `weight.py`: Eingabe `groups.csv` aus der Gruppierung (1.867 Gruppen), Ausgabe `weights.csv` mit allen drei Varianten, dazu Rohantworten und Metadaten (Modell, Frage, Prompt)
+- Eingabe je Gruppe nur die Gruppenbeschreibung (`description`), kein Datum und kein Artikeltext (@sec:gewichtung)
+- Gruppengröße: steht schon in `groups.csv` (Anzahl Artikel), wird nur übernommen, kein Modellaufruf
+- Jev:
+  - angefragt als `jev-latest`, laut Rohantworten bei allen 1.867 Aufrufen `jev-1.14.0`
+  - Fragetyp `score` mit der Anweisung `Global significance of this news event` und den fünf Stufen 0–4 als Kriterien (lokal bis global)
+  - Jev liefert je Stufe eine Wahrscheinlichkeit; der Score ist der Erwartungswert darüber, also eine kontinuierliche Zahl zwischen 0 und 4, die sich gut sortieren lässt
+  - zusätzlich eine Konfidenz (Mittel 0,67; bei 33 Gruppen 0,0)
+- Claude:
+  - `claude-haiku-5-5`, Effort `medium`, Adaptive Thinking, Structured Output mit einer Pydantic-Klasse mit dem einzigen Feld `score`
+  - Prompt mit denselben fünf Stufen, Antwort als Zahl von 0 bis 4, Dezimalstellen erlaubt
+  - der Score wird direkt vom Modell geschätzt, es gibt keine Wahrscheinlichkeiten je Stufe
+  - Haiku nutzt oft Zwischenwerte: 0,5 (395×), 1,5 (379×), 2,5 (209×); insgesamt nur 34 verschiedene Werte
+  - gedacht wird selten: im Mittel 52 Ausgabe-Tokens je Aufruf, maximal 284
+- je Gruppe ein Aufruf pro Modell, keine Wiederholungen (Streuung siehe Vortest, @tab:vortest)
+- 8 parallele Aufrufe; das Skript ist fortsetzbar und überspringt fertige Gruppen; keine Fehler, alle 1.867 Gruppen bewertet
+- Tokens und Kosten: Jev 0,67 Mio. Eingabe-Tokens (ca. 0,03~\$, Preis laut Drittquellen), Haiku 0,67 Mio. Eingabe- und 0,10 Mio. Ausgabe-Tokens (ca. 0,12~\$)
+
+=== Abgleich mit Wikipedia
+
+- `wiki_parse.py`: Monatsarchiv des Portals _Current events_ als HTML gespeichert und in 639 Einträge an 30 Tagen zerlegt
+  - ein Eintrag ist ein Listenpunkt ohne Unterliste; übergeordnete Punkte (Themen wie „2026 Iran war“) werden nur als Pfad in der Spalte `topic` mitgespeichert, aber nicht abgeglichen
+  - Quellenangaben in Klammern am Satzende werden entfernt
+- `wiki_match.py`: Zuordnung Eintrag → Gruppe, gleiches Vorgehen wie bei der Gruppierung (@sec:impl-gruppierung)
+  - Datumsregel: Gruppen mit Präzision `day` höchstens ±1 Tag Abstand, bei `month` und `year` muss das Datum des Eintrags im Zeitraum liegen
+  - Vorauswahl mit `all-mpnet-base-v2`, Schwelle 0,4: 1.310 Kandidatenpaare, 325 Einträge haben mindestens einen Kandidaten
+  - Jev (`choice`, dieselbe Frage wie bei der Gruppierung) beurteilt jedes Paar: 178 Paare `same`, 0,66 Mio. Eingabe-Tokens
+  - je Eintrag gilt die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer: 124 Einträge, 115 verschiedene Gruppen
+- `label_wiki.py`: manuelle Prüfung, gespeichert in `ref/wiki_zuordnung.csv`
+  - zuerst die 124 besten Zuordnungen
+  - danach 57 weitere Paare mit Wahrscheinlichkeit für `same` ≥ 0,5, weil eine Gruppe auch Teil eines Eintrags sein kann und aufgespaltene Gruppen sonst nicht zählen würden
+  - Ergebnis: 161 Paare gleich, 20 verschieden; Kriterium siehe @sec:bewertung-gewichtung
+- `weight_eval.py`: Auswertung der drei Varianten gegen die Zuordnung (@sec:bewertung-gewichtung)
+
 == Automatische Zuordnung für die Evaluation <sec:impl-zuordnung>
 
 Die extrahierten Ereignisse der 50 Artikel werden mittels Satz-Embeddings mit den Ereignissen der Referenzannotation verglichen. Verwendet wird das Modell `all-mpnet-base-v2`#footnote[#link("https://huggingface.co/sentence-transformers/all-mpnet-base-v2")] aus der Familie der Sentence-BERT-Modelle (siehe @sec:aehnlichkeit), das auf über einer Milliarde englischer Satzpaare trainiert wurde. Es wurde lokal auf der CPU ausgeführt. Verglichen werden nur Ereignisse innerhalb desselben Artikels. Als Schwelle wurde 0,6 gewählt, ihre Eignung wird in @evaluation geprüft. Die Paare werden gierig zugeordnet: Sie werden absteigend nach Ähnlichkeit vergeben, wobei jedes Ereignis höchstens einmal zugeordnet wird. Der Vorteil eines Satz-Embedding-Modells liegt in der Wiederholbarkeit der Bewertung und in der Zeitersparnis, da das Überprüfen der vorgeschlagenen Paare deutlich schneller geht als das manuelle Bilden der Paare. So können mehrere Varianten mit geringem Aufwand verglichen werden. Das Datum wird bei der Zuordnung bewusst nicht verwendet, sondern erst für die gefundenen Paare verglichen (siehe @evaluation).

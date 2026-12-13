@@ -50,9 +50,26 @@ Eine vollständige gruppierte Referenz wäre bei 2464 Ereignissen zu aufwendig. 
 Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Ereignisse ihr zugeordnet sind und nicht dazu passen, um die Reinheit der Gruppen zu überprüfen. Dieser Schritt ist notwendig, weil sonst kaum erkannt werden kann, ob Ketten aus Ereignissen entstehen, die zwei ungleiche Ereignisse über Umwege zu einer Gruppe zuordnen würden.
 
 
-== Bewertung der Gewichtung
+== Bewertung der Gewichtung <sec:bewertung-gewichtung>
 
 Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der als international oder global wichtig eingestuften Ereignisgruppen dort auftauchen. // wird noch geändert
+
+// Stichpunkte, noch ausformulieren
+- Grundgesamtheit: nur Gruppen mit Datum im September 2026 (664 von 1.867), weil das Septemberportal ältere oder spätere Ereignisse nicht enthalten kann; 4 Gruppen außerhalb des Septembers mit Wikipedia-Treffer werden ignoriert
+- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde (Ablauf in @sec:impl-gewichtung)
+- Kriterium der manuellen Prüfung: Ist das Ereignis der Gruppe im Eintrag enthalten, gleich oder als Teil?
+  - gleich: Gruppe und Eintrag beschreiben dasselbe, oder die Gruppe ist ein Teil des Eintrags (Angriff auf Kyjiw mit zwei Toten im Eintrag zu landesweiten Angriffen mit acht Toten; Stimmabgabe von Magdalena Andersson in der Wahl in Schweden)
+  - verschieden: der Eintrag ist nur ein Teil der Gruppe (Einnahme von Mokha gegenüber der gesamten Huthi-Offensive), die Gruppe ist nur Ursache (Vulkanausbruch als Grund einer Flughafenschließung), Folge oder Reaktion (Einbestellung des Botschafters gegenüber Schließung des Konsulats; Festnahme nach einer Notlandung)
+  - Grund für die Regel: Wikipedia fasst anders zusammen als die Ereignisdefinition dieser Arbeit; mal bündelt ein Tageseintrag mehrere Ereignisse, mal wird ein laufendes Geschehen auf viele Meldungen verteilt
+- Metriken; rangbasiert, weil die Gruppengröße ganzzahlig ist und die Scores verschieden skaliert sind:
+  - AUC: Wahrscheinlichkeit, dass eine zufällige Gruppe in Wikipedia höher bewertet ist als eine zufällige andere; Gleichstand zählt halb; 0,5 entspricht Zufall; 95-%-Intervall per Bootstrap (1.000 Ziehungen)
+  - Precision\@k für $k = 10, 25, 50, 100$: Anteil der Wikipedia-Gruppen unter den $k$ höchstbewerteten, Gleichstände an der Grenze anteilig
+  - Anteil in Wikipedia je Stufe (Score gerundet) bzw. je Gruppengröße
+  - Spearman-Korrelation der Varianten untereinander
+- Einschränkungen (für @diskussion):
+  - Themenüberschriften werden nicht abgeglichen: Der Gipfel Trump–Xi (7 Artikel) und die UN-Generalversammlung (5 Artikel) stehen im Portal nur als Überschrift und zählen deshalb nicht; viele Überschriften sind Sammelthemen ohne eigenes Datum („Russo-Ukrainian war“) und hätten fast jede Gruppe zum Treffer gemacht
+  - geprüft wurden nur Paare mit Ähnlichkeit ≥ 0,4 und hoher Wahrscheinlichkeit für `same`; das Endergebnis der Wahl in Schweden passt eigentlich zu Eintrag 379, Jev gab dort aber nur 0,17
+  - auch unbedeutende Teilereignisse zählen als Treffer (Stimmabgabe Andersson); Wikipedia misst damit eher, worüber berichtet wurde, als weltweite Bedeutung
 
 == Ergebnisse Extraktion
 
@@ -245,3 +262,31 @@ Ebenso bleiben Fehlerurteile von Jev bestehen. Der Angriff der Hamas am 07.10.20
 ) <tab:gruppen-reinheit>
 
 == Ergebnisse Gewichtung
+
+// Stichpunkte, noch ausformulieren
+- 148 von 664 Septembergruppen (22,3~%) sind in Wikipedia; zufälliges Sortieren ergäbe also eine Precision von 0,22
+- Gruppengröße ist die beste Variante (@tab:gewichtung): AUC 0,621, 9,7 der 10 größten Gruppen sind in Wikipedia
+  - der Anteil steigt klar mit der Größe: 1 Artikel 18~%, 2 Artikel 28~%, 3–4 Artikel 51~%, 5–9 Artikel 64~%, ab 10 Artikeln 100~% (6 von 6)
+- Jev und Haiku liegen nur wenig über Zufall und fast gleichauf (AUC 0,569 und 0,572, Intervalle überlappen stark)
+  - Spearman Jev–Haiku 0,88, mit der Gruppengröße nur 0,24 bzw. 0,21: beide Modelle bewerten ähnlich, aber etwas anderes als die Menge der Berichterstattung
+  - ab Stufe 3 (Score ≥ 2,5, international oder global) sind 27~% (Jev, 56 von 210) bzw. 29~% (Haiku, 50 von 171) in Wikipedia, kaum mehr als 22~% insgesamt
+  - Stufe 4: Jev 1 von 9, Haiku 3 von 4
+  - Jev Precision\@10 nur 0,10: die Top 10 sind meist Einzelartikel mit globalem Thema (Altman und Amodei vor dem UN-Sicherheitsrat, UN-Treffen zur Pandemievorsorge, antarktisches Meereis); zwei davon (Gipfel Trump–Xi, UN-Generalversammlung) stehen im Portal nur als Überschrift, deshalb ist Precision\@k bei kleinem $k$ unsicher und die AUC das Hauptmaß
+  - Haiku Precision\@10 0,44: die Top 10 betreffen fast alle den Iran-Krieg
+- die Konfidenz von Jev taugt nicht als Filter (AUC 0,576 bei Konfidenz ≥ 0,5 gegenüber 0,570 darunter)
+- Wirkung der erweiterten Prüfung: nur mit den besten Zuordnungen (111 Gruppen) lag die AUC bei 0,641 / 0,605 / 0,615; mit den weiteren Paaren sinken Jev und Haiku stärker als die Gruppengröße, weil die neuen Treffer oft kleine Teilereignisse sind, die beide Modelle zu Recht niedrig bewerten
+- Kosten der gesamten Gewichtung ca. 0,15~\$ (Jev ca. 0,03~\$, Haiku ca. 0,12~\$), dazu ca. 0,03~\$ für den Abgleich mit Wikipedia
+
+#figure(
+  table(
+    columns: 6,
+    align: (left, right, right, right, right, right),
+    table.header([*Variante*], [*AUC [95-%-KI]*], [*P\@10*], [*P\@25*], [*P\@50*], [*P\@100*]),
+    [Gruppengröße], [0,621 [0,58; 0,66]], [0,97], [0,70], [0,61], [0,46],
+    [Jev], [0,569 [0,52; 0,62]], [0,10], [0,21], [0,28], [0,30],
+    [Claude Haiku], [0,572 [0,52; 0,62]], [0,44], [0,33], [0,36], [0,32],
+    table.hline(),
+    [Zufall], [0,500], [0,22], [0,22], [0,22], [0,22],
+  ),
+  caption: [Vergleich der Gewichtung mit dem Wikipedia-Portal _Current events_ (664 Gruppen im September 2026, davon 148 in Wikipedia)],
+) <tab:gewichtung>

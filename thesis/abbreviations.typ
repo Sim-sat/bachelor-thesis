@@ -9,4 +9,5 @@
   LLM: ("LLM", "Large Language Model"),
   NLP: ("NLP", "Natural Language Processing"),
   IE: ("IE", "Informationsextraktion"),
+  AUC: ("AUC", "Area under the ROC Curve"),
 )

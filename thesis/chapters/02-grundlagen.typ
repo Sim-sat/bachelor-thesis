@@ -21,6 +21,28 @@ Die Ausgabe eines #acr("LLM")s werden besser, wenn es statt die Aufgabe direkt z
 
 Antworten eines #acr("LLM")s sind für einen Menschen gut verständlich. Sollen diese Antworten allerdings maschinell weiterverarbeitet werden (z.~B. in #acr("JSON")), ist natürliche Sprache nicht geeignet. Claude bietet daher die Funktion des _Structured Outputs_ an. Dabei wird das Ausgabe Format explizit definiert, um Validationsfehler zu verhindern. Es wird nur garantiert, valides #acr("JSON") zu erhalten, der Inhalt kann weiterhin Halluzinationen enthalten @AnthropicStructuredOutputs. Solche Funktionen können allgemein mit der Technik des _Constrained Decodings_ umgesetzt werden, bei der die Wahrscheinlichkeit des nächsten Tokens auf 0 reduziert wird, falls er nicht ins Schema passt @Willard2023. Wie Anthropic oder OpenAI das genau umsetzt ist natürlich nicht öffentlich bekannt.
 
+== Typisierte Entscheidungsmodelle (Jev) <sec:jev>
+
+// Stichpunkte, noch ausformulieren
+// Quellen noch als bib-Einträge anlegen (Autoren prüfen):
+//   Score als gewichteter Mittelwert: "Are AI Decision Models Biased? A Case Study of Jev", https://arxiv.org/abs/2610.19619
+//   Noul: "Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models", https://arxiv.org/abs/2611.15592
+//   Name vor Definition: "Labels Override Definitions in Jev-Style Typed Decision Models", https://arxiv.org/abs/2610.02586
+- Jev von TypeSafe ist ein typisiertes Entscheidungsmodell (_typed decision model_): Es erzeugt keinen Text, sondern beantwortet Fragen mit einem festen Antworttyp
+- Eingabe: ein Zustand (Text oder #acr("JSON"), hier eine Ereignisbeschreibung bzw. ein Paar von Ereignissen) und eine oder mehrere Fragen; jede Frage hat eine Anweisung und Antwortoptionen, die jeweils eine Beschreibung bekommen (_criteria_)
+- drei Fragetypen:
+  - _Choice_: eine Option aus einer festen Menge; Jev gibt für jede Option eine Wahrscheinlichkeit aus, die Antwort ist die wahrscheinlichste Option
+  - _Score_: geordnete Stufen; der Score ist der mit den Wahrscheinlichkeiten gewichtete Mittelwert der Stufennummern und kann deshalb auch zwischen zwei Stufen liegen; dazu kommt eine Konfidenz (wie sie berechnet wird, ist nicht dokumentiert)
+  - _Noul_: Ja/Nein-Frage mit der Wahrscheinlichkeit für Ja
+- Unterschied zu einem #acr("LLM") mit Structured Output: Die Wahrscheinlichkeiten kommen direkt aus dem Modell; ein #acr("LLM") kann eine Wahrscheinlichkeit nur als Zahl in den Text schreiben, die es selbst schätzt
+  - dadurch lassen sich Antworten sortieren (Paare in der Gruppierung) und fein abstufen (Score in der Gewichtung)
+- sehr wenige Ausgabe-Tokens (ca. 17 je Aufruf) und günstig (ca. 0,04~\$ je 1 Mio. Eingabe-Tokens laut Drittquellen)
+- Nachteile:
+  - keine Textausgabe, deshalb werden die Gruppenbeschreibungen mit Claude erzeugt (@sec:impl-gruppierung)
+  - Early Access mit dünner Dokumentation; Kontext 32K Tokens; `jev-latest` verweist auf wechselnde Versionen (hier `jev-1.14.0`)
+  - laut Studien richtet sich Jev eher nach dem Namen einer Option als nach ihrer Beschreibung → für die Diskussion, da Optionen hier Namen wie `same` oder „Local“ tragen
+- Verwendung in dieser Arbeit: _Choice_ in der Gruppierung (@sec:gruppierung) und beim Abgleich mit Wikipedia, _Score_ in der Gewichtung (@sec:gewichtung)
+
 == Ereignisextraktion <sec:ereignisextraktion>
 
 Die #acr("IE") ist ein Teilgebiet des #acr("NLP"). Ihr Ziel ist es, aus unstrukturiertem Text strukturiertes Wissen zu gewinnen, etwa Entitäten, Relationen und Ereignisse, das anschließend z.~B. für Wissensgraphen oder Frage-Antwort-Systeme genutzt werden kann @Xu2024. Im Unterschied zu statischen Fakten halten Ereignisse fest, was passiert ist, wer daran beteiligt war, wann und wo es stattgefunden hat und welche Folgen es hatte @Li2025. Die Ereignisextraktion ist neben der Erkennung von Entitäten und Relationen eine der klassischen Aufgaben der #acr("IE") @Xu2024.
@@ -42,7 +64,30 @@ Diese Arbeit folgt dem Prompting-Ansatz ohne weiteres Training. Es gibt keine Tr
 
 == Evaluationsgrundlagen <sec:evaluationsgrundlagen>
 
-Um die Ergebnisse vergleichen zu können führt #cite(<Jurafsky2026>, form: "prose") @Jurafsky2026[Kapitel 4.9] die beiden Metriken _precision_ und _recall_ ein. Precision misst den Anteil der Ergebnisse, die gefunden wurden, die  korrekt (true positive) sind. Precision wird folgendermaßen berechnet: $ "precision" = "true positives" / ("true positives" + "false positives") $ Recall misst den Anteil der gefundenen Ergebnisse von den gesamten korrekten Ergebnissen. Sie wird wie folgt berechnet: $ "recall" = "true positives" / ("true positives" + "false negatives") $ Beide Werte können kombiniert werden, um $"F1" = (2 * P * R) / (P+R)$ zu berechnen. Das harmonische Mittel hat im Vergleich zum normalen Mittel den Vorteil, dass beide Werte hoch sein müssen, um einen hohen Wert zu erreichen.
+Um die Ergebnisse vergleichen zu können führt #cite(<Jurafsky2026>, form: "prose") @Jurafsky2026[Kapitel 4.9] die beiden Metriken _precision_ und _recall_ ein. *Precision* misst den Anteil der Ergebnisse, die gefunden wurden, die  korrekt (true positive) sind. Precision wird folgendermaßen berechnet: $ "precision" = "true positives" / ("true positives" + "false positives") $ *Recall* misst den Anteil der gefundenen Ergebnisse von den gesamten korrekten Ergebnissen. Sie wird wie folgt berechnet: $ "recall" = "true positives" / ("true positives" + "false negatives") $ Beide Werte können kombiniert werden, um $"F1" = (2 * P * R) / (P+R)$ zu berechnen. Das harmonische Mittel hat im Vergleich zum normalen Mittel den Vorteil, dass beide Werte hoch sein müssen, um einen hohen Wert zu erreichen.
+
+Bei der Gewichtung gibt es kein richtig oder falsch je Ereignis, sondern eine Reihenfolge. Daher sind die gerade genannten Metriken dafür nicht ausreichend. Daher werden folgende Metriken eingeführt:
+/ #acr(
+    "AUC",
+  ): gibt die Wahrscheinlichkeit an, dass ein zufälliges wichtiges Element höher bewertet wird als ein zufälliges unwichtiges Element @Hanley1982[S.~29]. Dafür werden alle Paare aus wichtigen und unwichtigen Elementen vergliche, wobei Gleichstände halb zählen @Hanley1982[S.~31]. Ein Wert von 1 bedeutet eine perfekte Sortierung und ein Wert von 0.5 ist genauso gut wie der Zufall. Es wird keine Schwelle benötigt und die Skala spielt auch keine Rollen, nur die Reihenfolge der Ergebnisse. Es wird folgendermaßen berechnet: $ "AUC" = P(s_+ > s_-) + 1/2 dot P(s_+ = s_-) $
+/ Bootstrap-Konfidenzintervall: aus allen $n$ Elementen wird mehrmals (hier 1000 Mal) eine Stichprobe von $n$ Elementen mit Zurücklegen gezogen (Bootstrap Stichprobe) @Efron1994[S.~45] und jedes mal wird #acr("AUC") für die Ziehung berechnet. Wenn man nun die obersten und untersten 2,5% Prozent abschneidet erhält man das 95-%-Konfidenzintervall @Efron1994[S.~170~f.], welcher zeigt, ob der Unterschied zwischen zwei Varianten größer ist als die zufällige Schwankung
+/ Precision\@k: entspricht der Precision von oben, wobei die $k$ am höchsten bewerteten Elemente als positiv gelten und alle übrigen als negativ @Jurafsky2026[S.~261]. Da die Varianten selbst keine Entscheidung treffen, sondern nur eine Reihenfolge liefern, wirkt $k$ wie eine Schwelle, ab der ein Element als wichtig gilt. Im Gegensatz zu #acr("AUC") bewertet Precision\@k nur die Spitze der Reihenfolge und hängt dadurch bei kleinem $k$ stark von einzelnen Ereignissen ab. Bei zufälliger Reihenfolge entspricht Precision\@k im Mittel dem Anteil der wichtigen Elemente an allen Elementen.
+/ Spearman-Rangkorrelation: misst wie ähnlich zwei Varianten die Elemente sortieren. Dafür werden die Werte jeder Variante durch ihre Ränge ersetzt und darauf die übliche Korrelation nach Pearson berechnet @Spearman1904[S.~79~f.]: $ rho = "cov"(R_x, R_y) / (sigma_(R_x) dot sigma_(R_y)) $ Dabei sind $R_x$ und $R_y$ die Ränge der Elemente in den beiden Varianten, $"cov"$ ist die Kovarianz und $sigma$ die Standardabweichung. Ein Wert von $rho = 1$ bedeutet die gleiche Reihenfolge, $rho = 0$ keinen Zusammenhang und $rho = -1$ die umgekehrte Reihenfolge. Ähnlich wie bei #acr("AUC") zählt nur die Reihenfolge, sodass unterschiedliche Skalen miteinander verglichen werden können. Im Gegensatz zu den anderen Metriken wird nicht mit einer Referenz verglichen, sondern nur die Ergebnisse von verschiedenen Varianten.
+
+
+
+
+
+// - Precision\@k:
+//   - Precision wie oben, aber nur über die $k$ am höchsten bewerteten Elemente berechnet @Jurafsky2026[S.~261]: $ "Precision@k" = ("relevante unter den Top-" k) / k $
+//   - bewertet die Spitze der Rangfolge, also das, was ein Nutzer zuerst sieht; bei kleinem $k$ entscheiden wenige Elemente über den Wert
+
+
+
+// - Spearman-Rangkorrelation:
+//   - die Werte werden durch ihre Ränge ersetzt und darauf die übliche Korrelation (_product moments_, Pearson) berechnet @Spearman1904[S.~79~f.]: $ rho = "cov"(R_x, R_y) / (sigma_(R_x) dot sigma_(R_y)) $ mit $R_x, R_y$ als Rängen; gleiche Werte erhalten den mittleren Rang
+//   - $rho = 1$ bedeutet gleiche Reihenfolge, $rho = 0$ keinen Zusammenhang
+//   - vergleicht zwei Varianten miteinander, nicht mit der Referenz
 
 == Zeitausdrücke <sec:zeitausdruecke>
 

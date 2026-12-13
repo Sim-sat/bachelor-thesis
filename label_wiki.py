@@ -1,7 +1,10 @@
 """Zuordnungen Wikipedia-Eintrag -> Gruppe nacheinander prüfen.
 
-Beim ersten Aufruf werden alle zugeordneten Einträge aus matches.csv nach ref/wiki_zuordnung.csv kopiert.
-Frage: Beschreiben Eintrag und Gruppe dasselbe Ereignis? (gleiche Regeln wie bei den Paaren)
+Beim ersten Aufruf werden alle zugeordneten Einträge aus matches.csv nach ref/wiki_zuordnung.csv kopiert
+(quelle = bester). Danach werden bei jedem Aufruf weitere Kandidatenpaare aus pairs.csv mit
+jev_p_same >= MIN_P ergänzt (quelle = weitere), weil eine Gruppe auch Teil eines Eintrags sein kann
+und aufgeteilte Gruppen sonst nicht zählen.
+Frage: Ist das Ereignis der Gruppe im Eintrag enthalten (gleich oder als Teil)?
 Tasten: j = gleich, n = verschieden, u = unklar (n + Notiz "unklar"),
         k = Kommentar eingeben (danach j/n/u), z = zurück, q = beenden.
 Gespeichert wird nach jedem Eintrag; schon markierte werden übersprungen.
@@ -18,12 +21,13 @@ import tty
 
 RUN = sys.argv[1] if len(sys.argv) > 1 else "runs/2026-12-10_wiki"
 PATH = "ref/wiki_zuordnung.csv"
+MIN_P = 0.5
 FIELDS = ["wiki_id", "date", "category", "wiki_text", "group", "group_date", "group_precision",
-          "group_description", "jev_p_same", "gleich", "notiz"]
+          "group_description", "jev_p_same", "gleich", "notiz", "quelle"]
+meta = __import__("json").load(open(f"{RUN}/meta.json", encoding="utf-8"))
+groups = {g["group"]: g for g in csv.DictReader(open(meta["weights"], encoding="utf-8"))}
 
 if not os.path.exists(PATH):
-    meta = __import__("json").load(open(f"{RUN}/meta.json", encoding="utf-8"))
-    groups = {g["group"]: g for g in csv.DictReader(open(meta["weights"], encoding="utf-8"))}
     with open(PATH, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -35,11 +39,24 @@ if not os.path.exists(PATH):
             w.writerow({"wiki_id": m["wiki_id"], "date": m["date"], "category": m["category"],
                         "wiki_text": m["wiki_text"], "group": m["group"], "group_date": g["date"],
                         "group_precision": g["date_precision"], "group_description": g["description"],
-                        "jev_p_same": m["jev_p_same"], "gleich": "", "notiz": ""})
+                        "jev_p_same": m["jev_p_same"], "gleich": "", "notiz": "", "quelle": "bester"})
             n += 1
     print(f"{PATH} angelegt ({n} Zuordnungen)")
 
 rows = list(csv.DictReader(open(PATH, encoding="utf-8")))
+for r in rows:
+    r["quelle"] = r.get("quelle") or "bester"
+seen = {(r["wiki_id"], r["group"]) for r in rows}
+wiki = {m["wiki_id"]: m for m in csv.DictReader(open(f"{RUN}/matches.csv", encoding="utf-8"))}
+extra = sorted((p for p in csv.DictReader(open(f"{RUN}/pairs.csv", encoding="utf-8"))
+                if float(p["jev_p_same"]) >= MIN_P and (p["wiki_id"], p["group"]) not in seen),
+               key=lambda p: (int(p["wiki_id"]), p["group"]))
+for p in extra:
+    m, g = wiki[p["wiki_id"]], groups[p["group"]]
+    rows.append({"wiki_id": p["wiki_id"], "date": m["date"], "category": m["category"],
+                 "wiki_text": m["wiki_text"], "group": p["group"], "group_date": g["date"],
+                 "group_precision": g["date_precision"], "group_description": g["description"],
+                 "jev_p_same": p["jev_p_same"], "gleich": "", "notiz": "", "quelle": "weitere"})
 
 
 def save():
@@ -65,7 +82,7 @@ def show(r):
     w = max(min(shutil.get_terminal_size().columns, 100) - 4, 40)
     done = sum(1 for x in rows if x["gleich"].strip())
     print("\033[2J\033[H", end="")
-    print(f"Zuordnung {rows.index(r) + 1}/{len(rows)}   ({done} markiert)\n")
+    print(f"Zuordnung {rows.index(r) + 1}/{len(rows)}   ({done} markiert, {r['quelle']})\n")
     print(f"  WIKIPEDIA  {r['date']}   ({r['category']})")
     print(textwrap.indent(textwrap.fill(r["wiki_text"], w), "    "), "\n")
     d, p = r["group_date"], r["group_precision"]
