@@ -23,25 +23,20 @@ Antworten eines #acr("LLM")s sind für einen Menschen gut verständlich. Sollen 
 
 == Typisierte Entscheidungsmodelle (Jev) <sec:jev>
 
-// Stichpunkte, noch ausformulieren
-// Quellen noch als bib-Einträge anlegen (Autoren prüfen):
-//   Score als gewichteter Mittelwert: "Are AI Decision Models Biased? A Case Study of Jev", https://arxiv.org/abs/2610.19619
-//   Noul: "Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models", https://arxiv.org/abs/2611.15592
-//   Name vor Definition: "Labels Override Definitions in Jev-Style Typed Decision Models", https://arxiv.org/abs/2610.02586
-- Jev von TypeSafe ist ein typisiertes Entscheidungsmodell (_typed decision model_): Es erzeugt keinen Text, sondern beantwortet Fragen mit einem festen Antworttyp
-- Eingabe: ein Zustand (Text oder #acr("JSON"), hier eine Ereignisbeschreibung bzw. ein Paar von Ereignissen) und eine oder mehrere Fragen; jede Frage hat eine Anweisung und Antwortoptionen, die jeweils eine Beschreibung bekommen (_criteria_)
-- drei Fragetypen:
-  - _Choice_: eine Option aus einer festen Menge; Jev gibt für jede Option eine Wahrscheinlichkeit aus, die Antwort ist die wahrscheinlichste Option
-  - _Score_: geordnete Stufen; der Score ist der mit den Wahrscheinlichkeiten gewichtete Mittelwert der Stufennummern und kann deshalb auch zwischen zwei Stufen liegen; dazu kommt eine Konfidenz (wie sie berechnet wird, ist nicht dokumentiert)
-  - _Noul_: Ja/Nein-Frage mit der Wahrscheinlichkeit für Ja
-- Unterschied zu einem #acr("LLM") mit Structured Output: Die Wahrscheinlichkeiten kommen direkt aus dem Modell; ein #acr("LLM") kann eine Wahrscheinlichkeit nur als Zahl in den Text schreiben, die es selbst schätzt
-  - dadurch lassen sich Antworten sortieren (Paare in der Gruppierung) und fein abstufen (Score in der Gewichtung)
-- sehr wenige Ausgabe-Tokens (ca. 17 je Aufruf) und günstig (ca. 0,04~\$ je 1 Mio. Eingabe-Tokens laut Drittquellen)
-- Nachteile:
-  - keine Textausgabe, deshalb werden die Gruppenbeschreibungen mit Claude erzeugt (@sec:impl-gruppierung)
-  - Early Access mit dünner Dokumentation; Kontext 32K Tokens; `jev-latest` verweist auf wechselnde Versionen (hier `jev-1.14.0`)
-  - laut Studien richtet sich Jev eher nach dem Namen einer Option als nach ihrer Beschreibung → für die Diskussion, da Optionen hier Namen wie `same` oder „Local“ tragen
-- Verwendung in dieser Arbeit: _Choice_ in der Gruppierung (@sec:gruppierung) und beim Abgleich mit Wikipedia, _Score_ in der Gewichtung (@sec:gewichtung)
+
+Das Modell `jev` von TypeSafe, veröffentlicht im September 2026, war das erste Modell der Kategroie _System One_ @Rastogi2026[S.~1]. Dabei handelt es sich um ein typisiertes Entscheidungsmodel, welches aus unstrukturierter Eingabe und einer oder mehrerer typisierten Fragen mit einer begrenzten Menge von Optionen eine Antwort erzeugt. Im Gegensatz zu #acr("LLM")s wird dabei kein Ausgabetext erzeugt @Rastogi2026[S.~1]. Das Modell ähnelt einem Klassifikator, dessen Klassen durch natürliche Sprache im Aufruf vorgegeben werden. Der Aufbau, Gewichte und sonstige Informationen über `jev` sind nicht öffentlich @Rastogi2026[S.~1], allerdings gibt es offene Modelle wie _Nimble_ oder _Clef_ @Rastogi2026[S.~1], die als Grundlage ein Sprachmodell benutzen und einen Ausgabekopf, der die letzten Zustände auf einen Wert je Option abbildet @Rastogi2026[S.~2].
+
+Jev wird über eine #acr("API") aufgerufen und erhält als Eingabe Text sowie eine Frage mit einem Typ aus den folgenden drei @Rastogi2026[S.~1]:
+- _Choice_: Antwort ist eine Option einer Liste von höchstens 255 Einträgen @TypeSafeDocs[Abschn.~Choice]
+- _Score_: Antwort ist eine Zahl auf einer Skala von mindestens 2 bis maximal 10 Stufen, die aber auch dazwischen liegen kann. Jede Stufe muss beschrieben werden @TypeSafeDocs[Abschn.~Score].
+- _Noul_: Wahr/falsch Frage mit optionaler Beschreibung Kriterien @TypeSafeDocs[Abschn.~Noul]
+
+Die Ausgabe im Fall _Choice_ und _Score_ wird zusätzlich ergänzt durch die Konfidenz (`confidence`) und die Wahrscheinlichkeiten (`probabilities`) der einzelnen Stufen oder Optionen @TypeSafeDocs[Abschn.~Choice, Score]. Die Wahrscheinlichkeiten aller Optionen oder Stufen ergeben immer 1, andere Antworten bekommen immer 0 @Sun2026[S.~1]. Für _Choice_ wird als Antwort die Option mit der höchsten Wahrscheinlichkeit ausgegeben, für _Score_ ist es der gewichtete Mittelwert @Imperatrice2026[S.~3]. Die Konfidenz gibt die Verteilung der Wahrscheinlichkeiten an: 0 bedeutet, dass alle Optionen gleich wahrscheinlich sind und 1 bedeutet, dass die gesamte Wahrscheinlichkeit auf einer Stufe liegt @TypeSafeDocs[Abschn.~Confidence].
+Für _Noul_ wird nur eine Zahl zwischen 0 und 1 ausgegeben @TypeSafeDocs[Abschn.~Noul], da dies bei zwei Optionen ausreicht, um dieselben Informationen zu haben.
+
+Genauso wie bei #acr("LLM")s ist kein Nachtrainieren notwendig und die Aufgabe steht im Prompt (vgl. Zero-Shot in @sec:llm). Außerdem ist die Form der Antwort wie bei _Structured Output_ definiert. Werte außerhalb der erlaubten Optionen werden vor der Normierung ausgeblendet @Sun2026[S.~1]. Im Generieren zu #acr("LLM")s kommt die Wahrscheinlichkeit direkt aus dem Modell und wird nicht als Text generiert. Da nur ein Durchlauf durch das Modell notwendig ist statt einer Token-für-Token-Erzeugung liegen die Kosten deutlich unter den Kosten eines großen #acr("LLM")s @Azizi2026[S.~1].
+
+Die Grenzen liegen in der fehlerhaften Textausgabe und dem geringeren Kontext von 64K Tokens je Anfrage @TypeSafeDocs[Abschn.~Models]. Deshalb wird es in dieser Arbeit nur unterstützend für Teilaufgaben - wie für die Gruppierung - verwendet. Jev reagiert außerdem stark auf die Reihenfolge der Antwortoptionen @Imperatrice2026[S.~1], sowie auf die Namen der Optionen selbst bei identischer Beschreibung @Sun2026[S.~5]
 
 == Ereignisextraktion <sec:ereignisextraktion>
 
@@ -74,24 +69,8 @@ Bei der Gewichtung gibt es kein richtig oder falsch je Ereignis, sondern eine Re
 / Precision\@k: entspricht der Precision von oben, wobei die $k$ am höchsten bewerteten Elemente als positiv gelten und alle übrigen als negativ @Jurafsky2026[S.~261]. Da die Varianten selbst keine Entscheidung treffen, sondern nur eine Reihenfolge liefern, wirkt $k$ wie eine Schwelle, ab der ein Element als wichtig gilt. Im Gegensatz zu #acr("AUC") bewertet Precision\@k nur die Spitze der Reihenfolge und hängt dadurch bei kleinem $k$ stark von einzelnen Ereignissen ab. Bei zufälliger Reihenfolge entspricht Precision\@k im Mittel dem Anteil der wichtigen Elemente an allen Elementen.
 / Spearman-Rangkorrelation: misst wie ähnlich zwei Varianten die Elemente sortieren. Dafür werden die Werte jeder Variante durch ihre Ränge ersetzt und darauf die übliche Korrelation nach Pearson berechnet @Spearman1904[S.~79~f.]: $ rho = "cov"(R_x, R_y) / (sigma_(R_x) dot sigma_(R_y)) $ Dabei sind $R_x$ und $R_y$ die Ränge der Elemente in den beiden Varianten, $"cov"$ ist die Kovarianz und $sigma$ die Standardabweichung. Ein Wert von $rho = 1$ bedeutet die gleiche Reihenfolge, $rho = 0$ keinen Zusammenhang und $rho = -1$ die umgekehrte Reihenfolge. Ähnlich wie bei #acr("AUC") zählt nur die Reihenfolge, sodass unterschiedliche Skalen miteinander verglichen werden können. Im Gegensatz zu den anderen Metriken wird nicht mit einer Referenz verglichen, sondern nur die Ergebnisse von verschiedenen Varianten.
 
-
-
-
-
-// - Precision\@k:
-//   - Precision wie oben, aber nur über die $k$ am höchsten bewerteten Elemente berechnet @Jurafsky2026[S.~261]: $ "Precision@k" = ("relevante unter den Top-" k) / k $
-//   - bewertet die Spitze der Rangfolge, also das, was ein Nutzer zuerst sieht; bei kleinem $k$ entscheiden wenige Elemente über den Wert
-
-
-
-// - Spearman-Rangkorrelation:
-//   - die Werte werden durch ihre Ränge ersetzt und darauf die übliche Korrelation (_product moments_, Pearson) berechnet @Spearman1904[S.~79~f.]: $ rho = "cov"(R_x, R_y) / (sigma_(R_x) dot sigma_(R_y)) $ mit $R_x, R_y$ als Rängen; gleiche Werte erhalten den mittleren Rang
-//   - $rho = 1$ bedeutet gleiche Reihenfolge, $rho = 0$ keinen Zusammenhang
-//   - vergleicht zwei Varianten miteinander, nicht mit der Referenz
-
 == Zeitausdrücke <sec:zeitausdruecke>
 
-// was ist ein Zeitausdruck?
 Zeitausdrücke können nach #cite(<Stroetgen2013>, form: "prose") in vier Kategorien eingeteilt werden. Uhrzeit und Datum sind bekannte konkrete Zeitangaben, die sich nur in der Granularität unterscheiden. Angaben zur Dauer beschreiben einen Zeitraum(1.1.2026 bis 1.2.2026) während wiederkehrende Zeitangaben (jede Woche) eine Wiederholung beschreiben. Zeitausdrücke bestehen aus Wörtern oder Wortgruppen und können, wie bei Sprache üblich, auf viele verschiedene Weisen ausgedrückt werden (vorgestern vs. vor zwei Tagen). Während eine Zeitangabe im Format ISO 8601 eindeutig erkennbar ist, sind Ausdrücke wie "letzte Woche" deutlich schwerer aufzulösen. Zeitausdrücke können normalisiert werden, d.h. in einen einheitlichen machinenlesbaren Wert umgwandelt werden. Dabei wird häufig das ISO 8601 Format verwendet.
 
 Außerdem können Zeitangaben explizit, implizit oder relativ sein. Eine explizite Zeitangabe ist ohne weiteres Wissen normalisierbar (z.~B. 2026-05-30). Eine implizite Zeitangabe ist mit bestimmtem Wissen normalisierbar (z.~B. Anschläge am 11. September). Relative Zeitangaben lassen sich nur mithilfe von einer Referenzzeit normalisieren, im Beispiel dieser Arbeit wäre die Referenzzeit zum Beispiel das Erscheinungsdatum des Artikels, mithilfe dessen eine Angabe wie "heute" aufgelöst werden kann @Stroetgen2013.
