@@ -55,21 +55,26 @@ Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Er
 Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der als international oder global wichtig eingestuften Ereignisgruppen dort auftauchen. // wird noch geändert
 
 // Stichpunkte, noch ausformulieren
+- letzter Satz des Absatzes oben ist überholt: verglichen wird jetzt die ganze Rangfolge (AUC), nicht nur der Anteil ab Stufe 3 → anpassen
+- warum das Portal passt: laut Richtlinie muss jedes Ereignis dort von internationalem Interesse sein @GholipourGhalandari2020[S.~2] (Verweis auf @verwandte-arbeiten)
 - Grundgesamtheit: nur Gruppen mit Datum im September 2026 (664 von 1.867), weil das Septemberportal ältere oder spätere Ereignisse nicht enthalten kann; 4 Gruppen außerhalb des Septembers mit Wikipedia-Treffer werden ignoriert
-- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde (Ablauf in @sec:impl-gewichtung)
+- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde (Ablauf in @sec:impl-wiki)
 - Kriterium der manuellen Prüfung: Ist das Ereignis der Gruppe im Eintrag enthalten, gleich oder als Teil?
-  - gleich: Gruppe und Eintrag beschreiben dasselbe, oder die Gruppe ist ein Teil des Eintrags (Angriff auf Kyjiw mit zwei Toten im Eintrag zu landesweiten Angriffen mit acht Toten; Stimmabgabe von Magdalena Andersson in der Wahl in Schweden)
+  - gleich: Gruppe und Eintrag beschreiben dasselbe, oder die Gruppe ist ein Teil des Eintrags (Angriff auf Kyjiw mit zwei Toten im Eintrag zu landesweiten Angriffen mit acht Toten; Stimmabgabe von Magdalena Andersson bei der Wahl in Schweden)
   - verschieden: der Eintrag ist nur ein Teil der Gruppe (Einnahme von Mokha gegenüber der gesamten Huthi-Offensive), die Gruppe ist nur Ursache (Vulkanausbruch als Grund einer Flughafenschließung), Folge oder Reaktion (Einbestellung des Botschafters gegenüber Schließung des Konsulats; Festnahme nach einer Notlandung)
   - Grund für die Regel: Wikipedia fasst anders zusammen als die Ereignisdefinition dieser Arbeit; mal bündelt ein Tageseintrag mehrere Ereignisse, mal wird ein laufendes Geschehen auf viele Meldungen verteilt
-- Metriken; rangbasiert, weil die Gruppengröße ganzzahlig ist und die Scores verschieden skaliert sind:
-  - AUC: Wahrscheinlichkeit, dass eine zufällige Gruppe in Wikipedia höher bewertet ist als eine zufällige andere; Gleichstand zählt halb; 0,5 entspricht Zufall; 95-%-Intervall per Bootstrap (1.000 Ziehungen)
-  - Precision\@k für $k = 10, 25, 50, 100$: Anteil der Wikipedia-Gruppen unter den $k$ höchstbewerteten, Gleichstände an der Grenze anteilig
-  - Anteil in Wikipedia je Stufe (Score gerundet) bzw. je Gruppengröße
+- Metriken (Definitionen in @sec:evaluationsgrundlagen), rangbasiert, weil die Varianten verschieden skaliert sind:
+  - Hauptmaß AUC; 95-%-Konfidenzintervall per Bootstrap mit 1.000 Ziehungen, je Variante einzeln berechnet
+  - Precision\@k für $k = 10, 25, 50, 100$; Gleichstände an der Grenze zählen anteilig (wichtig bei der Gruppengröße: 531 Gruppen mit nur einem Artikel)
+  - Vergleichswert Zufall: AUC 0,5, Precision\@k gleich dem Anteil der Wikipedia-Gruppen
+  - zusätzlich der Anteil in Wikipedia je Stufe (Score gerundet) bzw. je Gruppengröße
   - Spearman-Korrelation der Varianten untereinander
 - Einschränkungen (für @diskussion):
   - Themenüberschriften werden nicht abgeglichen: Der Gipfel Trump–Xi (7 Artikel) und die UN-Generalversammlung (5 Artikel) stehen im Portal nur als Überschrift und zählen deshalb nicht; viele Überschriften sind Sammelthemen ohne eigenes Datum („Russo-Ukrainian war“) und hätten fast jede Gruppe zum Treffer gemacht
-  - geprüft wurden nur Paare mit Ähnlichkeit ≥ 0,4 und hoher Wahrscheinlichkeit für `same`; das Endergebnis der Wahl in Schweden passt eigentlich zu Eintrag 379, Jev gab dort aber nur 0,17
+  - geprüft wurden nur Paare mit Ähnlichkeit ≥ 0,4 und hoher Wahrscheinlichkeit für `same`; das Endergebnis der Wahl in Schweden passt eigentlich zu einem späteren Eintrag, Jev gab dort aber nur 0,17
   - auch unbedeutende Teilereignisse zählen als Treffer (Stimmabgabe Andersson); Wikipedia misst damit eher, worüber berichtet wurde, als weltweite Bedeutung
+  - Konfidenzintervalle je Variante einzeln: Überlappung ist nur eine grobe Faustregel für Unterschiede zwischen Varianten
+  - Zuordnung und manuelle Prüfung durch eine Person
 
 == Ergebnisse Extraktion
 
@@ -264,18 +269,24 @@ Ebenso bleiben Fehlerurteile von Jev bestehen. Der Angriff der Hamas am 07.10.20
 == Ergebnisse Gewichtung
 
 // Stichpunkte, noch ausformulieren
-- 148 von 664 Septembergruppen (22,3~%) sind in Wikipedia; zufälliges Sortieren ergäbe also eine Precision von 0,22
-- Gruppengröße ist die beste Variante (@tab:gewichtung): AUC 0,621, 9,7 der 10 größten Gruppen sind in Wikipedia
-  - der Anteil steigt klar mit der Größe: 1 Artikel 18~%, 2 Artikel 28~%, 3–4 Artikel 51~%, 5–9 Artikel 64~%, ab 10 Artikeln 100~% (6 von 6)
-- Jev und Haiku liegen nur wenig über Zufall und fast gleichauf (AUC 0,569 und 0,572, Intervalle überlappen stark)
-  - Spearman Jev–Haiku 0,88, mit der Gruppengröße nur 0,24 bzw. 0,21: beide Modelle bewerten ähnlich, aber etwas anderes als die Menge der Berichterstattung
-  - ab Stufe 3 (Score ≥ 2,5, international oder global) sind 27~% (Jev, 56 von 210) bzw. 29~% (Haiku, 50 von 171) in Wikipedia, kaum mehr als 22~% insgesamt
-  - Stufe 4: Jev 1 von 9, Haiku 3 von 4
-  - Jev Precision\@10 nur 0,10: die Top 10 sind meist Einzelartikel mit globalem Thema (Altman und Amodei vor dem UN-Sicherheitsrat, UN-Treffen zur Pandemievorsorge, antarktisches Meereis); zwei davon (Gipfel Trump–Xi, UN-Generalversammlung) stehen im Portal nur als Überschrift, deshalb ist Precision\@k bei kleinem $k$ unsicher und die AUC das Hauptmaß
-  - Haiku Precision\@10 0,44: die Top 10 betreffen fast alle den Iran-Krieg
-- die Konfidenz von Jev taugt nicht als Filter (AUC 0,576 bei Konfidenz ≥ 0,5 gegenüber 0,570 darunter)
-- Wirkung der erweiterten Prüfung: nur mit den besten Zuordnungen (111 Gruppen) lag die AUC bei 0,641 / 0,605 / 0,615; mit den weiteren Paaren sinken Jev und Haiku stärker als die Gruppengröße, weil die neuen Treffer oft kleine Teilereignisse sind, die beide Modelle zu Recht niedrig bewerten
-- Kosten der gesamten Gewichtung ca. 0,15~\$ (Jev ca. 0,03~\$, Haiku ca. 0,12~\$), dazu ca. 0,03~\$ für den Abgleich mit Wikipedia
+// - Ausgaben der beiden Modelle (alle 1.867 Gruppen):
+//   - Jev: Konfidenz im Mittel 0,67, bei 33 Gruppen 0,0 (Wahrscheinlichkeit auf weit entfernte Stufen verteilt, @sec:jev; vgl. Ratte in Alberta im Vortest, @tab:vortest)
+//   - Haiku: fast nur wenige Werte, oft halbe Stufen: 0,5 (395×), 1,5 (379×), 2,5 (209×); insgesamt 34 verschiedene Werte → viele Gleichstände
+//   - Mittelwert Jev 1,75, Haiku 1,55: Haiku bewertet etwas zurückhaltender (passt zum Vortest)
+// - 148 von 664 Septembergruppen (22,3~%) sind in Wikipedia; zufälliges Sortieren ergäbe also eine Precision\@k von 0,22
+// - Gruppengröße ist die beste Variante (@tab:gewichtung): AUC 0,621 [0,58; 0,66], Precision\@10 0,97
+//   - Precision\@10 ist keine glatte Zahl wegen Gleichstand an der Grenze: die 9 größten Gruppen sind alle in Wikipedia, Rang 10 fällt in drei Gruppen mit je 7 Artikeln, von denen 2 in Wikipedia sind
+//   - der Anteil steigt klar mit der Größe: 1 Artikel 18~%, 2 Artikel 28~%, 3–4 Artikel 51~%, 5–9 Artikel 64~%, ab 10 Artikeln 100~% (6 von 6)
+// - Jev und Haiku liegen nur wenig über Zufall und fast gleichauf (AUC 0,569 und 0,572, Intervalle überlappen fast vollständig, beide knapp über 0,5)
+//   - Spearman Jev–Haiku 0,88, mit der Gruppengröße nur 0,24 bzw. 0,21: beide Modelle bewerten ähnlich, aber etwas anderes als die Menge der Berichterstattung
+//   - ab Stufe 3 (Score ≥ 2,5, international oder global) sind 27~% (Jev, 56 von 210) bzw. 29~% (Haiku, 50 von 171) in Wikipedia, kaum mehr als 22~% insgesamt
+//   - Stufe 4: Jev 1 von 9, Haiku 3 von 4 (zu wenige für eine Aussage)
+//   - Jev Precision\@10 nur 0,10, also unter Zufall: die Top 10 sind meist Einzelartikel mit globalem Thema (Altman und Amodei vor dem UN-Sicherheitsrat, UN-Treffen zur Pandemievorsorge, antarktisches Meereis); zwei davon (Gipfel Trump–Xi, UN-Generalversammlung) stehen im Portal nur als Überschrift → Precision\@k bei kleinem $k$ unsicher, AUC als Hauptmaß
+//   - Haiku Precision\@10 0,44: die Top 10 betreffen fast alle den Iran-Krieg
+// - die Konfidenz von Jev taugt nicht als Filter (AUC 0,576 bei Konfidenz ≥ 0,5, 542 Gruppen, gegenüber 0,570 darunter, 122 Gruppen)
+// - Wirkung der erweiterten Prüfung: nur mit den besten Zuordnungen (111 Gruppen in Wikipedia) lag die AUC bei 0,641 / 0,605 / 0,615; mit den weiteren Paaren sinken Jev und Haiku stärker als die Gruppengröße, weil die neuen Treffer oft kleine Teilereignisse sind, die beide Modelle zu Recht niedrig bewerten
+// - für @diskussion: Wikipedia-Einträge haben im Schnitt nur 1,2 Quellen @GholipourGhalandari2020[S.~2], die Aufnahme hängt also nicht direkt an der Zahl der Artikel; trotzdem passt die Gruppengröße am besten
+// - Kosten der gesamten Gewichtung ca. 0,15~\$ (Jev ca. 0,03~\$, Haiku ca. 0,12~\$), dazu ca. 0,03~\$ für den Abgleich mit Wikipedia
 
 #figure(
   table(

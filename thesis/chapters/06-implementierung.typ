@@ -26,42 +26,22 @@ Für die beste Variante werden anschließend pro Gruppe die gesamte Gruppe an da
 
 == Gewichtung <sec:impl-gewichtung>
 
-// Stichpunkte, noch ausformulieren
-- Skript `weight.py`: Eingabe `groups.csv` aus der Gruppierung (1.867 Gruppen), Ausgabe `weights.csv` mit allen drei Varianten, dazu Rohantworten und Metadaten (Modell, Frage, Prompt)
-- Eingabe je Gruppe nur die Gruppenbeschreibung (`description`), kein Datum und kein Artikeltext (@sec:gewichtung)
-- Gruppengröße: steht schon in `groups.csv` (Anzahl Artikel), wird nur übernommen, kein Modellaufruf
-- Jev:
-  - angefragt als `jev-latest`, laut Rohantworten bei allen 1.867 Aufrufen `jev-1.14.0`
-  - Fragetyp `score` mit der Anweisung `Global significance of this news event` und den fünf Stufen 0–4 als Kriterien (lokal bis global)
-  - Jev liefert je Stufe eine Wahrscheinlichkeit; der Score ist der Erwartungswert darüber, also eine kontinuierliche Zahl zwischen 0 und 4, die sich gut sortieren lässt
-  - zusätzlich eine Konfidenz (Mittel 0,67; bei 33 Gruppen 0,0)
-- Claude:
-  - `claude-haiku-5-5`, Effort `medium`, Adaptive Thinking, Structured Output mit einer Pydantic-Klasse mit dem einzigen Feld `score`
-  - Prompt mit denselben fünf Stufen, Antwort als Zahl von 0 bis 4, Dezimalstellen erlaubt
-  - der Score wird direkt vom Modell geschätzt, es gibt keine Wahrscheinlichkeiten je Stufe
-  - Haiku nutzt oft Zwischenwerte: 0,5 (395×), 1,5 (379×), 2,5 (209×); insgesamt nur 34 verschiedene Werte
-  - gedacht wird selten: im Mittel 52 Ausgabe-Tokens je Aufruf, maximal 284
-- je Gruppe ein Aufruf pro Modell, keine Wiederholungen (Streuung siehe Vortest, @tab:vortest)
-- 8 parallele Aufrufe; das Skript ist fortsetzbar und überspringt fertige Gruppen; keine Fehler, alle 1.867 Gruppen bewertet
-- Tokens und Kosten: Jev 0,67 Mio. Eingabe-Tokens (ca. 0,03~\$, Preis laut Drittquellen), Haiku 0,67 Mio. Eingabe- und 0,10 Mio. Ausgabe-Tokens (ca. 0,12~\$)
+Alle 1867 Gruppen aus @sec:impl-gruppierung werden in drei Varianten (vgl @sec:gewichtung) bewertet. Die erste Variante ist die Gruppengröße, die bereits aus der Gruppierung feststeht und keine weitere Arbeit erfordert. Anschließend werden Claude und Jev miteinander verglichen, wobei beide Modelle nur die erzeugte Gruppenbeschreibung als Eingabe erhalten zusätzlich zu der in @sec:gewichtung beschriebenen Skala mit der Anweisung `Glboal significance of this news event`.
 
-=== Abgleich mit Wikipedia
+Jev wurde mit Version `jev-1.14.0` und Fragetyp _Score_ aufgerufen, wobei die Skala im Feld `criteria` übergeben wird. Gespeichert wurde der Score sowie die Konfidenz pro Gruppe. Die 0,67 Mio. Eingabe-Tokens haben ca. 0,03~\$ gekostet.
 
-- `wiki_parse.py`: Monatsarchiv des Portals _Current events_ als HTML gespeichert und in 639 Einträge an 30 Tagen zerlegt
-  - ein Eintrag ist ein Listenpunkt ohne Unterliste; übergeordnete Punkte (Themen wie „2026 Iran war“) werden nur als Pfad in der Spalte `topic` mitgespeichert, aber nicht abgeglichen
-  - Quellenangaben in Klammern am Satzende werden entfernt
-- `wiki_match.py`: Zuordnung Eintrag → Gruppe, gleiches Vorgehen wie bei der Gruppierung (@sec:impl-gruppierung)
-  - Datumsregel: Gruppen mit Präzision `day` höchstens ±1 Tag Abstand, bei `month` und `year` muss das Datum des Eintrags im Zeitraum liegen
-  - Vorauswahl mit `all-mpnet-base-v2`, Schwelle 0,4: 1.310 Kandidatenpaare, 325 Einträge haben mindestens einen Kandidaten
-  - Jev (`choice`, dieselbe Frage wie bei der Gruppierung) beurteilt jedes Paar: 178 Paare `same`, 0,66 Mio. Eingabe-Tokens
-  - je Eintrag gilt die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer: 124 Einträge, 115 verschiedene Gruppen
-- `label_wiki.py`: manuelle Prüfung, gespeichert in `ref/wiki_zuordnung.csv`
-  - zuerst die 124 besten Zuordnungen
-  - danach 57 weitere Paare mit Wahrscheinlichkeit für `same` ≥ 0,5, weil eine Gruppe auch Teil eines Eintrags sein kann und aufgespaltene Gruppen sonst nicht zählen würden
-  - Ergebnis: 161 Paare gleich, 20 verschieden; Kriterium siehe @sec:bewertung-gewichtung
-- `weight_eval.py`: Auswertung der drei Varianten gegen die Zuordnung (@sec:bewertung-gewichtung)
+Claude wurde wie in vorherigen Versuchen mit Modell `claude-haiku-5-5`, Effort `medium`, Adaptive Thinking sowie Structured Output mit dem einzigen Feld `score` aufgerufen. Anders als bei Jev muss die Skala direkt im Prompt stehen. Die Antwort wird vom Modell nur geschätzt und es gibt keine Wahrscheinlichkeiten je Stufe und keine Konfidenz. Die ebenfalls 0,67 Mio Eingabe-Tokens haben ca. 0,12~\$ gekostet. Die Ausgabe-Tokens waren mit Mittel 52 je Aufruf, höchstens 284 was auf geringes Denken hinweist.
 
-== Automatische Zuordnung für die Evaluation <sec:impl-zuordnung>
+== Hilfsverfahren für die Evaluation <sec:impl-evaluation>
 
-Die extrahierten Ereignisse der 50 Artikel werden mittels Satz-Embeddings mit den Ereignissen der Referenzannotation verglichen. Verwendet wird das Modell `all-mpnet-base-v2`#footnote[#link("https://huggingface.co/sentence-transformers/all-mpnet-base-v2")] aus der Familie der Sentence-BERT-Modelle (siehe @sec:aehnlichkeit), das auf über einer Milliarde englischer Satzpaare trainiert wurde. Es wurde lokal auf der CPU ausgeführt. Verglichen werden nur Ereignisse innerhalb desselben Artikels. Als Schwelle wurde 0,6 gewählt, ihre Eignung wird in @evaluation geprüft. Die Paare werden gierig zugeordnet: Sie werden absteigend nach Ähnlichkeit vergeben, wobei jedes Ereignis höchstens einmal zugeordnet wird. Der Vorteil eines Satz-Embedding-Modells liegt in der Wiederholbarkeit der Bewertung und in der Zeitersparnis, da das Überprüfen der vorgeschlagenen Paare deutlich schneller geht als das manuelle Bilden der Paare. So können mehrere Varianten mit geringem Aufwand verglichen werden. Das Datum wird bei der Zuordnung bewusst nicht verwendet, sondern erst für die gefundenen Paare verglichen (siehe @evaluation).
+Die folgenden zwei Verfahren gehören nicht zur Pipeline, sondern sie werden für die anschließende Bewertung verwendet. Aufgrund der Menge der zu prüfenden Ergebnisse ist eine vollständige manuelle Prüfung zu zeitaufwendig, daher wird das Satz-Embedding-Modell `all-mpnet-base-v2`#footnote[#link("https://huggingface.co/sentence-transformers/all-mpnet-base-v2")] mit verschiedenen Schwellwerten verwendet. Das Modell wurde auf einer Milliarde englischer Satzpaare trainiert und wird lokal auf der CPU ausgeführt. Ein weiterer Vorteil ist die Wiederholbarkeit der Ergebnisse, da das Modell pro Satz immer denselben Vektor erzeugt.
+
+=== Zuordnung zur Referenzannotation <sec:impl-zuordnung>
+
+Die extrahierten Ereignisse der 50 Artikel werden mittels Satz-Embeddings mit den Ereignissen der Referenzannotation verglichen. Verglichen werden nur Ereignisse innerhalb desselben Artikels. Als Schwelle wurde 0,6 gewählt, ihre Eignung wird in @evaluation geprüft. Die Paare werden gierig zugeordnet: Sie werden absteigend nach Ähnlichkeit vergeben, wobei jedes Ereignis höchstens einmal zugeordnet wird. Das Datum wird bei der Zuordnung bewusst nicht verwendet, sondern erst für die gefundenen Paare verglichen (siehe @evaluation).
+
+
+=== Abgleich mit Wikipedia <sec:impl-wiki>
+
+Das Monatsarchiv September 2026 des Portals _Current events_ von Wikipedia wurde am 13.12.2026 abgerufen und als HTML gespeichert. Daraus wurden 639 Einträge extrahiert, wobei ein Eintrag ein Listenpunkt ohne Unterpunkte darstellt. Die Quellenangaben am Satzende wurden entfernt. Die Zuordnung von Eintrag zu Gruppe geschieht nach demselben Verfahren wie die Gruppierung (@sec:impl-gruppierung): Das Datum muss (±1 Tag) übereinstimmen oder in der unspezifischeren Angabe enthalten sein. Anschließend wird die Vorauswahl über das Satz-Embedding-Modell `all-mpnet-base-v2` mit Schwelle 0,4 getroffen was zu 1310 Kandidatenpaaren führt. Anschließend wurde Jev mit derselben _Choice_-Frage wie bei der Gruppierung befragt und liefert für 178 `same` zurück, wobei er 0,66 Mio. Eingabe-Tokens zu einem Pries von ca. 0,03~\$ verursacht. Für jeden Eintrag gilt zunächst die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer. 124 Einträge erhalten so eine passende Gruppe, allerdings erhalten nur 115 verschiedene Gruppen einen Eintrag. Aufgrund des geringen Umfangs ist eine manuelle Prüfung der Ergebnisse möglich und wird nach den Kriterien aus @sec:bewertung-gewichtung durchgeführt. Dabei werden zuerst die 124 besten Zuordnungen betrachtet und anschließend noch 57 weitere Paare mit Wahrscheinlichkeit für `same` von >= 0,5. Die 57 Paare werden untersucht, weil ein Eintrag zu mehreren Gruppen passen kann. Von den 181 Paaren wurden 161 als gleich und 20 als verschieden annotiert.
 
