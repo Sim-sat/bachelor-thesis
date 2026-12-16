@@ -19,3 +19,10 @@
 // TODO Gruppierung notieren: Sammelereignisse (Regel "ein Ereignis" verletzt); uneinheitliche Angaben
 // zum Angreifer (Pipeline); Markierung durch eine Person; 204 Paare auch zur Wahl von Jev
 // genutzt; Haiku-Prüfung großer Gruppen als Ausblick
+
+// TODO Gewichtung: Einschränkungen
+// - Themenüberschriften werden nicht abgeglichen: Der Gipfel Trump–Xi (7 Artikel) und die UN-Generalversammlung (5 Artikel) stehen im Portal nur als Überschrift und zählen deshalb nicht; viele Überschriften sind Sammelthemen ohne eigenes Datum („Russo-Ukrainian war“) und hätten fast jede Gruppe zum Treffer gemacht
+// - geprüft wurden nur Paare mit Ähnlichkeit ≥ 0,4 und hoher Wahrscheinlichkeit für `same`; das Endergebnis der Wahl in Schweden passt eigentlich zu einem späteren Eintrag, Jev gab dort aber nur 0,17
+// - auch unbedeutende Teilereignisse zählen als Treffer (Stimmabgabe Andersson); Wikipedia misst damit eher, worüber berichtet wurde, als weltweite Bedeutung
+// - Konfidenzintervalle je Variante einzeln: Überlappung ist nur eine grobe Faustregel für Unterschiede zwischen Varianten
+// - Zuordnung und manuelle Prüfung durch eine Person

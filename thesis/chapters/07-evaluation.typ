@@ -2,7 +2,6 @@
 
 = Evaluation <evaluation>
 
-
 == Referenzannotation
 
 Um die Ereignisextraktion des #acr("LLM")s zu beurteilen, ist eine Vergleichsgrundlage notwendig. Es gibt keinen fertigen Datensatz mit der in dieser Arbeit benutzten Definition, daher wurde selbst eine Referenzannotation erstellt. Es wurden 50 zufällig ausgewählte Artikel manuell annotiert. Dabei wurde dasselbe Format verwendet, das auch das #acr("LLM") ausgibt (@tab:schema-beispiel). Als Grundlage für die Annotation diente die Definition aus @sec:definition, ergänzt um eine Richtlinie für Grenzfälle. Der Aufwand lag bei ca. 15 Minuten pro Artikel. Insgesamt sind so 291 Ereignisse zusammengekommen, im Schnitt 5,8 Ereignisse pro Artikel. Das passt zu den Ergebnissen von GDELT mit 4–8 Ereignissen pro Artikel (siehe @sec:event-streams). 38 Ereignisse (13~%) waren zum Zeitpunkt der Publikation geplant. Bei 10 der 50 Artikel entfällt die Hauptnachricht, da nur das Datum der Meldung und nicht das des Ereignisses selbst bekannt ist (@sec:definition).
@@ -22,11 +21,9 @@ Um die Ereignisextraktion des #acr("LLM")s zu beurteilen, ist eine Vergleichsgru
 
 Da nur eine Person annotiert hat, kann es trotz sorgfältiger Überlegung zu Unstimmigkeiten kommen. Um dem entgegenzuwirken, werden zehn Artikel nach vier Wochen erneut annotiert und mit der ersten Fassung verglichen.
 
-
-
 == Vorgehen der Bewertung
 
-Es werden alle von dem #acr("LLM") extrahierten Ereignisse eines Artikels mit den Ereignissen der Referenzannotation verglichen. Da das Feld `description` ein Freitextfeld ist, sind unterschiedliche Formulierungen nicht vermeidbar und erlaubt. Daher wird, wie in @sec:impl-zuordnung beschrieben, ein Satz-Embedding-Modell mit Kosinus-Ähnlichkeit verwendet, um Paare zu finden. Als Paar gelten Ereignisse, die dasselbe Geschehen beschreiben. Die Formulierung spielt keine Rolle, und auch das Datum wird an dieser Stelle ignoriert und erst später ausgewertet. Ansonsten wäre es nicht möglich, die Datumsauflösung getrennt zu messen, und ein falsches Datum würde doppelt bestraft werden.
+Es werden alle von dem #acr("LLM") extrahierten Ereignisse eines Artikels mit den Ereignissen der Referenzannotation verglichen. Da das Feld `description` ein Freitextfeld ist, sind unterschiedliche Formulierungen nicht vermeidbar und erlaubt. Daher wird ein Satz-Embedding-Modell mit Kosinus-Ähnlichkeit verwendet, um Paare zu finden. Aufgrund der Menge der zu prüfenden Ergebnisse ist eine vollständige manuelle Prüfung zu zeitaufwendig, daher wird das Satz-Embedding-Modell `all-mpnet-base-v2` mit verschiedenen Schwellwerten verwendet. Ein weiterer Vorteil ist die Wiederholbarkeit der Ergebnisse, da das Modell pro Satz immer denselben Vektor erzeugt. Verglichen werden nur Ereignisse innerhalb desselben Artikels. Als Schwelle wurde 0,6 gewählt. Die Paare werden gierig zugeordnet: Sie werden absteigend nach Ähnlichkeit vergeben, wobei jedes Ereignis höchstens einmal zugeordnet wird. Als Paar gelten Ereignisse, die dasselbe Geschehen beschreiben. Die Formulierung spielt keine Rolle, und auch das Datum wird an dieser Stelle ignoriert und erst später ausgewertet. Ansonsten wäre es nicht möglich, die Datumsauflösung getrennt zu messen, und ein falsches Datum würde doppelt bestraft werden.
 
 Bei gefundenen Paaren können die Attribute `date`, `date_precision` und `status` maschinell geprüft werden. Damit wird überprüft, wie gut das Modell die relativen Zeitangaben auflösen kann. Es werden die drei Metriken Precision, Recall und F1 (@sec:evaluationsgrundlagen) verwendet, für die drei Fälle unterschieden werden:
 - richtig positiv: ein gefundenes Paar
@@ -52,13 +49,15 @@ Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Er
 
 == Bewertung der Gewichtung <sec:bewertung-gewichtung>
 
-Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der als international oder global wichtig eingestuften Ereignisgruppen dort auftauchen. // wird noch geändert
+Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der al
+
+Das Monatsarchiv September 2026 des Portals _Current events_ von Wikipedia wurde am 13.12.2026 abgerufen und als HTML gespeichert. Daraus wurden 639 Einträge extrahiert, wobei ein Eintrag ein Listenpunkt ohne Unterpunkte darstellt. Die Quellenangaben am Satzende wurden entfernt. Die Zuordnung von Eintrag zu Gruppe geschieht nach demselben Verfahren wie die Gruppierung (@sec:impl-gruppierung): Das Datum muss (±1 Tag) übereinstimmen oder in der unspezifischeren Angabe enthalten sein. Anschließend wird die Vorauswahl über das Satz-Embedding-Modell `all-mpnet-base-v2` mit Schwelle 0,4 getroffen was zu 1310 Kandidatenpaaren führt. Anschließend wurde Jev mit derselben _Choice_-Frage wie bei der Gruppierung befragt und liefert für 178 `same` zurück, wobei er 0,66 Mio. Eingabe-Tokens zu einem Preis von ca. 0,03~\$ verursacht. Für jeden Eintrag gilt zunächst die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer. 124 Einträge erhalten so eine passende Gruppe, allerdings erhalten nur 115 verschiedene Gruppen einen Eintrag. Aufgrund des geringen Umfangs ist eine manuelle Prüfung der Ergebnisse möglich und wird nach den folgenden Kriterien durchgeführt. Dabei werden zuerst die 124 besten Zuordnungen betrachtet und anschließend noch 57 weitere Paare mit Wahrscheinlichkeit für `same` von >= 0,5. Die 57 Paare werden untersucht, weil ein Eintrag zu mehreren Gruppen passen kann. Von den 181 Paaren wurden 161 als gleich und 20 als verschieden annotiert.
 
 // Stichpunkte, noch ausformulieren
 - letzter Satz des Absatzes oben ist überholt: verglichen wird jetzt die ganze Rangfolge (AUC), nicht nur der Anteil ab Stufe 3 → anpassen
 - warum das Portal passt: laut Richtlinie muss jedes Ereignis dort von internationalem Interesse sein @GholipourGhalandari2020[S.~2] (Verweis auf @verwandte-arbeiten)
 - Grundgesamtheit: nur Gruppen mit Datum im September 2026 (664 von 1.867), weil das Septemberportal ältere oder spätere Ereignisse nicht enthalten kann; 4 Gruppen außerhalb des Septembers mit Wikipedia-Treffer werden ignoriert
-- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde (Ablauf in @sec:impl-wiki)
+- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde
 - Kriterium der manuellen Prüfung: Ist das Ereignis der Gruppe im Eintrag enthalten, gleich oder als Teil?
   - gleich: Gruppe und Eintrag beschreiben dasselbe, oder die Gruppe ist ein Teil des Eintrags (Angriff auf Kyjiw mit zwei Toten im Eintrag zu landesweiten Angriffen mit acht Toten; Stimmabgabe von Magdalena Andersson bei der Wahl in Schweden)
   - verschieden: der Eintrag ist nur ein Teil der Gruppe (Einnahme von Mokha gegenüber der gesamten Huthi-Offensive), die Gruppe ist nur Ursache (Vulkanausbruch als Grund einer Flughafenschließung), Folge oder Reaktion (Einbestellung des Botschafters gegenüber Schließung des Konsulats; Festnahme nach einer Notlandung)
@@ -69,12 +68,6 @@ Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/
   - Vergleichswert Zufall: AUC 0,5, Precision\@k gleich dem Anteil der Wikipedia-Gruppen
   - zusätzlich der Anteil in Wikipedia je Stufe (Score gerundet) bzw. je Gruppengröße
   - Spearman-Korrelation der Varianten untereinander
-- Einschränkungen (für @diskussion):
-  - Themenüberschriften werden nicht abgeglichen: Der Gipfel Trump–Xi (7 Artikel) und die UN-Generalversammlung (5 Artikel) stehen im Portal nur als Überschrift und zählen deshalb nicht; viele Überschriften sind Sammelthemen ohne eigenes Datum („Russo-Ukrainian war“) und hätten fast jede Gruppe zum Treffer gemacht
-  - geprüft wurden nur Paare mit Ähnlichkeit ≥ 0,4 und hoher Wahrscheinlichkeit für `same`; das Endergebnis der Wahl in Schweden passt eigentlich zu einem späteren Eintrag, Jev gab dort aber nur 0,17
-  - auch unbedeutende Teilereignisse zählen als Treffer (Stimmabgabe Andersson); Wikipedia misst damit eher, worüber berichtet wurde, als weltweite Bedeutung
-  - Konfidenzintervalle je Variante einzeln: Überlappung ist nur eine grobe Faustregel für Unterschiede zwischen Varianten
-  - Zuordnung und manuelle Prüfung durch eine Person
 
 == Ergebnisse Extraktion
 
