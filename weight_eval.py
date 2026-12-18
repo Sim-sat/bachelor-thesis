@@ -70,7 +70,7 @@ print(f"\nJev nach Konfidenz: >= 0,5 ({hc.sum()} Gruppen) AUC {auc(s['Jev'][hc],
 
 print("\nAnteil in Wikipedia je Stufe (gerundeter Score)")
 for v in ("Jev", "Haiku"):
-    lv = np.clip(np.rint(s[v]), 0, 4)
+    lv = np.clip(np.floor(s[v] + 0.5), 0, 4)  # kaufmännisch runden, np.rint macht aus 2,5 eine 2
     print(f"  {v:<6}" + "".join(f"  {int(l)}: {y[lv == l].sum():>3}/{(lv == l).sum():<4} ({y[lv == l].mean():.0%})"
                                  for l in range(5) if (lv == l).any()))
 print("  ab Stufe 3 (international/global): "

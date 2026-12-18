@@ -49,25 +49,10 @@ Im zweiten Schritt wurden die 20 größten Gruppen darauf überprüft, welche Er
 
 == Bewertung der Gewichtung <sec:bewertung-gewichtung>
 
-Die Website#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] _Current_events_ auf Wikipedia ist eine händisch getroffene Auswahl an wichtigen Ereignissen pro Tag. Sie ist keine echte Referenz, dient aber als unabhängiger Vergleich. Verglichen wird, wie viele der al
 
-Das Monatsarchiv September 2026 des Portals _Current events_ von Wikipedia wurde am 13.12.2026 abgerufen und als HTML gespeichert. Daraus wurden 639 Einträge extrahiert, wobei ein Eintrag ein Listenpunkt ohne Unterpunkte darstellt. Die Quellenangaben am Satzende wurden entfernt. Die Zuordnung von Eintrag zu Gruppe geschieht nach demselben Verfahren wie die Gruppierung (@sec:impl-gruppierung): Das Datum muss (±1 Tag) übereinstimmen oder in der unspezifischeren Angabe enthalten sein. Anschließend wird die Vorauswahl über das Satz-Embedding-Modell `all-mpnet-base-v2` mit Schwelle 0,4 getroffen was zu 1310 Kandidatenpaaren führt. Anschließend wurde Jev mit derselben _Choice_-Frage wie bei der Gruppierung befragt und liefert für 178 `same` zurück, wobei er 0,66 Mio. Eingabe-Tokens zu einem Preis von ca. 0,03~\$ verursacht. Für jeden Eintrag gilt zunächst die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer. 124 Einträge erhalten so eine passende Gruppe, allerdings erhalten nur 115 verschiedene Gruppen einen Eintrag. Aufgrund des geringen Umfangs ist eine manuelle Prüfung der Ergebnisse möglich und wird nach den folgenden Kriterien durchgeführt. Dabei werden zuerst die 124 besten Zuordnungen betrachtet und anschließend noch 57 weitere Paare mit Wahrscheinlichkeit für `same` von >= 0,5. Die 57 Paare werden untersucht, weil ein Eintrag zu mehreren Gruppen passen kann. Von den 181 Paaren wurden 161 als gleich und 20 als verschieden annotiert.
+Das Monatsarchiv September 2026 des Portals _Current events_#footnote[#link("https://en.wikipedia.org/wiki/Portal:Current_events/September_2026")] von Wikipedia wurde am 13.12.2026 abgerufen und als HTML gespeichert. Das Portal wird von freiwilligen gepflegt und stellt keine echte Referenz da, wird aber als unabhängiger Vergleich verwendet. Laut eigener Richtlinie sollte jedes Ereignis von internationaler Interesse sein @Wikipedia. Die Annahme ist, dass alle Gruppen, die in im Portal vorkommen als wichtig betrachtet werden können und demenstprechend in der Gewichtung oben stehen sollten. Die wichtigste Metrik ist #acr("AUC"), aber auch Precision\@k, sowie das Bootstrap-Konfidenzintervall und die Spearman-Rangkorrelation werden untersucht (vgl. @sec:evaluationsgrundlagen).
 
-// Stichpunkte, noch ausformulieren
-- letzter Satz des Absatzes oben ist überholt: verglichen wird jetzt die ganze Rangfolge (AUC), nicht nur der Anteil ab Stufe 3 → anpassen
-- warum das Portal passt: laut Richtlinie muss jedes Ereignis dort von internationalem Interesse sein @GholipourGhalandari2020[S.~2] (Verweis auf @verwandte-arbeiten)
-- Grundgesamtheit: nur Gruppen mit Datum im September 2026 (664 von 1.867), weil das Septemberportal ältere oder spätere Ereignisse nicht enthalten kann; 4 Gruppen außerhalb des Septembers mit Wikipedia-Treffer werden ignoriert
-- eine Gruppe gilt als „in Wikipedia“, wenn ihr mindestens ein Eintrag manuell als gleich zugeordnet wurde
-- Kriterium der manuellen Prüfung: Ist das Ereignis der Gruppe im Eintrag enthalten, gleich oder als Teil?
-  - gleich: Gruppe und Eintrag beschreiben dasselbe, oder die Gruppe ist ein Teil des Eintrags (Angriff auf Kyjiw mit zwei Toten im Eintrag zu landesweiten Angriffen mit acht Toten; Stimmabgabe von Magdalena Andersson bei der Wahl in Schweden)
-  - verschieden: der Eintrag ist nur ein Teil der Gruppe (Einnahme von Mokha gegenüber der gesamten Huthi-Offensive), die Gruppe ist nur Ursache (Vulkanausbruch als Grund einer Flughafenschließung), Folge oder Reaktion (Einbestellung des Botschafters gegenüber Schließung des Konsulats; Festnahme nach einer Notlandung)
-  - Grund für die Regel: Wikipedia fasst anders zusammen als die Ereignisdefinition dieser Arbeit; mal bündelt ein Tageseintrag mehrere Ereignisse, mal wird ein laufendes Geschehen auf viele Meldungen verteilt
-- Metriken (Definitionen in @sec:evaluationsgrundlagen), rangbasiert, weil die Varianten verschieden skaliert sind:
-  - Hauptmaß AUC; 95-%-Konfidenzintervall per Bootstrap mit 1.000 Ziehungen, je Variante einzeln berechnet
-  - Precision\@k für $k = 10, 25, 50, 100$; Gleichstände an der Grenze zählen anteilig (wichtig bei der Gruppengröße: 531 Gruppen mit nur einem Artikel)
-  - Vergleichswert Zufall: AUC 0,5, Precision\@k gleich dem Anteil der Wikipedia-Gruppen
-  - zusätzlich der Anteil in Wikipedia je Stufe (Score gerundet) bzw. je Gruppengröße
-  - Spearman-Korrelation der Varianten untereinander
+Aus dem Portal wurden 639 Einträge extrahiert, wobei ein Eintrag ein Listenpunkt ohne Unterpunkte darstellt. Die Quellenangaben am Satzende wurden entfernt. Nur Gruppen mit Datum im September 2026 wurden benutzt (664 von 1867), da sonst keine Übereinstimmung gefunden werden kann. Die Zuordnung von Eintrag zu Gruppe geschieht nach demselben Verfahren wie die Gruppierung (@sec:impl-gruppierung): Das Datum muss (±1 Tag) übereinstimmen oder in der unspezifischeren Angabe enthalten sein. Anschließend wird die Vorauswahl über das Satz-Embedding-Modell `all-mpnet-base-v2` mit Schwelle 0,4 getroffen was zu 1310 Kandidatenpaaren führt. Anschließend wurde Jev mit derselben _Choice_-Frage wie bei der Gruppierung befragt und liefert für 178 `same` zurück, wobei er 0,66 Mio. Eingabe-Tokens zu einem Preis von ca. 0,03~\$ verursacht. Für jeden Eintrag gilt zunächst die Gruppe mit der höchsten Wahrscheinlichkeit für `same` als Treffer. 124 Einträge erhalten so eine passende Gruppe, allerdings erhalten nur 115 verschiedene Gruppen einen Eintrag. Aufgrund des geringen Umfangs ist eine manuelle Prüfung der Ergebnisse möglich. Dabei werden zuerst die 124 besten Zuordnungen betrachtet und anschließend noch 57 weitere Paare mit Wahrscheinlichkeit für `same` von >= 0,5. Die 57 Paare werden untersucht, weil ein Eintrag zu mehreren Gruppen passen kann. Von den 181 Paaren wurden 161 als gleich und 20 als verschieden annotiert. Eine Gruppe wird einem Eintrag zugeordnet, wenn das Ereignis der Gruppe dem Eintag entspricht oder in ihr enthalten ist bzw. ein Teil davon ist. Als verschieden gelten Gruppe und Eintrag, wenn nur ein kausaler Zusammenhang besteht oder eine Folge oder Reaktion ist. Wikipedia fasst anders zusammen als die Ereignisdefinition dieser aber und nicht immer identisch.
 
 == Ergebnisse Extraktion
 
@@ -261,25 +246,11 @@ Ebenso bleiben Fehlerurteile von Jev bestehen. Der Angriff der Hamas am 07.10.20
 
 == Ergebnisse Gewichtung
 
-// Stichpunkte, noch ausformulieren
-// - Ausgaben der beiden Modelle (alle 1.867 Gruppen):
-//   - Jev: Konfidenz im Mittel 0,67, bei 33 Gruppen 0,0 (Wahrscheinlichkeit auf weit entfernte Stufen verteilt, @sec:jev; vgl. Ratte in Alberta im Vortest, @tab:vortest)
-//   - Haiku: fast nur wenige Werte, oft halbe Stufen: 0,5 (395×), 1,5 (379×), 2,5 (209×); insgesamt 34 verschiedene Werte → viele Gleichstände
-//   - Mittelwert Jev 1,75, Haiku 1,55: Haiku bewertet etwas zurückhaltender (passt zum Vortest)
-// - 148 von 664 Septembergruppen (22,3~%) sind in Wikipedia; zufälliges Sortieren ergäbe also eine Precision\@k von 0,22
-// - Gruppengröße ist die beste Variante (@tab:gewichtung): AUC 0,621 [0,58; 0,66], Precision\@10 0,97
-//   - Precision\@10 ist keine glatte Zahl wegen Gleichstand an der Grenze: die 9 größten Gruppen sind alle in Wikipedia, Rang 10 fällt in drei Gruppen mit je 7 Artikeln, von denen 2 in Wikipedia sind
-//   - der Anteil steigt klar mit der Größe: 1 Artikel 18~%, 2 Artikel 28~%, 3–4 Artikel 51~%, 5–9 Artikel 64~%, ab 10 Artikeln 100~% (6 von 6)
-// - Jev und Haiku liegen nur wenig über Zufall und fast gleichauf (AUC 0,569 und 0,572, Intervalle überlappen fast vollständig, beide knapp über 0,5)
-//   - Spearman Jev–Haiku 0,88, mit der Gruppengröße nur 0,24 bzw. 0,21: beide Modelle bewerten ähnlich, aber etwas anderes als die Menge der Berichterstattung
-//   - ab Stufe 3 (Score ≥ 2,5, international oder global) sind 27~% (Jev, 56 von 210) bzw. 29~% (Haiku, 50 von 171) in Wikipedia, kaum mehr als 22~% insgesamt
-//   - Stufe 4: Jev 1 von 9, Haiku 3 von 4 (zu wenige für eine Aussage)
-//   - Jev Precision\@10 nur 0,10, also unter Zufall: die Top 10 sind meist Einzelartikel mit globalem Thema (Altman und Amodei vor dem UN-Sicherheitsrat, UN-Treffen zur Pandemievorsorge, antarktisches Meereis); zwei davon (Gipfel Trump–Xi, UN-Generalversammlung) stehen im Portal nur als Überschrift → Precision\@k bei kleinem $k$ unsicher, AUC als Hauptmaß
-//   - Haiku Precision\@10 0,44: die Top 10 betreffen fast alle den Iran-Krieg
-// - die Konfidenz von Jev taugt nicht als Filter (AUC 0,576 bei Konfidenz ≥ 0,5, 542 Gruppen, gegenüber 0,570 darunter, 122 Gruppen)
-// - Wirkung der erweiterten Prüfung: nur mit den besten Zuordnungen (111 Gruppen in Wikipedia) lag die AUC bei 0,641 / 0,605 / 0,615; mit den weiteren Paaren sinken Jev und Haiku stärker als die Gruppengröße, weil die neuen Treffer oft kleine Teilereignisse sind, die beide Modelle zu Recht niedrig bewerten
-// - für @diskussion: Wikipedia-Einträge haben im Schnitt nur 1,2 Quellen @GholipourGhalandari2020[S.~2], die Aufnahme hängt also nicht direkt an der Zahl der Artikel; trotzdem passt die Gruppengröße am besten
-// - Kosten der gesamten Gewichtung ca. 0,15~\$ (Jev ca. 0,03~\$, Haiku ca. 0,12~\$), dazu ca. 0,03~\$ für den Abgleich mit Wikipedia
+Claude Haiku 5.5 antwortet oft mit denselben Werten und halben Stufen. Insgesamt verwendet das Modell nur 34 verschiedene Werte, was zu vielen Gleichständen führt. Im Mittel bewertet Claude mit 1,55. Jev benutzt im Gegensatz deutlich feiner abgestufte Werte mit insgesamt 378 verschieden Werte. Seine Konfidenz lag im Mittel bei 0,67, allerdings gab es 33 Gruppen mit Konfidenz 0,0 (vgl. @sec:jev). Der Mittelwert liegt bei 1.75 und ist damit etwas höher als bei Haiku, was dem Vortest entspricht (vgl. @tab:vortest).
+
+148 von den 664 Septembergruppen befinden sich unter den Einträgen des Wikipedia-Portals (22,3~%). Zufälliges Sortieren ergäbe also im Mittel eine Precision\@k von 0,22. $ "Precision@k" = (k dot 148/664) / k = 148/664 approx "0,22" $
+
+Die Gruppengröße ist die beste Variante. Die #acr("AUC") beträgt 0,621 mit 95-%-Bootstrap-Konfidenzintervall von 0,58 bis 0,66 von 0,58 bis 0,66 und bei allen Precision\@k liegt die Variante deutlich vorne @sec:gewichtung. Jev und Haiku sind nur knapp besser als der Zufall und fast gleichauf mit identischem 95-%-Bootstrap-Konfidenzintervall. In P\@10 und P\@25 liegt Jev sogar unter dem Zufall. Die Konfidenz von Jev hat keinen großen Einfluss auf die Ereignisse. #acr("AUC") mit Konfidenz ≥ 0,5 liegt bei 0,572, während sie 0,570 für die Gruppen darunter liegt. Ab Stufe 3 (Score ≥ 2,5, international oder global) befindet sich 27~% von Jev in Wikipedia, von Haiku 29~%. Das ist kaum besser als die 22~% insgesamt. Ohne die erweitere Prüfung (die 57 zusätzlichen Zuordnungen, die nicht die beste Zuordnung waren) steigt die #acr("AUC") auf 0,641 für die Gruppengröße, 0,605 für Jev und auf 0,615 für Haiku. Die Spearman-Rangkorrelation von Jev und Haiku beträgt 0,88, die von der Gruppengröße zu Jev 0,24 und zu Haiku 0,21. Beide Modelle bewertet anscheinend ähnlich. Die Kosten lagen insgesamt bei ca. 0,15~\$ (davon Jev ca. ~0,03~\$ und Haiku ca. 0,12~\$).
 
 #figure(
   table(
