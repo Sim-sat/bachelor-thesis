@@ -1,0 +1,665 @@
+group,size,articles,description,date,date_precision,status,jev_score,jev_confidence,haiku_score,jev_in,jev_out,haiku_in,haiku_out,jev_v1_score,jev_v1_confidence
+11,11,11,"Sweden holds its general election, with voters going to the polls.",2026-09-13,day,occurred,1.0100,0.9800,1.2,396,17,345,11,1.1800,0.8500
+3,17,17,Voters in Berlin go to the polls to hold a state election.,2026-09-20,day,occurred,0.0900,0.9200,0.5,396,17,346,11,0.4900,0.5800
+18,8,8,US envoys Steve Witkoff and Jared Kushner meet Russian President Vladimir Putin in Moscow.,2026-09-05,day,occurred,1.8700,0.0300,3.2,402,17,366,11,3.1500,0.8800
+19,7,7,The UK government announces a ban on trade with illegal Israeli settlements in the occupied West Bank.,2026-09-08,day,occurred,1.3100,0.7300,2.8,400,17,359,11,2.7100,0.7300
+1,26,26,"Voters in the eastern German state of Saxony-Anhalt hold a state election in which the far-right AfD wins nearly 44% of the vote, placing first but falling short of a majority.",2026-09-06,day,occurred,0.6100,0.6600,1.5,424,17,386,11,1.4300,0.5700
+8,13,13,"US envoys Steve Witkoff and Jared Kushner visit Kyiv, Ukraine, to hold talks with Ukrainian officials and President Volodymyr Zelenskyy.",2026-09-06,day,occurred,1.5000,0.0000,3.3,416,17,390,11,3.0400,0.9500
+5,16,16,Voters in Mecklenburg-Western Pomerania go to the polls in a state election.,2026-09-20,day,occurred,0.1900,0.8400,0.5,404,17,355,10,0.4800,0.6100
+9,13,13,"The Houthi movement launches a large-scale offensive in Yemen, seizing towns and territory along the Red Sea coast from Saudi-backed government-aligned forces.",2026-09-01,month,occurred,1.6500,0.5200,2.5,413,17,382,11,2.8100,0.8500
+27,6,6,"A technical failure in the air traffic control system disrupts flights and airports across the UK, including Manchester, Birmingham and London.",2026-09-08,day,occurred,1.0100,1.0000,1.2,408,17,367,11,1.0300,0.9800
+22,7,7,Donald Trump meets Chinese leader Xi Jinping for a summit in Washington.,2026-09-24,day,occurred,2.7300,0.3800,3.2,395,17,356,10,3.6200,0.6900
+15,9,9,Houthi forces capture the strategic Perim island in the Bab al-Mandab strait in Yemen.,2026-09-11,day,occurred,3.0600,0.6700,3.3,404,17,361,108,3.2900,0.7400
+21,7,7,Drone attacks force Saudi Arabia to shut down its East-West oil pipeline.,2026-09-11,day,occurred,2.6500,0.1700,3.2,397,17,356,123,3.5100,0.6000
+17,8,8,"Russia holds its State Duma parliamentary election in September, with Russians voting nationwide.",2026-09-18,day,occurred,1.2300,0.8200,2.0,398,17,356,110,2.4700,0.5700
+32,5,5,"Hundreds of masked, black-clad far-right anti-migrant activists, linked to Daniel Thomas, gather in Portsmouth on the south coast of England to protest against asylum seekers, and police confront them.",2026-09-06,day,occurred,0.1000,0.9200,0.8,424,17,396,11,0.9600,0.7300
+35,5,5,Canada's prime minister Mark Carney addresses the European Parliament in Strasbourg.,2026-09-17,day,occurred,0.8900,0.2200,2.0,396,17,357,11,2.7900,0.8200
+30,6,6,Houthi forces capture the port city of Mocha on Yemen's Red Sea coast.,2026-09-10,day,occurred,1.8000,0.3800,2.3,400,17,356,11,2.7200,0.7300
+37,5,5,"Ursula von der Leyen invites Canada to become the EU's first associate member, speaking in Strasbourg.",2026-09-16,day,occurred,1.4400,0.0000,2.7,404,17,363,110,3.2300,0.7800
+40,5,5,"Ukraine launches a large-scale drone and missile attack on Moscow and the surrounding region, striking an oil refinery there.",2026-09-20,day,occurred,1.6800,0.0000,3.0,405,17,368,9,3.1300,0.8500
+39,5,5,"The UN General Assembly convenes in New York, where heads of government meet and begin their general debate.",2026-09-22,day,occurred,0.9400,0.2000,3.2,403,17,356,11,3.5700,0.6500
+33,5,5,"Masked far-right activists block roads near the port of Dover in England, disrupting traffic in both directions.",2026-09-05,day,occurred,0.3400,0.7200,1.0,403,17,359,47,1.2700,0.5100
+42,4,4,Swedish police detain a British man named Charles in Sweden ahead of his threatened deportation.,2026-09-01,day,occurred,0.3100,0.7300,0.5,402,17,357,10,1.3500,0.4100
+49,4,4,Russia resumes drone and missile attacks on Kyiv after a brief halt.,2026-09-07,day,occurred,0.7700,0.5100,3.0,396,17,353,8,3.0100,0.8500
+43,4,4,"A US missile strike hit a wedding celebration at a private home in Kuhestak, Hormozgan province, Iran, killing at least four people.",2026-09-01,day,occurred,1.4100,0.0000,2.5,412,17,372,149,2.7400,0.7600
+41,4,4,"Russia strikes a locomotive depot in Kyiv with a ballistic missile, killing six Ukrzaliznytsia railway employees.",2026-09-01,day,occurred,0.6100,0.4800,2.3,410,17,373,121,2.6500,0.6900
+48,4,4,The British Museum in London opens its Bayeux Tapestry exhibition to the public.,2026-09-10,day,occurred,0.4700,0.6200,1.5,399,17,354,11,1.3600,0.0000
+54,4,4,Volodymyr Zelenskyy meets Donald Trump in New York on the sidelines of the UN General Assembly.,2026-09-22,day,occurred,1.3000,0.0000,2.8,404,17,366,11,3.2300,0.8000
+47,4,4,A Russian drone hits the headquarters of Ukraine's SBU intelligence agency in Kyiv.,2026-09-04,day,occurred,1.2500,0.5900,3.0,399,17,362,80,2.9300,0.8800
+57,3,3,"The aircraft carrier USS Abraham Lincoln arrives at Laem Chabang port near Pattaya, Thailand.",2026-09-02,day,occurred,1.0900,0.1000,1.5,401,17,369,11,2.4100,0.5600
+50,4,4,Donald Trump visits Ireland.,2026-09-12,day,occurred,0.8700,0.2500,1.5,387,17,339,11,1.9600,0.1500
+53,4,4,Andy Burnham meets US President Donald Trump in person in New York on the sidelines of the UN General Assembly.,2026-09-22,day,occurred,0.3800,0.7000,1.2,404,17,364,127,1.4000,0.3700
+63,3,3,Germany's government summons the Russian ambassador to the German foreign ministry in Berlin over an attempted drone attack that it blames on Russia.,2026-09-01,day,occurred,1.6000,0.3300,2.7,408,17,373,11,2.9400,0.9500
+55,4,4,"An 87-year-old woman, Maricarmen Abascal, is evicted from her apartment in Madrid.",2026-09-23,day,occurred,0.0200,0.9800,0.0,408,17,362,11,0.1100,0.9200
+71,3,3,The US military strikes Iranian oil tankers in the Gulf region in retaliation for Iranian attacks on US navy warships.,2026-09-05,day,occurred,2.8900,0.6300,3.5,405,17,368,11,3.1900,0.8200
+64,3,3,"King Charles, Emmanuel Macron and Andy Burnham view the Bayeux tapestry at the British Museum in London.",2026-09-02,day,occurred,0.2300,0.8100,0.5,404,17,368,11,1.4900,0.3200
+65,3,3,A jury in Malta acquits businessman Yorgen Fenech of complicity in the murder of journalist Daphne Caruana Galizia.,2026-09-02,day,occurred,1.0100,0.9600,1.5,413,17,373,11,1.4400,0.6300
+69,3,3,Rescuers pull two Nepali workers alive from a tunnel at the Trishuli 3A hydropower project in Nepal.,2026-09-04,day,occurred,0.1500,0.8800,0.5,409,17,369,11,0.9400,0.8300
+66,3,3,"Russian strikes hit Ukraine, killing at least five people.",2026-09-02,day,occurred,0.8500,0.6800,2.5,393,17,347,123,3.1100,0.8400
+78,3,3,US President Donald Trump meets Irish President Catherine Connolly in Dublin.,2026-09-12,day,occurred,0.7700,0.3300,1.5,395,17,354,11,2.4500,0.5300
+74,3,3,"The Houthis in Yemen launch missile attacks on several Saudi Arabian cities, wounding dozens of people and causing fires at oil installations.",2026-09-08,day,occurred,1.4900,0.5200,2.7,410,17,375,11,2.6800,0.7400
+76,3,3,Russian drones target petrol stations in Kyiv.,2026-09-11,day,occurred,0.3500,0.7200,1.5,391,17,344,11,2.2700,0.3800
+81,3,3,"Russia launches overnight drone and missile attacks across Ukraine, killing at least six people.",2026-09-12,day,occurred,1.1800,0.7800,2.5,398,17,356,11,3.0800,0.8800
+75,3,3,Mark Carney attends European Commission President Ursula von der Leyen's annual state of the union address in Europe.,2026-09-16,day,occurred,0.5000,0.5700,1.5,405,17,362,103,2.6100,0.6400
+86,3,3,A Nato fighter jet shoots down a drone over Lithuania.,2026-09-15,day,occurred,1.6000,0.3400,2.5,393,17,349,11,2.8400,0.8400
+92,3,3,"The United States, Denmark and Greenland sign a new defence agreement on the sidelines of the UN General Assembly in New York.",2026-09-01,month,occurred,2.3600,0.5900,2.5,406,17,367,11,2.7100,0.7600
+83,3,3,A Russian drone strikes a train on Ukraine's border with Poland.,2026-09-13,day,occurred,1.7500,0.4800,3.1,395,17,350,91,2.8700,0.8800
+88,3,3,"Saudi Arabia issues security alerts and activates air raid sirens in several regions, including Jeddah and Mecca, as Saudi forces respond to a Houthi drone attack.",2026-09-15,day,occurred,0.8300,0.8100,2.3,417,17,386,11,2.0800,0.5700
+90,3,3,Police find the body of Elizabeth Moselakgomo in the Johannesburg area of South Africa.,2026-09-12,day,occurred,0.0400,0.9800,0.5,401,17,360,11,0.1400,0.8900
+94,3,3,Protesters in Madrid stage days of demonstrations and an encampment in response to an eviction.,2026-09-01,month,occurred,0.0300,0.9800,0.5,402,17,357,11,0.2400,0.8000
+96,3,3,Iranian foreign minister Abbas Araghchi meets US special envoy Steve Witkoff in New York on the sidelines of the UN General Assembly.,2026-09-22,day,occurred,1.3200,0.0000,2.8,411,17,378,11,2.9800,0.9500
+95,3,3,Israeli prime minister Benjamin Netanyahu speaks at the UN General Assembly in New York.,2026-09-24,day,occurred,0.9400,0.2100,2.7,399,17,361,11,3.1100,0.8600
+98,3,3,"A drone strikes the National Academy of Sciences in central Kyiv, killing at least one person.",2026-09-28,day,occurred,0.6100,0.4900,2.5,401,17,357,10,2.5200,0.5600
+99,3,3,"A co-pilot of flydubai flight FZ 1073 stabs the pilot during the flight, and the Boeing 737 makes an emergency landing at Tabuk airport in Saudi Arabia.",2026-09-30,day,occurred,1.0600,0.5800,0.5,425,17,393,11,1.9600,0.5000
+97,3,3,Pope Leo visits France and leads an outdoor mass at the Place de la Concorde in Paris.,2026-09-26,day,occurred,1.2400,0.0000,2.5,403,17,360,11,3.0100,0.5300
+103,2,2,Reform UK holds its party conference this week.,2026-09-04,day,occurred,0.4800,0.6200,1.0,392,17,340,11,1.0400,0.9500
+102,2,2,John Swinney's SNP government presents its programme for government in the Scottish Parliament.,2026-09-01,day,occurred,0.8700,0.8800,0.5,399,17,354,11,0.6300,0.6600
+93,3,3,"The Houthis attack Riyadh, Saudi Arabia, with missiles and drones.",2026-09-19,day,occurred,1.7300,0.2200,2.7,399,17,356,107,2.8600,0.8800
+100,3,3,"A flydubai flight from Dubai lands in Tel Aviv, Israel.",2026-09-30,day,occurred,1.0900,0.0900,2.3,396,17,353,11,1.8000,0.3400
+105,2,2,The aircraft carrier USS Abraham Lincoln departs from the Thai port of Pattaya.,2026-09-06,day,planned,1.3700,0.0000,1.5,398,17,360,11,2.4000,0.5000
+112,2,2,"Iran fires missiles and air attacks at targets in Jordan, where air defences intercept them.",2026-09-02,day,occurred,1.6600,0.5700,3.2,400,17,357,11,2.7100,0.7600
+109,2,2,"Norway holds a state funeral for King Harald V in Oslo, with foreign heads of state and government invited to attend the church ceremony.",2026-09-09,day,occurred,1.3700,0.5700,2.0,409,17,370,11,1.6500,0.4800
+114,2,2,Voters in the German states of Saxony-Anhalt and Mecklenburg-Vorpommern cast ballots in state elections.,2026-09-01,month,planned,0.6100,0.6400,1.0,408,17,369,11,0.9000,0.8700
+113,2,2,Germany's government closes the Russian consulate in Bonn.,2026-09-01,month,occurred,0.8600,0.2800,1.5,393,17,346,11,2.3400,0.4500
+119,2,2,"German authorities investigate an incident at Leipzig/Halle airport in Germany, which is linked to Russian actors.",2026-09-02,day,occurred,0.7300,0.6200,1.8,402,17,364,11,2.4700,0.5400
+120,2,2,Israeli Prime Minister Benjamin Netanyahu visits a military post near the yellow line in the Gaza Strip.,2026-09-02,day,occurred,0.7100,0.4000,2.6,402,17,368,11,2.8400,0.8100
+123,2,2,England's cricket team begins the final Test of the summer against Pakistan at Edgbaston.,2026-09-09,day,planned,0.9300,0.4800,0.5,400,17,356,11,1.7400,0.6200
+124,2,2,"Swedish authorities deport Charles, a British man, from Sweden.",2026-09-15,day,occurred,0.4700,0.6000,1.0,395,17,349,11,1.2700,0.5300
+127,2,2,"Officers from Ukraine's security services exchange fire in a shootout in Kyiv, injuring several people, including members of the HUR military intelligence directorate.",2026-09-02,day,occurred,0.3900,0.6900,1.0,417,17,377,11,1.6500,0.3800
+128,2,2,"Italy's government, led by Giorgia Meloni, celebrates becoming the longest-serving government in the history of the Italian republic with a festival-style event in Bari.",2026-09-04,day,occurred,0.4100,0.6800,1.0,414,17,380,11,1.1200,0.9000
+133,2,2,The Council of Europe holds the first hearing of its inquiry into the handling of the murder of Daphne Caruana Galizia in Malta.,2026-09-09,day,occurred,0.6700,0.5700,1.5,411,17,372,11,2.1700,0.3100
+129,2,2,"The United States strikes Iranian air defense, radar, maritime and communications sites, including locations near the Strait of Hormuz.",2026-09-01,day,occurred,3.0800,0.7300,3.5,406,17,367,81,3.4100,0.6500
+138,2,2,"Katie Taylor is set to fight Flora Pili for the super-lightweight title, with the bout broadcast free to air by RTÉ.",2026-09-05,day,planned,0.8300,0.6000,0.5,411,17,372,11,1.3600,0.5600
+130,2,2,Writer and feminist campaigner Gloria Steinem dies.,2026-09-02,day,occurred,1.0500,0.1200,2.2,393,17,348,93,3.2300,0.3600
+145,2,2,Thousands of opponents of the AfD gather in Magdeburg for a 'festival of democracy'.,2026-09-05,day,occurred,0.1100,0.9200,1.0,401,17,360,11,0.9600,0.8800
+148,2,2,"Ukraine's anti-graft agency Nabu, working with Sapo, searches the offices of the prosecutor general in Kyiv.",2026-09-04,day,occurred,0.9500,0.9200,1.5,408,17,371,95,1.8900,0.2600
+156,2,2,Uganda's military chief Gen Muhoozi Kainerugaba announces in an X post that Uganda is withdrawing from the Invictus Games.,2026-09-09,day,occurred,1.0000,0.9200,1.0,411,17,376,11,1.1800,0.8200
+151,2,2,Ruslan Kravchenko resigns as Ukraine's prosecutor general.,2026-09-07,day,occurred,1.0300,0.9800,1.5,396,17,354,167,1.5900,0.5000
+159,2,2,Joshua Cammidge appears at Westminster magistrates court in London.,2026-09-10,day,occurred,0.1100,0.9200,0.5,398,17,350,11,0.2300,0.8100
+161,2,2,Ukrainian president Volodymyr Zelenskyy visits Canada and meets Prime Minister Mark Carney to deepen the alliance between the two countries.,2026-09-10,day,occurred,1.3500,0.0000,2.3,412,17,380,11,2.8700,0.8700
+164,2,2,Russia strikes a petrol station in Kyiv.,2026-09-10,day,occurred,0.3200,0.7600,1.5,391,17,344,11,2.4500,0.4800
+165,2,2,"Protesters across Germany, in many cities, take to the streets to demonstrate against the far-right AfD party.",2026-09-01,month,occurred,0.7000,0.7200,1.3,406,17,361,11,1.3200,0.7400
+168,2,2,Protesters march and rally in central Dublin against Donald Trump's visit.,2026-09-12,day,occurred,0.1300,0.9100,1.5,397,17,351,11,1.5900,0.0000
+174,2,2,BRICS leaders gather at a summit in India to agree on a joint declaration.,2026-09-12,day,occurred,2.8100,0.6800,2.8,398,17,352,11,3.1400,0.8800
+171,2,2,"In the German parliament, Friedrich Merz clashes with the AfD, including Alice Weidel, in a fiery Bundestag debate over the threat the AfD poses to democracy.",2026-09-01,month,occurred,0.6600,0.7100,1.2,419,17,386,11,1.8700,0.2800
+176,2,2,"Israeli forces shoot pregnant Palestinian woman Iman Shalouf in the head south of Khan Younis, and she dies of her injuries.",2026-09-12,day,occurred,0.3900,0.6700,2.5,412,17,376,11,2.4600,0.5200
+175,2,2,Saudi crown prince Mohammed bin Salman requests US military action against the Houthis from President Donald Trump.,2026-09-01,month,occurred,1.6000,0.0000,2.7,402,17,364,11,2.9900,0.9000
+167,2,2,Donald Trump holds a separate meeting with Taoiseach Micheál Martin in Ireland.,2026-09-12,day,occurred,0.7000,0.4200,1.5,398,17,360,134,2.2600,0.3800
+179,2,2,Erling Haaland scores a winning goal for Manchester City in the Manchester derby.,2026-09-13,day,occurred,0.6800,0.4500,0.5,398,17,355,11,2.1400,0.4700
+181,2,2,"A British military member, Maj Paul Wilks, dies in a road crash in Ukraine.",2026-09-12,day,occurred,0.7100,0.4000,1.2,400,17,356,11,1.5000,0.4200
+178,2,2,Polish Prime Minister Donald Tusk chairs an emergency meeting in Poland after Russian drone attacks near the border.,2026-09-13,day,occurred,0.7200,0.5800,3.0,403,17,369,107,2.8700,0.8800
+183,2,2,Pakistan Tehreek-e-Insaf (PTI) supporters stage a nationwide march in Pakistan demanding the release of Imran Khan.,2026-09-27,day,planned,0.9400,0.9400,1.2,409,17,378,11,1.2100,0.8200
+180,2,2,"The first ministers of Wales, Scotland and Northern Ireland meet in Cardiff to discuss self-determination.",2026-09-14,day,occurred,0.7900,0.3600,1.0,403,17,365,11,1.4900,0.5700
+187,2,2,Friedrich Merz convenes the CDU leadership in Berlin to discuss the election results.,2026-09-20,day,occurred,0.6100,0.6700,1.2,400,17,357,11,1.4500,0.6300
+177,2,2,"A train carrying Boris Johnson, Carl Bildt and European security advisers passes through the Poland-Ukraine border crossing shortly before a drone strike.",2026-09-13,day,occurred,1.4200,0.0000,2.5,411,17,379,163,3.0200,0.8800
+190,2,2,US officials meet Houthi leaders in Oman.,2026-09-12,day,occurred,1.3400,0.0000,2.5,392,17,343,10,2.7700,0.8100
+192,2,2,Elizabeth Moselakgomo goes missing after going out alone for a run.,2026-09-09,day,occurred,0.0200,0.9900,0.5,398,17,352,11,0.0100,0.9900
+184,2,2,Polish security forces locate and recover a suspected Russian drone near Rusinowo in north-western Poland.,2026-09-14,day,occurred,0.5000,0.5800,1.8,404,17,361,130,2.5200,0.5900
+186,2,2,"Russian forces strike Kyiv, including a petrol station in the city, as attacks kill one person and wound others.",2026-09-15,day,occurred,0.1800,0.8600,2.5,405,17,362,122,2.9500,0.8200
+191,2,2,The UN Security Council meets in New York to condemn escalating violence and attempts to close the Red Sea.,2026-09-15,day,occurred,0.9200,0.2200,3.2,402,17,360,11,3.3700,0.6900
+194,2,2,"Police discover the bodies of women in Ekurhuleni, the municipality east of Johannesburg, South Africa.",2026-09-14,day,occurred,0.0900,0.9300,0.5,403,17,364,11,0.4800,0.6000
+195,2,2,"Mark Rutte, the NATO Secretary General, visits the United Kingdom.",2026-09-16,day,occurred,1.0500,0.1400,1.5,396,17,354,11,2.8500,0.8800
+202,2,2,Fiji's authorities declare a national health emergency over surging HIV cases.,2026-09-17,day,occurred,1.0000,1.0000,1.0,397,17,351,11,1.0400,0.9600
+199,2,2,Andy Burnham meets Canadian Prime Minister Mark Carney at a football match in Liverpool.,2026-09-16,day,occurred,0.1100,0.9200,1.0,399,17,362,11,0.4700,0.6200
+200,2,2,"Russian missiles and drones injure people in Ukraine, including in Kyiv.",2026-09-17,day,occurred,0.8400,0.7200,2.8,397,17,353,11,3.2000,0.8000
+204,2,2,"Russia strikes western Ukraine, including a petrol station near the Polish border, with a drone.",2026-09-17,day,occurred,1.0600,0.1200,2.5,400,17,357,11,2.6900,0.7400
+207,2,2,The Caricom Regional Conference on Reparations takes place in Barbados.,2026-09-01,month,occurred,1.0000,0.1800,1.8,397,17,351,11,2.2400,0.7900
+209,2,2,The Saudi air force conducts airstrikes against the Houthis in Yemen.,2026-09-01,month,occurred,1.6000,0.5200,2.5,398,17,353,11,2.7200,0.7700
+196,2,2,Nato Secretary General Mark Rutte meets Prime Minister Andy Burnham at a business park in Oxfordshire.,2026-09-16,day,occurred,0.3400,0.7300,1.5,405,17,369,124,1.7700,0.0000
+205,2,2,Poland temporarily closes its Lublin and Rzeszów airports while scrambling fighter jets in response to Russian drone activity.,2026-09-17,day,occurred,0.5900,0.5200,2.7,407,17,370,100,2.6200,0.6900
+213,2,2,Pakistani authorities arrest Imran Khan's three sisters in Pakistan.,2026-09-21,day,occurred,0.8400,0.8700,1.5,395,17,355,11,1.2600,0.7800
+211,2,2,Harvey Weinstein faces sentencing in New York for sexually assaulting a former assistant.,2026-09-23,day,occurred,0.3600,0.6800,1.5,399,17,358,98,2.7100,0.2200
+214,2,2,"The US military strikes a vessel in the Caribbean, killing four people.",2026-09-19,day,occurred,2.0100,0.4500,2.5,396,17,349,11,2.4700,0.5400
+215,2,2,Donald Trump holds a phone call with Yemeni leader Rashad al-Alimi.,2026-09-20,day,occurred,1.0000,0.1900,1.5,399,17,357,11,2.5100,0.6000
+216,2,2,EU negotiators in Brussels are working to extend sanctions against thousands of individuals and entities over the war in Ukraine before a deadline.,2026-09-22,day,occurred,2.5900,0.5700,3.0,408,17,372,9,3.0500,0.9400
+212,2,2,"Russia attacks the southern city of Zaporizhzhia, damaging residential buildings, a university and shopping facilities.",2026-09-20,day,occurred,0.2500,0.8100,2.5,405,17,366,115,3.0800,0.8300
+220,2,2,Hurricane Polo intensifies in the eastern Pacific Ocean off the south-west coast of Mexico.,2026-09-22,day,occurred,0.6600,0.4400,1.2,401,17,364,11,1.1400,0.5200
+217,2,2,Donald Trump addresses the United Nations General Assembly in New York.,2026-09-22,day,occurred,1.1300,0.0600,3.2,394,17,349,11,3.3600,0.6900
+210,2,2,"Iran and Oman plan a new shipping route through the Strait of Hormuz, which Iran intends to reopen.",2026-09-01,month,occurred,2.0900,0.1500,3.2,403,17,364,137,3.0800,0.8500
+230,2,2,A Russian strike hits a warehouse used by McDonald's in Ukraine.,2026-09-25,day,occurred,0.4000,0.6700,1.5,397,17,353,11,1.8600,0.0300
+227,2,2,"Iranian diplomats meet with US envoy Steve Witkoff in New York for a three-hour meeting, where Iran proposes reopening the Strait of Hormuz and restarting nuclear talks within seven days.",2026-09-01,month,occurred,1.6500,0.0000,3.4,420,17,397,11,3.4600,0.6100
+223,2,2,Iranian President Masoud Pezeshkian addresses the UN General Assembly in New York.,2026-09-23,day,occurred,0.7200,0.3800,2.5,402,17,357,11,2.8700,0.8700
+226,2,2,The Danish defence intelligence service publishes a report warning of a low but growing risk of a Russian attack on a Nato country.,2026-09-24,day,occurred,1.6000,0.1700,2.8,406,17,366,83,2.9700,0.9800
+224,2,2,Russia launches drone attacks on Kyiv that damage buildings and kill two people while injuring 41.,2026-09-23,day,occurred,0.3500,0.7100,2.5,403,17,360,121,3.0100,0.8600
+228,2,2,"Pope Leo XIV begins an official visit to France, arriving in Lourdes.",2026-09-25,day,occurred,0.9200,0.2500,1.5,398,17,354,11,3.2400,0.3800
+232,2,2,Russian Foreign Minister Sergei Lavrov and German Foreign Minister Johann Wadephul meet in New York on the sidelines of the UN General Assembly to discuss the war.,2026-09-26,day,occurred,0.9700,0.2000,2.8,416,17,389,11,3.2100,0.8200
+231,2,2,"Russia attacks Ukraine with drones, killing four people.",2026-09-25,day,occurred,0.7500,0.3500,2.5,392,17,346,11,3.0600,0.8600
+236,2,2,"Police find explosives on suspicious vans parked near RAF Fairford, a UK air base used by the US military, after a farmer reports them.",2026-09-27,day,occurred,0.3200,0.7200,1.5,411,17,370,11,1.7200,0.2700
+234,2,2,The Labour Party holds a conference in Liverpool.,2026-09-28,day,occurred,0.5000,0.6000,0.8,391,17,344,11,1.0400,0.9200
+233,2,2,Tens of thousands of people march through Madrid to protest the country's housing crisis.,2026-09-26,day,occurred,0.4100,0.6800,1.2,399,17,353,11,1.0400,0.9800
+239,2,2,"Russia launches ballistic missiles and drones at Kyiv, Ukraine, with explosions heard across the city.",2026-09-29,day,occurred,0.7400,0.3900,3.0,401,17,364,9,3.1900,0.8200
+237,2,2,"In the Democratic Republic of the Congo, attackers beat a senior ruling-party official to death after he appeared on a radio programme about the Ebola outbreak.",2026-09-27,day,occurred,0.8400,0.5400,1.0,411,17,379,11,2.1800,0.2900
+240,2,2,"A flydubai pilot stabs the co-pilot in the cockpit of a Boeing 737 flying between Dubai and Israel, and flydubai suspends its flights to and from Israel while it investigates.",2026-09-30,day,occurred,1.6400,0.4500,1.5,425,17,393,11,2.5400,0.6100
+235,2,2,The Truth Commission for the Sami People presents its report on abuses by the Swedish state against the Sami in Sweden.,2026-09-30,day,occurred,0.9400,0.9200,1.3,404,17,365,106,1.2300,0.8200
+243,1,1,Latvia's military scrambled NATO fighter planes near the town of Ludza after a warning of a possible air threat.,2026-09-01,day,occurred,0.7700,0.3700,2.3,405,17,364,11,2.2700,0.3900
+244,1,1,Moscow mayor Sergei Sobyanin claimed more than a dozen drones heading for Moscow were shot down.,2026-09-01,day,occurred,0.4500,0.6400,2.3,405,17,366,11,1.6700,0.0000
+225,2,2,Protesters march in New York City toward UN headquarters to demonstrate against Netanyahu's visit.,2026-09-24,day,occurred,0.1500,0.8900,1.5,400,17,360,140,2.7200,0.7600
+248,1,1,"New Zealand's conservation department officially adds 90 kākāpō chicks to the population, bringing the total to 325 birds.",2026-09-01,day,occurred,0.9400,0.9400,0.5,411,17,367,11,1.3300,0.7100
+247,1,1,"Ukraine's top sanctions official, Vladyslav Vlasiuk, will visit Washington to urge members of the US House of Representatives to approve Russia sanctions legislation.",2026-09-01,month,planned,1.1700,0.0400,2.5,415,17,386,11,2.9700,0.9600
+256,1,1,YouGov releases a survey finding that one in four Singaporeans do not plan to have children.,2026-09-01,month,occurred,0.6000,0.6500,1.0,402,17,355,11,1.0200,0.9900
+255,1,1,The Madrid Grand Prix is held at the Madring circuit in Madrid.,2026-09-11,day,planned,0.6200,0.5000,0.5,396,17,353,11,1.3900,0.0000
+270,1,1,King Haakon VIII swears an oath of allegiance before Norway's parliament in Oslo.,2026-09-01,day,occurred,1.1400,0.8600,1.0,399,17,358,102,1.3900,0.6600
+301,1,1,"Volodymyr, a wounded railway employee, is taken to hospital in Kyiv.",2026-09-01,day,occurred,0.0200,0.9900,0.5,400,17,356,10,0.2800,0.7700
+305,1,1,Ukrainian children begin a new school year.,2026-09-01,day,occurred,0.9600,0.9500,1.2,393,17,340,52,1.0500,0.9600
+310,1,1,"Local authorities in Nepal release a list of 119 names of people rescued, including Alastair Chambers.",2026-09-01,day,occurred,0.4400,0.6300,1.2,405,17,360,121,0.8800,0.6000
+314,1,1,"Ukraine damages oil-processing units at Russia's Novatek Ust-Luga complex in the Leningrad region, causing a major fire.",2026-09-01,day,occurred,1.6600,0.2200,2.8,410,17,373,11,2.8500,0.8500
+317,1,1,An Australian in Tibet makes contact with family and the Department of Foreign Affairs and Trade.,2026-09-01,day,occurred,0.2200,0.8200,0.5,399,17,359,10,0.8900,0.6300
+318,1,1,Humanitarian and disaster relief from Australia arrives in Nepal.,2026-09-02,day,planned,0.8300,0.7600,1.2,395,17,351,11,1.6700,0.5700
+319,1,1,"Dozens of people, including Prakrit Gurung, give blood samples at a hospital in Nepal for DNA identification of flood victims at the government's request.",2026-09-01,day,occurred,0.4100,0.6700,0.5,414,17,376,11,0.9300,0.9200
+322,1,1,Joshua Wong pleads guilty in Hong Kong's court to conspiring to seek foreign sanctions against Hong Kong and China.,2026-09-02,day,occurred,0.4300,0.6300,2.3,406,17,373,11,2.7700,0.7900
+327,1,1,People queue outside Hong Kong's high court to secure seats at the hearing for Joshua Wong's plea.,2026-09-01,day,occurred,0.2400,0.8000,1.2,402,17,362,11,2.2400,0.3300
+348,1,1,"Edelson's law firm, on behalf of Tumbler Ridge shooting victims, files 30 new lawsuits against OpenAI in federal court for the northern district of California.",2026-09-02,day,occurred,0.7000,0.6800,2.2,419,17,383,102,1.3800,0.5200
+333,1,1,Japanese authorities lower the speed limit from 60km/h to 30km/h on narrow residential roads without centre lines or maximum speed signs.,2026-09-01,day,occurred,0.9400,0.9400,0.5,412,17,374,11,0.9500,0.9400
+361,1,1,The author's book Betrayal is published in Denmark by Politikens Forlag.,2026-09-01,month,occurred,0.6800,0.7200,0.5,400,17,352,11,0.9100,0.9200
+363,1,1,Venezuela and the United States hold a signing ceremony for the oil deal at the Miraflores presidential palace in Caracas.,2026-09-02,day,occurred,2.6400,0.6500,2.5,409,17,368,11,3.0800,0.9200
+362,1,1,"US energy secretary Chris Wright lands in Caracas, Venezuela.",2026-09-01,day,occurred,1.3300,0.0000,2.5,393,17,352,100,2.8800,0.8500
+364,1,1,Police officials in Kathmandu lay 85 people from up the valley to rest at a temporary burial site on the city's outskirts.,2026-09-01,day,occurred,0.0700,0.9400,0.5,409,17,368,107,0.3300,0.7200
+371,1,1,An explosion occurs at Augsburg railway station in the early hours of the morning.,2026-09-02,day,occurred,0.1800,0.8400,1.0,397,17,352,9,0.5400,0.5500
+369,1,1,Police search and rescue teams begin ground operations in the border village of Timure and recover 90 bodies.,2026-09-01,day,occurred,0.3700,0.7000,1.2,404,17,359,125,0.9800,0.1900
+375,1,1,Andy Burnham takes part in his first prime minister's questions in the House of Commons.,2026-09-02,day,occurred,0.4300,0.6500,1.5,400,17,354,149,0.9900,0.9600
+392,1,1,"49 students fall ill in Nganjuk, East Java, after eating a free meal of fried rice, chicken and tofu.",2026-09-02,day,occurred,0.0200,0.9900,0.5,408,17,367,11,0.0500,0.9600
+391,1,1,"566 students fall ill after eating government free meals in Sidoarjo, East Java, with 88 hospitalised.",2026-09-01,month,occurred,0.0500,0.9600,0.5,410,17,364,11,0.2900,0.7700
+393,1,1,"237 students and teachers fall ill in Agam, West Sumatra, after eating free meals.",2026-09-02,day,occurred,0.0300,0.9800,0.5,403,17,357,11,0.1400,0.8800
+394,1,1,The kitchen linked to the Sidoarjo food poisoning case is suspended.,2026-09-02,day,occurred,0.0300,0.9800,0.5,397,17,353,11,0.1100,0.9100
+406,1,1,"Three claimants, including Abraham Mofokeng, file a lawsuit against the South African government seeking compensation for the Sharpeville massacre.",2026-09-03,day,occurred,0.8100,0.8300,1.0,411,17,374,11,1.1700,0.8400
+411,1,1,"An Italian court approves a staged gradual reunification process for the children of Catherine Birmingham and Nathan Trevallion, allowing daytime visits at home.",2026-09-02,day,occurred,0.1000,0.9200,1.0,412,17,378,11,0.4000,0.6700
+423,1,1,"About 50,000 people march in Madrid to protest Sánchez's handling of the Ceuta crisis.",2026-09-02,day,occurred,0.5700,0.6200,1.2,405,17,361,11,1.1700,0.8400
+416,1,1,The Home Office lifts the restriction tying migrants' immigration status to a specific sponsor for victims of modern slavery who receive a positive conclusive grounds decision in the UK.,2026-09-03,day,occurred,1.0000,1.0000,1.2,415,17,385,11,1.1100,0.9100
+425,1,1,A 71-year-old man is shot outside a medical clinic in Kyiv.,2026-09-03,day,occurred,0.1100,0.9200,0.5,399,17,352,11,0.8400,0.3000
+424,1,1,"Zelenskyy fires Oleh Khramov, head of the SBU department for the protection of state secrets, hours after the Kyiv shootout.",2026-09-02,day,occurred,0.9900,0.9400,1.5,414,17,374,83,2.0100,0.1800
+428,1,1,Iran's military struck US bases at the Ahmad al-Jaber air base in Kuwait and the Al Minhad air base in the UAE with missiles and drones.,2026-09-03,day,occurred,2.6400,0.6900,3.5,413,17,380,11,3.0500,0.9100
+434,1,1,The European Court of Auditors publishes its report reviewing the EU's defence policy and readiness goal for 2030.,2026-09-03,day,occurred,2.4300,0.5000,2.5,407,17,363,11,2.7800,0.8200
+437,1,1,Ukraine asks the EU for an exemption from Buy European procurement rules to acquire US-made Patriot interceptors using the EU's €90bn support loan.,2026-09-01,month,occurred,2.4400,0.5300,2.7,414,17,379,11,3.0100,0.9600
+460,1,1,Steinem's book An Unexpected Life is published.,2026-09-01,month,planned,0.8700,0.2700,1.2,392,17,343,11,1.5900,0.3200
+480,1,1,The Citizen Lab publishes an analysis showing that at least one Serbian was targeted with NSO Group's Pegasus spyware.,2026-09-02,day,occurred,0.9600,0.5500,1.5,406,17,371,11,1.9300,0.2200
+481,1,1,"A Russian attack on Kyiv injures 10 people, triggers a fire and badly damages a high-rise residential building.",2026-09-03,day,occurred,0.1500,0.8800,1.5,407,17,365,11,3.0200,0.7300
+482,1,1,"Russian drones strike and damage a Coca-Cola plant near Brovary, outside Kyiv.",2026-09-03,day,occurred,0.3600,0.7100,1.5,399,17,360,11,1.7500,0.1700
+492,1,1,"Sailors from the USS Abraham Lincoln get pedicures at the Colour Nail salon in Pattaya, Thailand.",2026-09-03,day,occurred,0.0400,0.9700,0.5,405,17,370,11,0.3000,0.7600
+483,1,1,"A Ukrainian strike on Shebekino in Russia's Belgorod region kills four people, including two medical personnel.",2026-09-03,day,occurred,0.2700,0.7700,1.5,405,17,365,11,2.2800,0.3800
+491,1,1,"Sailors from the USS Abraham Lincoln visit M's Mojito bar in Pattaya, Thailand.",2026-09-02,day,occurred,0.0500,0.9700,0.5,402,17,365,11,0.1800,0.8600
+498,1,1,Norwegian authorities seize a Russian vessel in the Arctic archipelago of Svalbard at Ukraine's request.,2026-09-02,day,occurred,2.2300,0.3500,2.5,405,17,368,11,2.8300,0.8600
+501,1,1,Demonstrators assemble outside the parliament building in Malta to demand action after the acquittal.,2026-09-02,day,occurred,0.5200,0.6000,0.5,403,17,357,11,1.0300,0.9300
+502,1,1,"England beat Ireland by six wickets in a one-day international at Derby, with Issy Wong taking five for 33.",2026-09-03,day,occurred,0.8600,0.5000,0.5,408,17,363,11,1.5100,0.5400
+507,1,1,"Milei announces decrees in a televised address, including one to speed up sanctions against those participating in oil extraction initiatives in the Falklands.",2026-09-03,day,occurred,1.7000,0.3700,1.5,412,17,371,85,2.1600,0.6100
+519,1,1,"Amir Mohammad Karimi, a four-year-old victim, is buried in Kuhestak, Iran.",2026-09-03,day,occurred,0.0400,0.9800,0.5,403,17,363,11,0.1300,0.9100
+518,1,1,Equatorial Guinea sent at least four Ethiopian deportees back to Ethiopia.,2026-09-02,day,occurred,1.3200,0.5100,1.0,397,17,358,11,1.6800,0.6800
+520,1,1,Police in Nepal halt the search at the Trishuli 3A tunnel after finding no more signs of life.,2026-09-04,day,occurred,0.1900,0.8500,0.5,405,17,361,11,0.8600,0.8700
+524,1,1,"Federico Vella abducts Lorena Isceri in the Rifredi area of Florence, forces her into the boot of his car, and throws her off a bridge on the A1 motorway.",2026-09-03,day,occurred,0.0900,0.9200,0.5,426,17,385,10,0.2100,0.8300
+525,1,1,Lorena Isceri calls an emergency helpline and tells operators she has been abducted.,2026-09-03,day,occurred,0.0400,0.9800,0.5,402,17,355,11,0.0400,0.9800
+537,1,1,Israeli forces raze the homes of 12 Palestinian families in Khirbet al-Taban in the south Hebron hills.,2026-09-01,month,occurred,0.0600,0.9500,1.2,411,17,368,11,2.0100,0.5200
+550,1,1,"A 15-person Australian Disaster Assistance Response Team providing drone services landed in Kathmandu, Nepal, late on Friday night.",2026-09-04,day,occurred,0.5200,0.5700,1.0,407,17,373,11,1.0800,0.1800
+551,1,1,Seven disaster victim identification specialists from the Australian federal police will leave Australia for Nepal.,2026-09-05,day,planned,1.1900,0.3600,1.3,398,17,359,11,1.7900,0.6900
+552,1,1,Air Tanzania suspends its flights from Dar es Salaam to Moscow.,2026-09-04,day,occurred,1.0900,0.5000,1.2,396,17,354,11,1.5500,0.5300
+548,1,1,Rescuers heard a faint voice from about 50 metres inside the flooded Trishuli 3A tunnel.,2026-09-04,day,occurred,0.2300,0.8200,1.2,406,17,364,90,0.6700,0.6600
+554,1,1,"Katie Taylor fights Flora Pili in a valedictory bout at Croke Park in Dublin, defending her titles in her final fight.",2026-09-05,day,planned,0.9700,0.1800,1.2,409,17,372,11,2.2800,0.2200
+553,1,1,"A massive Russian overnight air attack hits the Odesa region, killing one person and injuring at least five.",2026-09-04,day,occurred,0.0900,0.9200,2.3,404,17,359,83,2.1700,0.3100
+568,1,1,Siobhán Fenton publishes her book Ourselves Alone: Sinn Féin Behind Closed Doors.,2026-09-01,month,occurred,0.5900,0.6000,0.5,405,17,366,11,1.1100,0.8300
+574,1,1,Baptista Júnior's book I Said No! – An Anti-Coup Bulwark is published.,2026-09-15,day,planned,0.2100,0.8300,1.0,405,17,358,171,0.7900,0.7600
+594,1,1,Ukrainian attacks kill two people and wound three others in Russia's Belgorod region.,2026-09-05,day,occurred,0.0800,0.9200,1.5,402,17,356,11,2.2900,0.4100
+591,1,1,"Government forces and Houthi rebels fight in south-west Yemen, killing 26 government troops and 31 Houthi fighters.",2026-09-05,day,occurred,0.4200,0.6500,1.5,410,17,369,11,1.9600,0.6200
+587,1,1,"The Munich Security Conference holds a forum on European military coordination, where defence officials speak under the rules of the forum.",2026-09-01,month,occurred,1.1100,0.0900,2.5,405,17,363,102,2.8100,0.8400
+593,1,1,"Vladimir Putin orders the Russian military not to strike Kyiv for three days, starting at midnight on Saturday.",2026-09-05,day,occurred,0.8800,0.2500,3.1,405,17,366,186,3.2400,0.7600
+592,1,1,Yemeni government forces recapture the al-Khazan and al-Makahna hills west of Taiz.,2026-09-04,day,occurred,0.1700,0.8600,1.2,406,17,360,11,1.3200,0.5200
+607,1,1,"Russia strikes the Kyiv suburbs at night, reportedly killing two people in the Bucha district.",2026-09-04,day,occurred,0.3500,0.7300,2.5,401,17,361,11,2.9300,0.8200
+608,1,1,"Russia strikes a shopping centre in the Mykolaiv region with drones overnight, injuring a 72-year-old man and a 17-year-old girl.",2026-09-05,day,occurred,0.0300,0.9900,1.0,416,17,377,11,1.7700,0.0000
+611,1,1,"Anak Krakatau volcano erupts in the strait between Java and Sumatra, producing lava and booming sounds and sending ash clouds into the air.",2026-09-05,day,occurred,0.9300,0.2200,1.5,413,17,376,11,1.6900,0.6400
+609,1,1,The public broadcaster ZDF publishes its latest poll showing the AfD leading with 41%.,2026-09-03,day,occurred,0.7800,0.7700,1.3,401,17,358,69,1.8000,0.3300
+612,1,1,"Anak Krakatau volcano has two more eruptions, recorded by Indonesia's geology agency.",2026-09-06,day,occurred,0.6500,0.4600,1.0,403,17,360,11,1.2200,0.6200
+613,1,1,"Indonesia halts operations at eight airports, including Soekarno-Hatta airport near Jakarta, because of volcanic ash.",2026-09-06,day,occurred,1.1700,0.8200,1.2,406,17,370,11,1.5100,0.5600
+616,1,1,Several schools in the affected area cancel activities after students and residents suffer eye irritation.,2026-09-05,day,occurred,0.0100,1.0000,0.5,398,17,354,11,0.0100,1.0000
+614,1,1,Singapore Airlines cancels flights to and from Jakarta for the rest of the day.,2026-09-06,day,occurred,0.3800,0.6800,0.8,398,17,355,11,0.4300,0.6500
+617,1,1,Fishers cancel their fishing trips because of the volcanic eruption.,2026-09-05,day,occurred,0.0500,0.9700,0.5,395,17,350,11,0.1200,0.8900
+610,1,1,Army Secretary Dan Driscoll abruptly resigns amid tensions with Defense Secretary Pete Hegseth.,2026-09-01,month,occurred,1.0600,0.9400,1.5,402,17,369,11,1.2000,0.8300
+621,1,1,Russia bombs Kyiv's two main airports.,2026-09-04,day,occurred,1.0300,0.1600,2.8,391,17,343,11,3.2500,0.6800
+615,1,1,Qantas cancels some services to and from Jakarta due to the volcanic ash.,2026-09-06,day,occurred,1.1100,0.0700,1.5,399,17,353,107,1.6300,0.6500
+622,1,1,US envoys Steve Witkoff and Jared Kushner leave Kyiv early on Monday.,2026-09-07,day,occurred,0.9600,0.2200,2.5,401,17,359,11,2.8900,0.8900
+624,1,1,A message opposing the AfD is beamed onto the facade of Magdeburg Cathedral in the evening.,2026-09-05,day,occurred,0.0300,0.9800,0.5,403,17,361,11,0.4400,0.6200
+626,1,1,The International Court of Justice hears preliminary oral objections from Germany in the case brought by Nicaragua over Germany's arms sales to Israel.,2026-09-07,day,planned,1.7500,0.0000,2.5,407,17,374,11,3.1800,0.8400
+623,1,1,A Ukrainian drone attack on the Russia-held city of Sevastopol late on Sunday kills a girl and wounds three people.,2026-09-06,day,occurred,0.1600,0.8700,1.5,406,17,370,11,2.4600,0.5300
+633,1,1,A small boat carrying 140 asylum seekers is intercepted off Portsmouth.,2026-09-06,day,occurred,0.6000,0.5900,1.2,397,17,355,11,1.3200,0.6400
+638,1,1,The House of Commons holds the second reading of the assisted dying bill.,2026-09-11,day,planned,0.7800,0.8100,1.5,396,17,348,11,1.4900,0.5900
+634,1,1,Undercover footage is released showing Reform's Dan Jukes and James Orr discussing routes to circumvent electoral law on foreign donations.,2026-09-03,day,occurred,0.9400,0.9500,1.0,411,17,373,40,1.0200,0.9600
+637,1,1,New York fashion week kicks off.,2026-09-10,day,planned,0.8600,0.2800,1.0,389,17,337,11,2.6300,0.6300
+640,1,1,"More than 2,500 teachers and students are trapped in a school compound in Wenzhou, Zhejiang, after flash floods.",2026-09-02,day,occurred,0.0300,0.9800,0.5,410,17,368,11,0.4600,0.6200
+635,1,1,Reform removes Dan Jukes and James Orr from their positions at 2:30am.,2026-09-04,day,occurred,0.5900,0.5700,1.0,403,17,354,103,0.5700,0.5200
+643,1,1,"A landslip in a village of Suichuan county, Jiangxi province, kills three people and leaves nine missing.",2026-09-05,day,occurred,0.0100,0.9900,0.3,407,17,362,11,0.1600,0.8700
+639,1,1,"Authorities in Fujian province evacuate almost 600,000 people from high-risk, flood-prone areas as Typhoon Saudel hits south-east China.",2026-09-01,month,occurred,0.1300,0.8900,1.2,419,17,378,11,0.8900,0.7100
+641,1,1,"A river embankment collapses in Putian, Fujian, flattening 100 homes.",2026-09-03,day,occurred,0.0100,0.9900,0.5,406,17,353,11,0.1300,0.8900
+645,1,1,The South African Weather Service issues several thunderstorm warnings covering the northern and western provinces.,2026-09-01,month,occurred,0.5900,0.6600,0.5,400,17,357,10,0.8000,0.8300
+646,1,1,Russia and North Korea open the first road bridge across the Tumen River between Khasan and Tumangang at a ceremony.,2026-09-07,day,occurred,1.7700,0.7600,2.3,408,17,366,11,2.3800,0.6500
+642,1,1,"At least 1,260 people are rescued in Putian, Fujian, after the river embankment collapse.",2026-09-03,day,occurred,0.0200,0.9800,0.3,408,17,358,75,0.1200,0.9100
+656,1,1,EU enlargement commissioner Marta Kos cancels a forthcoming visit to Serbia.,2026-09-04,day,occurred,0.9200,0.8200,1.5,395,17,359,101,2.1700,0.7900
+657,1,1,Football fans display a huge image of Ratko Mladić at a match in Belgrade.,2026-09-06,day,occurred,0.6400,0.4700,1.5,401,17,354,95,1.6200,0.4800
+655,1,1,"Thousands attend Ratko Mladić's hero's funeral in Belgrade, followed by a procession and burial with military honours.",2026-09-07,day,occurred,0.8900,0.2800,1.5,408,17,368,164,1.9800,0.5700
+672,1,1,The IAEA circulates a confidential report on the new Syrian site to member states.,2026-09-01,day,occurred,2.5900,0.6300,2.5,400,17,351,11,3.0100,0.9300
+654,1,1,Mladić's coffin is flown to Serbia on a government plane.,2026-09-01,month,occurred,1.4300,0.4800,1.5,396,17,348,177,2.0400,0.5800
+673,1,1,Rafael Grossi opens the IAEA quarterly board of governors meeting in Vienna.,2026-09-07,day,occurred,0.7500,0.3700,2.3,400,17,358,11,3.0800,0.9000
+676,1,1,Azerbaijani and Armenian leaders hold recent meetings that highlight the benefits of peace and discuss connectivity projects.,2026-09-01,month,occurred,1.0600,0.2000,2.3,404,17,370,11,2.2800,0.7600
+695,1,1,Bernie Ecclestone is detained in Portugal by customs authorities after an undocumented shotgun is found in his possession.,2026-09-07,day,occurred,0.5200,0.5700,0.5,405,17,367,11,1.1400,0.5200
+689,1,1,Canada's retaliatory tariffs of 15% to 50% on about $20bn of American imports take effect.,2026-09-08,day,occurred,2.3300,0.5700,2.7,410,17,361,11,2.6900,0.7400
+699,1,1,An Australian citizen who was uncontactable in Nepal after the flash flooding was confirmed safe and well.,2026-09-08,day,occurred,0.1400,0.8900,0.5,403,17,362,11,0.6200,0.4900
+708,1,1,The European Court of Auditors publishes a report on the illicit tobacco trade in the EU.,2026-09-08,day,occurred,2.3900,0.4900,2.0,400,17,356,9,2.4300,0.6400
+701,1,1,Bharat Mangwani's family lost contact with him on the Wednesday morning during the Isha Foundation pilgrimage.,2026-09-02,day,occurred,0.0600,0.9600,1.0,404,17,368,83,0.3500,0.7100
+706,1,1,Leftist groups and civil society organisations set up a protest camp in Halle against the AfD.,2026-09-06,day,occurred,0.0300,0.9800,0.5,402,17,356,11,0.4600,0.6200
+720,1,1,Kent police receive non-emergency information that a protest could take place in Dover the next day.,2026-09-04,day,occurred,0.0200,0.9900,0.5,402,17,353,11,0.0300,0.9800
+721,1,1,"Roger Gale, MP for Herne Bay and Sandwich, calls 999 about vehicles parked in Preston-next-Wingham.",2026-09-05,day,occurred,0.0200,0.9900,0.0,408,17,373,9,0.0200,0.9800
+719,1,1,Naimi's wife Mira Lozi and his family launch a campaign in London to bring him home.,2026-09-08,day,occurred,0.2400,0.8100,1.2,403,17,357,103,0.5500,0.5500
+725,1,1,Nabu arrests the chief suspect in the western city of Lviv.,2026-09-04,day,occurred,0.0900,0.9100,1.2,396,17,349,132,0.4800,0.6100
+723,1,1,Prime minister Andy Burnham speaks by phone with Donald Trump about the war in Ukraine.,2026-09-07,day,occurred,0.9600,0.1900,2.8,399,17,361,165,3.1800,0.8200
+729,1,1,Andy Burnham meets representatives of the British Jewish community in the UK.,2026-09-01,month,occurred,0.4100,0.6800,1.0,396,17,351,9,0.9800,0.9600
+724,1,1,Nabu investigators search Ruslan Kravchenko's home in the evening after he disappears from it.,2026-09-04,day,occurred,0.2800,0.7800,1.2,403,17,359,201,0.9600,0.1900
+732,1,1,"The UK commits £100m to buy US military equipment, including Patriot interceptors, for Ukraine's air defences.",2026-09-08,day,occurred,2.6100,0.6800,2.8,409,17,364,11,3.0100,0.9800
+736,1,1,Russia hits one of the World Health Organization's main humanitarian aid warehouses on the outskirts of Kyiv on Wednesday night.,2026-09-02,day,occurred,1.4000,0.1900,2.5,405,17,373,11,3.0900,0.8200
+735,1,1,An unidentified Russian senior military officer is shot at least six times on the outskirts of Engels in Russia.,2026-09-03,day,occurred,0.2900,0.7700,1.2,402,17,361,11,1.3000,0.5800
+733,1,1,Donald Trump and Vladimir Putin hold an hour-long phone call.,2026-09-08,day,occurred,1.2200,0.0000,3.2,394,17,352,11,3.2500,0.7800
+731,1,1,Allies hold the defence contact group meeting on Ukraine's defence needs.,2026-09-08,day,occurred,1.6200,0.0000,3.0,396,17,352,9,3.0600,0.9400
+737,1,1,"Russia hits one of Dmytro Krymskiy's warehouses near Kyiv, wiping out €4m of stock.",2026-09-01,day,occurred,0.2500,0.7700,1.2,407,17,367,202,1.1900,0.0100
+742,1,1,Nigel Farage and Jordan Bardella unveil and sign a memorandum of understanding on returning migrants across the Channel on stage in Birmingham.,2026-09-04,day,occurred,1.2900,0.2600,1.5,408,17,378,180,2.1300,0.8500
+749,1,1,Senior coroner Lydia Brown opens the inquest into Andrew Frederick's death at West London coroner's court and suspends it to allow a Metropolitan Police criminal investigation.,2026-09-01,month,occurred,0.0700,0.9400,0.5,415,17,388,11,0.1100,0.9100
+755,1,1,Merz cancels a planned phone call with Donald Trump.,2026-09-09,day,occurred,0.5700,0.5400,2.3,394,17,346,10,1.2600,0.4600
+752,1,1,The European Commission publishes proposals for a sweeping overhaul of EU public procurement rules.,2026-09-09,day,occurred,2.2600,0.3800,2.3,397,17,357,11,2.8200,0.8300
+762,1,1,The United States destroys five Iranian oil tankers in strikes overnight.,2026-09-08,day,occurred,3.3500,0.5600,3.3,395,17,350,11,3.6100,0.6800
+757,1,1,Heidi Alexander holds a morning meeting with Nats chief executive Martin Rolfe about the outage.,2026-09-08,day,occurred,0.3300,0.6900,1.3,401,17,363,109,1.0400,0.7900
+763,1,1,Iranian forces seize a US underwater drone in the strait of Hormuz at dawn.,2026-09-01,month,occurred,2.8400,0.8300,2.8,401,17,356,11,3.0800,0.9200
+759,1,1,Airlines in the UK cancel more than 300 flights in the continuing fallout from the Nats outage.,2026-09-09,day,occurred,1.1000,0.9200,1.2,405,17,360,114,1.2800,0.7700
+758,1,1,"Nats implements a fix for the flight processing system failure, almost four hours after the incident first occurred.",2026-09-08,day,occurred,0.8000,0.4500,1.5,403,17,358,134,0.8100,0.5700
+761,1,1,Martin Rolfe is due to report back on the investigation into the Nats outage.,2026-09-16,day,planned,0.4200,0.6400,0.5,399,17,352,11,0.7200,0.5200
+764,1,1,Iran targets a US navy warship twice in the strait of Hormuz area.,2026-09-01,month,occurred,2.6100,0.6000,3.3,399,17,351,11,3.1000,0.9000
+769,1,1,Rubio announces in Quito that the US designates Ecuador's Los Tiguerones gang as a terrorist organisation during his meeting with Ecuadorian president Daniel Noboa.,2026-09-01,month,occurred,1.6100,0.4800,1.5,417,17,389,10,2.2300,0.5800
+766,1,1,Lord chamberlain Richard Benyon issues an official letter on behalf of King Charles clarifying that the Duke and Duchess of Sussex are no longer working members of the royal family.,2026-09-07,day,occurred,1.2900,0.6700,1.5,418,17,387,114,2.0100,0.1600
+768,1,1,Rubio meets Colombian president Abelardo De La Espriella in Colombia and they sign memorandums of understanding on critical minerals and nuclear energy.,2026-09-08,day,occurred,1.7700,0.3200,1.5,412,17,379,155,2.6000,0.6600
+776,1,1,"Kashif Virk stands on a pavement near a Stockholm shopping mall, handing out flyers to invite people to ask questions about Islam.",2026-09-08,day,occurred,0.0100,1.0000,0.5,409,17,373,11,0.0300,0.9900
+782,1,1,The IAEA releases a report on North Korea's nuclear enrichment expansion at Yongbyon and Kangson.,2026-09-01,month,occurred,1.8300,0.0000,3.0,404,17,365,71,3.1200,0.8800
+775,1,1,"Joshua Cammidge is arrested in Swindon, England, over alleged assistance to Russian spy services.",2026-09-04,day,occurred,0.5600,0.5400,1.5,405,17,362,82,2.3200,0.4300
+774,1,1,"Moldova closes its airspace over a drone alert, delaying Volodymyr Zelenskyy's departure for Norway.",2026-09-08,day,occurred,1.1100,0.6800,2.2,408,17,367,11,2.2900,0.6000
+802,1,1,"Matthew Brennan wins the 17th stage of the cycling race in Seville, his fifth stage victory.",2026-09-09,day,occurred,0.4800,0.6200,0.5,404,17,362,11,1.5000,0.2900
+806,1,1,Hong Kong magistrate David Cheung convicts Dow Jones Publishing of deterring an employee from exercising trade union rights and acquits it of dismissing or discriminating against her.,2026-09-10,day,occurred,0.1200,0.9200,0.5,422,17,388,11,0.4200,0.6400
+808,1,1,The British Museum's Bayeux tapestry exhibit breaks the museum's record for the number of tickets sold in one day.,2026-09-01,month,occurred,0.2900,0.7700,0.8,406,17,366,11,0.7900,0.6600
+810,1,1,Saudi Arabia's military forces launch at least 15 strikes on Houthi targets in Yemen over the period from 3 to 7 September.,2026-09-03,day,occurred,1.2200,0.3400,2.3,412,17,373,11,2.2000,0.7900
+809,1,1,Saudi Arabia launches as many as 40 airstrikes on Houthi targets in Yemen.,2026-09-10,day,occurred,1.5500,0.5300,2.5,402,17,360,93,2.6100,0.6800
+817,1,1,"Arun Arora, Rosemarie Mallett and the archbishops of Canterbury and York host a Lambeth Palace event celebrating the contribution of the Church of England's diverse clergy, ordinands and lay ministers.",2026-09-01,month,occurred,0.3600,0.7100,0.5,428,17,401,10,1.2200,0.7600
+823,1,1,"The documentary NAZA by Yuval Abraham and Rachel Szor is screened at the Venice International Film Festival, where it is the only documentary competing for the Golden Lion.",2026-09-10,day,occurred,0.9200,0.2300,1.5,415,17,385,11,2.4100,0.4800
+819,1,1,Anti-immigration protesters surround vicar Richard Frith inside Doncaster Minster after claims that church bells drowned out their rally.,2026-09-01,month,occurred,0.0200,0.9900,0.5,409,17,372,11,0.2300,0.8200
+830,1,1,"The Russian Orthodox church brings a relic of Dmitry Donskoy to the Savur-Mohyla war memorial in Russian-occupied Donetsk, where a prayer service is held with Russian military representatives.",2026-09-08,day,occurred,0.2600,0.7900,1.2,426,17,398,10,2.5300,0.5600
+824,1,1,The Venice audience gives the NAZA screening a nearly 25-minute standing ovation.,2026-09-10,day,occurred,0.2600,0.7700,0.5,400,17,356,90,1.4600,0.0000
+841,1,1,Joshua Cammidge is due to appear in court again in London.,2026-09-25,day,planned,0.0800,0.9400,0.5,398,17,346,11,0.2600,0.7900
+838,1,1,"King Oyo Nyimba Kabamba Iguru Rukidi IV is buried at the Karambi royal tombs in Fort Portal, western Uganda.",2026-09-12,day,planned,0.0700,0.9500,0.5,411,17,380,11,0.2100,0.8300
+842,1,1,Poland and Ukraine avert a direct threat to one of their border crossings.,2026-09-09,day,occurred,0.8700,0.2700,1.5,397,17,351,11,2.3300,0.6200
+845,1,1,Russian airstrikes injure eight people and cause a fire in a nine-storey apartment building in Kyiv.,2026-09-11,day,occurred,0.0800,0.9200,1.5,406,17,363,11,2.6700,0.6800
+837,1,1,The Tooro royal clan's succession committee selects Prince Edward Rukidi Kijanangoma as crown prince.,2026-09-09,day,occurred,0.0600,0.9600,1.0,404,17,366,96,0.0900,0.9200
+846,1,1,Canada offers Ukraine support to boost its air defences and replenish drone stocks during a visit by Volodymyr Zelenskyy.,2026-09-10,day,occurred,2.0600,0.2000,2.5,410,17,372,11,2.9900,0.9600
+843,1,1,Poland suspends flights at its Lublin and Rzeszów airports while its air force conducts preventive operations.,2026-09-10,day,occurred,0.4800,0.6000,2.5,406,17,362,11,1.5400,0.5100
+844,1,1,"Drones hit a border crossing between Ukraine and Moldova in Odesa region, killing two people.",2026-09-09,day,occurred,0.9900,0.1700,2.3,401,17,359,11,2.3900,0.6200
+854,1,1,"Aryna Sabalenka beat Jessica Pegula 7-5, 6-2 in the US Open.",2026-09-10,day,occurred,1.5400,0.0000,0.5,405,17,362,11,2.9700,0.5900
+874,1,1,The AfD parliamentary group in Saxony-Anhalt unanimously re-elects Ulrich Siegmund as its parliamentary group leader.,2026-09-10,day,occurred,0.1000,0.9200,0.5,408,17,376,11,0.3600,0.7100
+873,1,1,"Ulrich Siegmund presents the AfD's new members-elect at a photocall in Magdeburg, Saxony-Anhalt.",2026-09-10,day,occurred,0.2600,0.7900,0.5,411,17,372,11,0.9700,0.8400
+890,1,1,"Ten Youth Inspire students in Naenae, Lower Hutt, roleplay challenging moments in a workplace.",2026-09-11,day,occurred,0.0100,1.0000,0.2,404,17,366,11,0.0000,1.0000
+889,1,1,Transport secretary Heidi Alexander meets Nats chief executive Martin Rolfe after summoning him.,2026-09-09,day,occurred,0.5000,0.6000,1.0,400,17,363,9,1.0000,0.9800
+875,1,1,Saudi Arabia launches more than 50 airstrikes on Yemen within a 12-hour period.,2026-09-09,day,occurred,1.5300,0.4800,2.5,403,17,360,11,2.6600,0.7100
+894,1,1,Ukrainian drone attacks kill two people in the Tula region overnight.,2026-09-11,day,occurred,0.1100,0.9100,1.5,398,17,351,11,1.7800,0.2800
+895,1,1,Ukrainian drone attack kills one person in the Kursk region.,2026-09-11,day,occurred,0.1300,0.9000,1.5,397,17,348,11,1.9500,0.3300
+892,1,1,NSW police seize dozens of illegal high-powered ebikes on Sydney's northern beaches as part of a coordinated operation with the NSW government.,2026-09-11,day,occurred,0.0100,0.9900,0.5,409,17,375,11,0.0400,0.9700
+896,1,1,A Russian official attends a G20 energy meeting in Houston.,2026-09-01,month,planned,0.7600,0.3800,2.5,395,17,347,11,3.0000,0.9700
+897,1,1,The US House of Representatives takes up a Russian sanctions package.,2026-09-01,month,planned,1.7400,0.0000,2.8,394,17,347,11,3.0100,0.9700
+909,1,1,"Gulf Cooperation Council foreign ministers meet in Salalah, Oman, to discuss the proposed Iran-Oman deal on temporary approved shipping routes through the strait of Hormuz.",2026-09-14,day,planned,1.1700,0.0500,2.8,416,17,394,11,2.9300,0.8900
+904,1,1,UN special envoy Hans Grundberg briefs an emergency UN Security Council meeting on Yemen.,2026-09-10,day,occurred,0.7200,0.3800,2.5,400,17,362,11,2.8500,0.8600
+906,1,1,Saudi Arabia conducts air raids on Houthi positions in Mocha.,2026-09-11,day,occurred,0.5600,0.5400,2.2,396,17,353,156,2.3500,0.6700
+915,1,1,Xi Jinping arrives in India to attend the Brics summit and is welcomed with a red-carpet ceremony.,2026-09-12,day,occurred,1.0300,0.1500,2.5,403,17,365,11,3.0300,0.9400
+910,1,1,Party leaders hold the last televised election debate in Sweden.,2026-09-11,day,occurred,0.8600,0.8800,1.0,393,17,346,11,1.0400,0.9700
+916,1,1,Xi Jinping is due to attend a gala dinner for the Brics summit in India.,2026-09-12,day,planned,1.2400,0.0000,2.7,399,17,354,126,3.0000,0.9600
+924,1,1,"Israeli forces shoot dead two Palestinian teenagers, Khalil Abu Alia and Omar al-Nassan, in al-Mughayyir.",2026-09-04,day,occurred,0.3700,0.6900,1.5,411,17,379,11,1.8900,0.5900
+921,1,1,An Israeli soldier shoots Palestinian Qassem Hussam in the leg in Faqqua in the occupied West Bank after settlers graze livestock on Palestinian-owned land.,2026-09-12,day,occurred,0.0600,0.9700,0.5,414,17,389,11,1.8400,0.4800
+922,1,1,"Israeli forces raid villages across Jenin governorate, arresting six people and injuring a 14-year-old boy.",2026-09-12,day,occurred,0.0200,0.9900,1.2,412,17,364,11,1.3700,0.2200
+923,1,1,Israeli forces enter at least five towns in Bethlehem governorate and set up a checkpoint at Za'atara.,2026-09-12,day,occurred,0.0500,0.9600,1.5,407,17,365,134,0.9900,0.1900
+925,1,1,Settlers enter al-Mughayyir under police and military escort and take dozens of sheep from a Palestinian home.,2026-09-04,day,occurred,0.0500,0.9600,1.5,405,17,364,115,1.5200,0.4300
+927,1,1,Iraq's government confirms that drone attacks on Saudi Arabia were launched from its territory and orders an investigation.,2026-09-12,day,occurred,1.6200,0.6300,2.3,403,17,365,116,2.6000,0.6700
+928,1,1,UK Foreign Secretary Ed Miliband speaks by phone with Saudi Foreign Minister Prince Faisal bin Farhan Al Saud about the attacks.,2026-09-12,day,occurred,0.8800,0.2700,2.0,409,17,385,166,2.8800,0.8900
+935,1,1,A smaller protest is held at Doonbeg against Donald Trump's visit.,2026-09-12,day,occurred,0.0200,0.9900,0.5,397,17,352,11,0.0900,0.9200
+934,1,1,"Donald Trump flies to his resort in Doonbeg, County Clare.",2026-09-12,day,occurred,0.0900,0.9500,0.5,396,17,351,11,0.3600,0.6900
+936,1,1,Donald Trump presents the Irish Open trophy to the winner at Doonbeg.,2026-09-13,day,planned,0.1200,0.9000,0.5,397,17,355,11,0.9300,0.2400
+929,1,1,"Black smoke billows near Medina along the route of the East-West pipeline, as shown in satellite images.",2026-09-10,day,occurred,1.0600,0.1000,2.5,403,17,359,169,1.9500,0.4000
+938,1,1,MV Matui sets sail from Santo with more than 40 passengers and crew bound for Ambae island in very rough seas.,2026-09-11,day,occurred,0.2200,0.8200,0.5,408,17,366,11,0.4600,0.6200
+937,1,1,"Russian airstrikes kill nine people, injure dozens and damage buildings and infrastructure across Ukraine.",2026-09-12,day,occurred,1.0300,0.9200,2.5,401,17,364,11,3.0300,0.8200
+940,1,1,A French Armed Forces aircraft is deployed to assist the search for missing people off Vanuatu.,2026-09-13,day,occurred,1.0300,0.1400,0.8,401,17,359,11,1.6100,0.6200
+941,1,1,The Maritime Rescue Coordination Centre in New Caledonia locates 12 people during the search off Vanuatu.,2026-09-13,day,occurred,1.1200,0.2500,1.0,409,17,366,11,1.4000,0.4900
+939,1,1,The ferry MV Matui sinks off the coast of Vanuatu after failing to arrive at Ambae island.,2026-09-01,month,occurred,0.5400,0.5500,0.5,404,17,363,11,0.6600,0.6200
+942,1,1,A court in Perpignan sentences a 51-year-old man to five years in prison for lighting four fires in July and August.,2026-09-01,month,occurred,0.0200,0.9800,0.5,411,17,363,11,0.0400,0.9700
+945,1,1,"An Iranian commercial vessel is struck off Qeshm Island, killing one person and injuring four.",2026-09-13,day,occurred,0.1500,0.8800,2.0,402,17,359,11,0.8900,0.4800
+951,1,1,Stella Schnabel met with multiple members of the Spanish parliament to assert Chambers' innocence.,2026-09-01,month,occurred,0.4400,0.6400,0.5,400,17,361,11,1.1100,0.8700
+944,1,1,Houthi fighters launch drone and missile attack on the Sharurah military base in southern Saudi Arabia.,2026-09-12,day,occurred,0.9500,0.1800,2.5,402,17,363,11,2.3000,0.7300
+946,1,1,"A projectile hits a vessel moving through the Strait of Hormuz, and a fire breaks out on board.",2026-09-13,day,occurred,2.1500,0.1700,3.1,403,17,361,117,3.1000,0.8400
+952,1,1,"Podemos held its quarterly meeting, which was opened by leader Ione Belarra with a statement opposing the extradition of Chambers.",2026-09-01,month,occurred,0.2700,0.7700,0.5,410,17,371,11,1.0800,0.8500
+953,1,1,"Activists held rallies in at least six Spanish cities, including Madrid and Barcelona, in support of Chambers.",2026-09-01,month,occurred,0.6000,0.6000,1.0,404,17,364,11,1.0100,0.8100
+956,1,1,"The Virgo Transport 8 ferry sets sail from Surabaya with 243 people onboard, bound for Banjarmasin.",2026-09-12,day,occurred,0.1600,0.8800,0.5,409,17,370,11,0.1800,0.8600
+950,1,1,Spain's council of ministers is set to hold a decisive meeting on whether to allow the US extradition request of James Chambers to proceed.,2026-09-22,day,planned,1.2400,0.4700,1.5,411,17,370,198,1.9600,0.5200
+957,1,1,The Virgo Transport 8 ferry capsizes in bad weather in the Java Sea and loses contact with authorities.,2026-09-13,day,occurred,0.7600,0.3600,0.8,404,17,366,11,0.9900,0.6600
+958,1,1,"A speedboat carrying eight people, including five journalists, goes missing near Mount Anak Krakatau in Lampung province.",2026-09-07,day,occurred,0.3700,0.7000,0.5,408,17,367,10,1.0300,0.6800
+954,1,1,The FBI pulled Stella Schnabel aside at JFK airport in New York and confiscated her phone.,2026-09-01,month,occurred,0.1700,0.8700,1.3,402,17,361,132,1.1000,0.6900
+964,1,1,"Israeli strike hits a vehicle in Tel al-Hawa in Gaza City, killing two Palestinians and injuring others, including people on a passing bus.",2026-09-13,day,occurred,0.0800,0.9200,2.5,413,17,379,11,2.2800,0.3800
+965,1,1,Israeli forces issue 18 evacuation orders in Gaza.,2026-09-06,day,occurred,0.1400,0.8700,2.5,395,17,349,11,2.7700,0.7600
+970,1,1,The International Energy Agency publishes a report on Gulf diesel and oil net exports.,2026-09-11,day,occurred,1.6400,0.0000,2.5,397,17,354,11,3.0200,0.9600
+968,1,1,Polish Foreign Minister Radosław Sikorski visited Kyiv.,2026-09-01,month,occurred,0.9200,0.2300,1.5,397,17,353,11,2.5400,0.6200
+961,1,1,"Israeli strike destroys the home of the Momen Ahmed family in Beit Lahiya, killing four family members.",2026-09-10,day,occurred,0.1700,0.8800,2.3,407,17,364,139,2.1800,0.3200
+969,1,1,Social Democrat leader Magdalena Andersson votes in the Stockholm suburb of Nacka.,2026-09-13,day,occurred,0.3400,0.7200,0.5,399,17,361,11,1.0300,0.7900
+963,1,1,"Israeli shelling hits a displaced people's tent in al-Mawasi, injuring nine people.",2026-09-12,day,occurred,0.0800,0.9400,2.5,405,17,359,145,2.4300,0.5200
+962,1,1,"Israeli attacks kill six Palestinians in Khan Younis and Gaza City, including a man who died of earlier wounds.",2026-09-11,day,occurred,0.2100,0.8200,2.5,407,17,368,123,2.5600,0.6100
+977,1,1,The House of Lords holds the second reading of the elections bill.,2026-09-14,day,planned,0.7700,0.7900,1.0,395,17,345,9,1.0700,0.9500
+976,1,1,"Stella Creasy withdraws her amendment proposing a £100,000 annual donation cap.",2026-09-01,month,occurred,0.8900,0.9000,0.5,405,17,357,11,0.9900,0.9900
+975,1,1,Christopher Harborne donates £36m to Reform UK.,2026-09-01,month,occurred,0.9800,0.9800,1.3,395,17,346,80,1.0500,0.9600
+978,1,1,The Thirwall Inquiry publishes its final report on the neonatal unit where Lucy Letby worked.,2026-09-15,day,planned,0.8500,0.8300,1.2,402,17,362,84,1.0700,0.9100
+982,1,1,"A 57-year-old Australian man and his two young children die in a bungalow in Kuta, Bali.",2026-09-01,month,occurred,0.2200,0.8100,0.5,407,17,359,11,0.7700,0.3600
+981,1,1,"Residents forcibly open the door of a bungalow in Kuta, Bali, and discover the bodies of a 57-year-old Australian man and his two children.",2026-09-13,day,occurred,0.5400,0.5600,0.5,416,17,376,11,1.2300,0.2000
+974,1,1,Ben Delo donates £36m to Reform UK.,2026-09-01,month,occurred,0.9900,0.9800,1.3,395,17,344,125,1.0600,0.9400
+983,1,1,"A swell caused by Hurricane Marie causes significant beach erosion across Orange County, California.",2026-09-07,day,occurred,0.0100,0.9900,0.5,398,17,357,11,0.0200,0.9900
+988,1,1,Saudi Crown Prince Mohammed bin Salman holds urgent discussions with US Central Command chief Adm Brad Cooper in Jeddah.,2026-09-14,day,occurred,1.1100,0.0800,2.5,404,17,379,10,2.8500,0.8700
+980,1,1,"A witness, Nur Khamid, receives a phone call from someone claiming to be the wife of the Australian man in Bali.",2026-09-13,day,occurred,0.2600,0.8000,0.5,408,17,366,151,1.4300,0.3100
+987,1,1,Houthi officials announce that they have seized the strategic Greater and Lesser Hanish islands in the southern Red Sea.,2026-09-14,day,occurred,2.3600,0.4400,2.8,405,17,367,11,2.8600,0.8800
+991,1,1,Aliko Dangote holds an IPO signing ceremony in Lagos.,2026-09-07,day,occurred,0.9200,0.4400,1.0,394,17,352,11,1.5000,0.4000
+989,1,1,Dangote Petroleum Refinery and Petrochemicals is scheduled to float on the Nigerian stock exchange in Africa's biggest-ever initial public offering.,2026-09-14,day,planned,1.5600,0.4500,1.5,411,17,383,11,2.9600,0.5700
+1017,1,1,Overseas votes in the Swedish election are counted.,2026-09-16,day,planned,0.9800,0.9800,1.0,393,17,343,11,1.0500,0.9700
+1016,1,1,Ulf Kristersson meets the other Tidö coalition leaders in Sweden.,2026-09-14,day,occurred,0.7200,0.7600,0.5,398,17,355,11,1.2000,0.8200
+1015,1,1,Social Democrat leaders meet Magdalena Andersson at the party's headquarters in Stockholm.,2026-09-14,day,occurred,0.5000,0.5900,1.0,398,17,361,11,1.1000,0.9100
+1013,1,1,Robin Morgan dies.,2026-09-05,day,occurred,0.2100,0.8300,1.5,386,17,336,106,1.2100,0.4300
+1018,1,1,Final Swedish election results are announced.,2026-09-01,month,planned,1.0100,0.9700,1.0,389,17,338,11,1.1900,0.8500
+1022,1,1,EU diplomats meet in Brussels for last-ditch talks on rolling over the bloc's sanctions against Russian individuals and entities.,2026-09-14,day,occurred,1.5700,0.0000,3.0,406,17,372,9,3.0200,0.9700
+1019,1,1,The new Swedish parliament holds its first meeting.,2026-09-28,day,planned,0.7100,0.7500,1.0,391,17,343,9,1.0700,0.9400
+1024,1,1,Flávio Bolsonaro lands in Minas Gerais state on a campaign visit.,2026-09-01,month,occurred,0.1300,0.9000,0.5,396,17,356,11,0.6900,0.7200
+1025,1,1,Police place Senator Flávio Bolsonaro under investigation over suspected corruption involving the funding of a biopic about the attack on his father.,2026-09-11,day,occurred,0.9600,0.9600,1.5,408,17,372,11,1.0400,0.9600
+1028,1,1,China's Ministry of State Security co-produced spy drama Jiaofeng premieres on Chinese television.,2026-09-06,day,occurred,0.8800,0.8400,1.0,402,17,361,11,1.1900,0.8300
+1046,1,1,Houthi militants launch ballistic missile and drone attacks in Yemen that wound 13 civilians.,2026-09-14,day,occurred,0.3900,0.6800,1.5,401,17,361,11,2.0300,0.6700
+1035,1,1,Panama Canal officials cut daily transits from 36 to 32 because of drought.,2026-09-01,month,occurred,3.0800,0.8300,2.7,402,17,353,11,3.2000,0.8200
+1051,1,1,"A report on international education rankings is published, showing Scotland slumping.",2026-09-01,month,occurred,0.6100,0.5900,1.5,397,17,347,11,0.8300,0.6200
+1053,1,1,The Supreme Court of Pakistan rules on a case alleging the government is in contempt of court over Imran Khan's treatment and family access.,2026-09-16,day,planned,1.0000,1.0000,1.0,409,17,371,11,1.1300,0.9000
+1047,1,1,Rhun ap Iorwerth and John Swinney sign the Cardiff Agreement in Cardiff.,2026-09-14,day,occurred,1.3300,0.5500,0.7,401,17,363,149,1.0800,0.5100
+1063,1,1,"A drone believed to be Russian crashes near Lake Steinhude in the Hanover region, Germany.",2026-09-14,day,occurred,0.2800,0.7700,1.8,402,17,360,11,2.0000,0.1600
+1062,1,1,Poland scrambles fighter jets and launches preventive aviation operations in its airspace due to Russian drone strikes on Ukraine.,2026-09-15,day,occurred,1.4700,0.5800,2.8,407,17,371,11,2.8300,0.8700
+1061,1,1,A Russian frigate fires two flares at a Danish Fennec helicopter in international waters off southern Denmark.,2026-09-14,day,occurred,2.0200,0.5200,2.5,404,17,363,119,2.5700,0.6400
+1065,1,1,Dutch King Willem-Alexander opens a new session of parliament with a speech setting out the 2027 budget plans.,2026-09-15,day,occurred,0.8600,0.8700,1.0,410,17,365,11,1.0900,0.9300
+1064,1,1,"Farmers set hay bales and tyres alight alongside several main roads in the Netherlands, forcing authorities to close them.",2026-09-15,day,occurred,0.7000,0.7500,1.5,406,17,366,11,0.9800,0.9200
+1089,1,1,US Secretary of State Marco Rubio speaks by phone with Oman's foreign minister Sayyid Badr Albusaidi.,2026-09-15,day,occurred,0.7400,0.4000,1.5,405,17,371,11,2.5300,0.6200
+1090,1,1,"Canada holds its inaugural Canada Investment Summit, where Prime Minister Mark Carney speaks to investors, executives and ministers.",2026-09-15,day,occurred,0.5700,0.6100,1.5,404,17,373,11,1.1900,0.8400
+1088,1,1,"Houthis carry out a large-scale missile and drone attack on King Khalid airbase in Khamis Mushait, southern Saudi Arabia.",2026-09-14,day,occurred,1.3600,0.4500,2.7,412,17,375,11,2.5100,0.5900
+1087,1,1,Emma Bonino dies.,2026-09-11,day,occurred,0.7500,0.5500,1.5,387,17,336,86,1.4700,0.6100
+1092,1,1,"Brazil's supreme court holds a livestreamed hearing in Brasília where judges Alexandre de Moraes and André Mendonça trade insults and accusations, and the court convenes to decide whether to open an investigation into Moraes's conduct.",2026-09-15,day,occurred,0.9800,0.9400,1.2,429,17,407,11,1.4200,0.6600
+1096,1,1,The US House of Representatives votes 220-204 to approve a war powers resolution to end the war in Iran.,2026-09-15,day,occurred,2.4300,0.5000,3.5,409,17,360,105,3.1900,0.8200
+1093,1,1,Judge André Mendonça unseals an explosive police dossier relating to the Banco Master investigation.,2026-09-01,month,occurred,0.9500,0.8800,1.2,401,17,359,74,1.1400,0.8300
+1102,1,1,Ukrainian forces downed 187 airborne targets overnight into Tuesday.,2026-09-15,day,occurred,1.0800,0.6500,2.5,400,17,354,11,2.6100,0.6500
+1098,1,1,The Pentagon's inspector general releases its first review of the Iran war.,2026-09-14,day,occurred,1.1800,0.7100,3.0,396,17,349,151,2.7200,0.7300
+1103,1,1,Russia attacked port infrastructure in the Odesa region overnight.,2026-09-15,day,occurred,1.4400,0.0000,2.5,393,17,349,11,2.9800,0.8800
+1104,1,1,"Russian drones entered Moldovan airspace, with one falling in a field and the other flying into Romania.",2026-09-14,day,occurred,1.9400,0.8800,2.5,405,17,359,11,2.4300,0.6400
+1105,1,1,The Singapore government launches its gamified reading scheme that pays citizens points redeemable for money for daily reading.,2026-09-01,month,occurred,0.9800,0.9800,0.5,404,17,362,11,1.0200,0.9700
+1106,1,1,"Singapore's 15-year-old students top the world rankings for reading in the 2025 Programme for International Student Assessment (PISA), beating China and Taiwan.",2026-09-01,month,occurred,1.3800,0.3400,1.5,417,17,379,11,2.7500,0.6900
+1107,1,1,"The United States tightens its travel warning for Saudi Arabia, banning government employees from travelling within 20 miles of the Yemen border.",2026-09-16,day,occurred,0.9600,0.7600,2.0,410,17,370,11,2.0500,0.7100
+1097,1,1,"The Congressional Budget Office publishes a report on the cost of the Iran war, estimating at least $38bn in spending.",2026-09-15,day,occurred,1.0200,0.7600,2.5,407,17,365,145,2.4800,0.5600
+1121,1,1,"Jacob Coxon, a researcher at Anthropic, quits his job at the company.",2026-09-10,day,occurred,0.0700,0.9500,0.5,400,17,354,11,0.4500,0.6200
+1113,1,1,Belgium's five-party coalition government fails to agree on an evacuation plan for 13 students and researchers in Gaza.,2026-09-11,day,occurred,0.9200,0.6500,1.0,406,17,366,11,1.5800,0.4900
+1144,1,1,The Society for Maternal-Fetal Medicine releases a special statement urging maternal-fetal specialists to treat abortion care as a core component of their practice.,2026-09-15,day,occurred,0.8800,0.8100,1.5,411,17,377,11,1.2200,0.8100
+1151,1,1,"The European Commission publishes its social media plan, including an under-13s ban, in Brussels.",2026-09-17,day,planned,2.2000,0.4500,2.5,403,17,355,11,2.5700,0.6400
+1155,1,1,"Military commanders from the US, Israel and several Arab states hold a secret meeting in Germany, organised by Adm Brad Cooper.",2026-09-01,month,occurred,1.4900,0.0000,2.5,406,17,371,11,2.9200,0.8800
+1157,1,1,Relatives identify the body of Elizabeth Moselakgomo.,2026-09-14,day,occurred,0.0300,0.9800,0.5,395,17,349,11,0.0800,0.9500
+1156,1,1,Iranian foreign minister Abbas Araghchi meets Chinese foreign minister Wang Yi in Beijing.,2026-09-16,day,occurred,0.9600,0.2200,2.5,400,17,367,11,2.7500,0.8000
+1158,1,1,Police find the body of a woman in Olifantsfontein on 7 September.,2026-09-07,day,occurred,0.0100,0.9900,0.0,400,17,350,11,0.0200,0.9800
+1173,1,1,Hamish Falconer meets EU trade commissioner Maroš Šefčovič and raises Made in Europe as the UK's new priority.,2026-09-01,month,occurred,0.8700,0.2900,2.3,411,17,372,11,2.4600,0.5500
+1169,1,1,"A building housing about 100 displaced Palestinian families collapses in Gaza City, killing at least 21 people.",2026-09-16,day,occurred,0.1700,0.8600,2.5,408,17,362,113,2.6400,0.6700
+1174,1,1,The documentary NAZA wins the special jury prize at the Venice film festival.,2026-09-12,day,occurred,0.9600,0.2100,1.2,397,17,351,11,2.0500,0.1700
+1175,1,1,"Dozens of rightwing activists, some linked to the Otzma Yehudit party, gather outside the home of Rachel Szor's parents.",2026-09-16,day,occurred,0.0900,0.9300,0.5,412,17,372,11,0.8200,0.7800
+1183,1,1,Ukrainian drone forces kill Russian Maj Gen Anton Grunis in eastern Ukraine.,2026-09-12,day,occurred,1.2200,0.5700,2.7,399,17,364,11,2.8700,0.8500
+1186,1,1,"Russian drones strike a passenger bus near Nikopol, killing five people.",2026-09-16,day,occurred,0.3200,0.7500,1.5,396,17,351,11,2.2400,0.3600
+1187,1,1,Russian drones attack a passenger train three times in Ukraine's Mykolaiv region.,2026-09-16,day,occurred,0.3100,0.7500,1.5,399,17,356,11,2.1900,0.3300
+1188,1,1,Russian shelling kills one person in Ukraine's Kherson region.,2026-09-16,day,occurred,0.0400,0.9700,1.5,397,17,349,11,1.9000,0.0600
+1189,1,1,Rosneft-owned refineries in Syzran and Saratov stop processing after Ukrainian drone attacks.,2026-09-01,month,occurred,1.0300,0.6800,2.5,404,17,364,11,2.1100,0.4700
+1198,1,1,"Asma Taleb and her family flee the Maqbanah district in Taiz region for Al-Shimayateen District, Yemen.",2026-09-01,month,occurred,0.0500,0.9600,0.5,411,17,369,11,0.7200,0.4000
+1199,1,1,"Hatem Qasem and his family flee their village near Al-Wazeyah district, west of Taiz city, for Al-Shimayateen district in Taiz, Yemen.",2026-09-14,day,occurred,0.0300,0.9800,0.5,420,17,383,11,0.7500,0.3700
+1194,1,1,Fiji's cabinet decides on the HIV emergency response that leads to the national health emergency declaration.,2026-09-09,day,occurred,1.0000,1.0000,1.2,401,17,360,63,1.0200,0.9800
+1195,1,1,Saudi Arabia cancels a meeting with Gulf states about the future of the Strait of Hormuz.,2026-09-14,day,occurred,1.0000,0.1600,2.5,401,17,362,83,2.8100,0.8100
+1212,1,1,"Magdalena Andersson sends an invitation to the Left, Centre and Green parties for initial coalition talks.",2026-09-17,day,occurred,0.9000,0.9100,1.0,404,17,363,11,1.1200,0.9000
+1200,1,1,"Ronald Paquin, a defrocked Boston Catholic priest, dies in custody at age 83 at the Mountain View correctional facility in Charleston, Maine.",2026-09-11,day,occurred,0.0600,0.9600,0.5,416,17,382,10,0.3600,0.7100
+1213,1,1,Ulf Kristersson announces his resignation as Swedish prime minister.,2026-09-17,day,occurred,1.0500,0.9600,1.5,396,17,351,11,1.3000,0.7400
+1217,1,1,"The UN General Assembly votes to allow Mahmoud Abbas to address its gathering by video, for the second year in a row.",2026-09-17,day,occurred,1.2600,0.0000,2.5,407,17,366,11,2.8100,0.7900
+1220,1,1,"Ukrainian forces strike a military airfield in the Rostov region, Russia, damaging an An-12 aircraft, two An-26s and three helicopters.",2026-09-17,day,occurred,0.9100,0.2300,2.5,419,17,378,11,2.6400,0.6900
+1221,1,1,"A Russian drone strikes a civilian vessel flying the Tanzanian flag in the Black Sea, killing the captain and injuring three crew members.",2026-09-17,day,occurred,2.5600,0.6300,2.5,409,17,375,11,2.9800,0.9500
+1219,1,1,"Ukrainian forces strike an oil refinery in Yaroslavl, Russia.",2026-09-17,day,occurred,1.5500,0.1900,2.3,399,17,355,10,2.8400,0.8000
+1218,1,1,"Ukraine's air force destroys or suppresses 131 Russian aerial targets in an overnight attack in the Kyiv, Zaporizhzhia and Odesa regions.",2026-09-17,day,occurred,1.0100,0.6500,2.5,418,17,385,11,2.6300,0.6700
+1215,1,1,Mark Rutte meets defence secretary Wes Streeting and foreign secretary Ed Miliband.,2026-09-17,day,occurred,0.8100,0.3300,2.0,400,17,362,148,2.4100,0.4900
+1223,1,1,The European Union disburses €3.3bn to Ukraine to buy missiles and drones.,2026-09-18,day,planned,2.7000,0.7500,2.8,402,17,355,11,3.0700,0.9200
+1222,1,1,"Polish Prime Minister Donald Tusk travels to Kyiv, arriving on Friday.",2026-09-17,day,planned,1.1500,0.0400,2.3,398,17,359,11,2.7400,0.7700
+1226,1,1,"US congressman Michael McCaul meets Prime Minister Anthony Albanese, Defence Minister Richard Marles and Foreign Minister Penny Wong during his visit to Australia.",2026-09-01,month,occurred,0.5600,0.5200,1.5,414,17,389,11,2.3300,0.6400
+1229,1,1,"An Israeli airstrike on Beit Lahia kills two sisters, aged six and 12, along with their parents while they slept.",2026-09-01,month,occurred,0.4200,0.6300,1.5,411,17,367,11,2.5800,0.6100
+1234,1,1,The Bradford Pennine Gateway Trail opens in West Yorkshire.,2026-09-19,day,planned,0.0100,0.9900,0.5,393,17,353,11,0.0300,0.9800
+1230,1,1,"Israeli gunfire kills three girls, aged three, eight and nine, in Gaza.",2026-09-01,month,occurred,0.6100,0.4900,2.5,401,17,356,10,2.8700,0.8100
+1225,1,1,"Dmitry flies to Yerevan, Armenia, to avoid a possible new mobilisation.",2026-09-01,month,occurred,0.1700,0.8600,0.6,403,17,359,144,1.3800,0.4100
+1247,1,1,"Unidentified kidnappers abduct Nusrat Osman outside her home in the southern city of Blantyre, Malawi.",2026-09-11,day,occurred,0.1600,0.8700,0.5,407,17,368,11,0.4500,0.6200
+1245,1,1,Cheshire and Merseyside integrated care board approves its most recent holiday travel policy.,2026-09-10,day,occurred,0.0600,0.9400,0.5,401,17,356,11,0.0400,0.9700
+1248,1,1,"Malawian police rescue Nusrat Osman in a shootout with her alleged abductors, four of whom are killed, and deputy inspector general Mlowoka Noel Kayira is shot.",2026-09-01,month,occurred,0.8000,0.8200,0.5,421,17,389,11,1.0400,0.9100
+1250,1,1,A limited force from the Giants Brigades repels the Houthi advance and recaptures positions in the days before the fall of Mocha.,2026-09-01,month,occurred,0.1100,0.9200,1.5,413,17,368,11,1.3200,0.3600
+1252,1,1,"Lula's government announces a 15% increase in the Bolsa Família monthly payment, to take effect in Brazil.",2026-09-17,day,occurred,1.0000,1.0000,1.0,406,17,364,11,1.0300,0.9800
+1257,1,1,NSCDC raids suspected illegal goldmines in the Wushishi-Lukoto area west of Minna and detains dozens of miners.,2026-09-15,day,occurred,0.0200,0.9800,0.5,410,17,372,11,0.7300,0.7500
+1258,1,1,"Bodies of 37 suspected illegal miners are found dead in NSCDC cells in Minna, Niger state.",2026-09-17,day,occurred,0.7400,0.7700,0.5,405,17,364,11,1.0300,0.9000
+1254,1,1,A new opinion poll is released showing Lula numerically ahead of Flávio Bolsonaro.,2026-09-17,day,occurred,0.7700,0.8000,1.2,401,17,359,101,1.3100,0.7600
+1259,1,1,Protests break out in Minna over the deaths in NSCDC custody.,2026-09-17,day,occurred,0.0500,0.9600,0.5,397,17,349,11,0.3700,0.6900
+1261,1,1,"Dozens of protesters gather near the NSCDC office in Minna, and police fire teargas to disperse them.",2026-09-18,day,occurred,0.0100,0.9900,0.5,408,17,362,11,0.3100,0.7400
+1260,1,1,The men who died in NSCDC custody are buried in Minna without forensic investigation.,2026-09-17,day,occurred,0.2900,0.7700,0.5,399,17,353,11,0.8800,0.8800
+1262,1,1,"Police impose an overnight curfew in Minna, beginning at 6pm local time.",2026-09-18,day,occurred,0.0000,1.0000,0.0,400,17,353,9,0.0100,0.9900
+1268,1,1,"Ukrainian President Zelenskyy launches a trade and security scheme with eight Carpathian-region countries at a meeting in western Ukraine, where 50 agreements are signed.",2026-09-18,day,occurred,2.0100,0.9700,2.3,418,17,386,11,2.1900,0.8400
+1264,1,1,Donald Trump is expected to hold meetings with senior European leaders at the UN General Assembly in New York City.,2026-09-01,month,planned,1.1700,0.0300,2.5,403,17,362,11,3.0200,0.9600
+1269,1,1,Donald Trump signs the Lindsey O Graham Sanctioning Russia and Iran Act in the United States.,2026-09-18,day,occurred,2.9000,0.8700,3.1,402,17,364,119,2.9900,0.9700
+1270,1,1,"A Russian glide bomb hits an apartment building in Sumy, Ukraine, killing two people and injuring seven.",2026-09-18,day,occurred,0.0800,0.9200,1.0,404,17,365,11,2.1900,0.3200
+1279,1,1,"EU finance ministers hold a meeting in Dublin, where Germany's finance minister Lars Klingbeil calls on the European Commission to propose ways to tax oil company profits.",2026-09-18,day,occurred,1.1200,0.0800,2.3,415,17,385,10,2.6300,0.7000
+1281,1,1,French fisheries minister Catherine Chabaud holds six hours of talks with fishers who block ports and a fuel depot in southern France.,2026-09-17,day,occurred,0.2200,0.8200,0.5,408,17,370,11,1.0300,0.9000
+1280,1,1,French fishers block access to two ports and a fuel depot in southern France over soaring diesel prices.,2026-09-17,day,occurred,0.1600,0.8700,0.8,402,17,357,11,0.8400,0.7400
+1282,1,1,"French prime minister Sébastien Lecornu extends emergency fuel subsidies until the end of the year for the agriculture, fishing and construction sectors.",2026-09-01,month,occurred,1.0000,1.0000,1.0,410,17,376,11,1.0300,0.9700
+1294,1,1,The documentary Run Terry Run premieres at the Toronto film festival.,2026-09-19,day,occurred,0.2200,0.8300,0.5,395,17,350,11,0.7900,0.3300
+1295,1,1,"The United States, Denmark and Greenland reach a deal allowing a significant US military presence on Greenland while prohibiting US adversaries from building bases on the island.",2026-09-18,day,occurred,2.7600,0.7800,3.2,415,17,378,109,3.0200,0.9300
+1300,1,1,"A burning fuel tank bearing the Aramco logo catches fire near King Khalid international airport in Riyadh, sending up a large plume of black smoke.",2026-09-19,day,occurred,0.1300,0.9100,1.5,416,17,377,11,1.0800,0.4100
+1305,1,1,Drone sightings force the temporary suspension of operations at Luxembourg's main airport.,2026-09-19,day,occurred,0.3000,0.7500,1.2,397,17,355,11,0.7600,0.5600
+1307,1,1,The Washington Dialogue conference on Russian affairs is held at the National Endowment for Democracy in Washington DC.,2026-09-01,month,occurred,0.3600,0.7100,1.0,403,17,365,9,2.5300,0.6000
+1308,1,1,The US Department of Justice unseals in-absentia indictments against five individuals allegedly working for Russian intelligence services.,2026-09-15,day,occurred,2.1400,0.2800,2.3,408,17,365,11,2.9200,0.9200
+1301,1,1,"The Saudi civil defence force sends air raid alerts overnight to residents of Riyadh, Jeddah and Yanbu.",2026-09-18,day,occurred,0.6900,0.7200,1.5,406,17,369,162,0.9100,0.7300
+1322,1,1,China releases the third iteration of its AI safety governance framework.,2026-09-01,month,occurred,1.2300,0.8200,2.5,394,17,345,11,2.8000,0.8000
+1327,1,1,"President Macron summoned party leaders and 2027 presidential candidates to an emergency meeting in Paris, where they discussed intelligence about a growing Russian threat.",2026-09-18,day,occurred,0.8000,0.6600,2.5,412,17,380,11,2.7800,0.8200
+1329,1,1,"An 82-year-old man is fatally injured in a brawl over a sunlounger with a 76-year-old man at Vouliagmeni beach on the Athenian riviera, Greece.",2026-09-20,day,occurred,0.0300,0.9800,0.0,426,17,386,8,0.1300,0.9000
+1331,1,1,Greek police detain the manager of the Vouliagmeni beach resort for questioning over the fatal beach brawl.,2026-09-20,day,occurred,0.0800,0.9400,0.5,405,17,364,11,0.4100,0.6600
+1330,1,1,Greek police arrest the 76-year-old man and a 21-year-old woman who was with him in connection with the fatal beach brawl at Vouliagmeni.,2026-09-20,day,occurred,0.0600,0.9600,0.5,418,17,378,11,0.2100,0.8300
+1334,1,1,Forces allied to Yemen's UN-recognised government claim to have killed 75 Houthi soldiers in fighting across Yemen.,2026-09-19,day,occurred,0.7300,0.7300,1.5,409,17,371,11,2.1100,0.6700
+1335,1,1,Trump meets the six Gulf Cooperation Council member states at the UN General Assembly in New York.,2026-09-01,month,planned,1.4700,0.0000,2.5,400,17,359,11,2.9100,0.9100
+1333,1,1,The US state department issues a security alert to US citizens across the Middle East.,2026-09-19,day,occurred,2.0800,0.6800,2.5,398,17,348,11,2.1700,0.8300
+1332,1,1,Trump cuts short a weekend visit to the Camp David presidential retreat with no official explanation.,2026-09-20,day,occurred,0.3800,0.6900,1.0,399,17,358,11,1.4600,0.6000
+1343,1,1,"An overnight Russian attack on the Kyiv region kills four people, including three children.",2026-09-20,day,occurred,0.3200,0.7500,2.3,399,17,352,11,2.8600,0.7700
+1342,1,1,Russia's Central Election Commission releases preliminary election results showing United Russia dominating the vote.,2026-09-21,day,occurred,1.0800,0.9300,1.5,398,17,358,11,2.5600,0.6400
+1356,1,1,G7 foreign ministers meet in New York.,2026-09-21,day,planned,1.3300,0.0000,2.8,391,17,341,11,3.0400,0.9700
+1344,1,1,Volodymyr Zelenskyy speaks by phone with US President Donald Trump and they agree to meet in New York.,2026-09-20,day,occurred,1.4800,0.0000,3.3,406,17,365,11,3.1400,0.8400
+1350,1,1,The United Nations holds a High Level Meeting on pandemic preparedness in New York.,2026-09-25,day,planned,1.3800,0.0000,2.8,399,17,354,11,3.9400,0.9500
+1345,1,1,Chinese authorities release imprisoned journalist Sophia Huang Xueqin from prison in China.,2026-09-18,day,occurred,0.9200,0.6500,1.5,397,17,360,171,2.6900,0.6800
+1367,1,1,"Police arrest Aleema Khan in Lahore as she travels to a private club, and also pick up her driver.",2026-09-20,day,occurred,0.0200,0.9800,0.5,404,17,361,11,0.1800,0.8700
+1369,1,1,Police release the children and grandchildren of Uzma Khan and Noreen Niazi from the family home in Lahore.,2026-09-21,day,occurred,0.0300,0.9800,0.5,406,17,364,11,0.2800,0.7600
+1365,1,1,Friedrich Merz cancels a planned trip to New York to speak before the UN General Assembly.,2026-09-01,month,occurred,0.6700,0.4500,1.5,403,17,358,11,1.3300,0.6900
+1366,1,1,Chechnya holds an election in which Ramzan Kadyrov is re-elected as leader.,2026-09-01,month,occurred,0.3600,0.7100,0.8,403,17,357,11,1.1100,0.6300
+1368,1,1,Police arrest Uzma Khan and Noreen Niazi at their family home in Lahore in the early hours of the morning.,2026-09-21,day,occurred,0.0400,0.9700,0.5,408,17,366,11,0.3300,0.7300
+1372,1,1,Trump calls off US airstrikes against the Houthis in Yemen at the last minute.,2026-09-01,month,occurred,1.8500,0.5600,2.8,401,17,355,11,2.7300,0.7700
+1375,1,1,GeoPoll publishes a survey for the UN Foundation finding that six in 10 people trust the UN.,2026-09-01,month,occurred,1.2900,0.0000,1.5,403,17,361,143,2.9500,0.9000
+1373,1,1,"The UN Security Council holds the third and last straw poll of its members, in which Rebeca Grynspan regains the lead.",2026-09-18,day,occurred,1.8700,0.0000,3.2,410,17,365,105,3.4100,0.6400
+1376,1,1,Michelle Bachelet drops out of the UN secretary general race.,2026-09-01,month,occurred,2.6700,0.5100,2.5,395,17,348,139,3.4100,0.6400
+1384,1,1,"Russian forces attack multiple Ukrainian regions, including a drone strike on Lozova and a strike on Kramatorsk, killing at least five people.",2026-09-21,day,occurred,0.7600,0.6200,2.7,411,17,376,11,2.8600,0.8300
+1383,1,1,EU countries fail to finalise a deal that would lift sanctions on Russian oligarchs Alisher Usmanov and Mikhail Fridman.,2026-09-21,day,occurred,2.0000,0.1500,2.7,414,17,376,11,2.8400,0.8700
+1381,1,1,"Senior coroner Maria Voisin holds a pre-inquest review hearing in Flax Bourton, near Bristol, on the deaths of John Chapman, Jim Henderson and James Kirby, and indicates the inquest scope will be widened.",2026-09-21,day,occurred,0.1200,0.9100,0.3,428,17,408,10,0.2100,0.8300
+1385,1,1,The Johannesburg running club holds a Saturday run and a moment of silence to mourn Elizabeth Moselakgomo.,2026-09-19,day,occurred,0.0100,1.0000,0.0,404,17,368,8,0.0100,1.0000
+1386,1,1,The running club first comes back together to run after Elizabeth Moselakgomo's body is identified by her family.,2026-09-15,day,occurred,0.0200,0.9900,0.3,406,17,359,83,0.0800,0.9400
+1392,1,1,The DeafCity Hub project secures a year-long meanwhile space building in the UK.,2026-09-01,month,occurred,0.1800,0.8600,0.5,400,17,354,11,0.5800,0.6500
+1409,1,1,Josh Foster pleads guilty before the district court of Paphos to recklessly causing the death of his son.,2026-09-22,day,occurred,0.0900,0.9300,0.5,406,17,360,120,0.1900,0.8600
+1407,1,1,"Saudi Arabia strikes the port city of Mocha in Yemen, killing six civilians, according to the Houthis.",2026-09-22,day,occurred,0.2200,0.8200,1.5,405,17,366,139,2.1900,0.7200
+1408,1,1,The Saudi government issues an alert in the south of Yemen before potential strikes.,2026-09-22,day,occurred,0.1800,0.8700,2.0,397,17,352,101,1.8200,0.6200
+1414,1,1,Attorney general George Savvides denies Josh Foster's request to discontinue the criminal proceedings.,2026-09-01,month,occurred,0.2000,0.8400,1.0,402,17,360,123,0.4600,0.6200
+1430,1,1,Latvia's government announces a last-minute objection to the delistings of Usmanov and Fridman.,2026-09-21,day,occurred,1.5100,0.3600,1.5,405,17,358,11,1.9600,0.1900
+1399,1,1,The US State Department announces that the Trump administration will continue the sale of 48 F-35 fighter jets to Saudi Arabia.,2026-09-01,month,occurred,2.3700,0.4800,2.8,409,17,369,11,2.9000,0.9200
+1431,1,1,Latvia's prime minister Andris Kulbergs instructs his foreign minister to enter talks with Paris and Brussels to find a solution on the sanctions compromise.,2026-09-21,day,occurred,1.1200,0.4100,1.5,413,17,382,11,2.3500,0.4400
+1437,1,1,Border Force vessels carrying asylum seekers land in Dover.,2026-09-23,day,occurred,0.6100,0.5100,1.5,392,17,348,11,1.7800,0.3200
+1440,1,1,A Sri Lankan high court convicts 15 men of terrorism-related charges over the 2019 Easter bombings and sentences each to more than 200 years in prison.,2026-09-22,day,occurred,0.9900,0.9500,1.5,424,17,380,11,1.8600,0.2700
+1436,1,1,Hundreds of protesters gather at Gosport in Hampshire to disrupt the planned disembarkation of asylum seekers.,2026-09-22,day,occurred,0.0500,0.9700,1.2,405,17,369,105,0.6200,0.6200
+1447,1,1,"Jamaica petitions King Charles with questions on slavery reparations, including whether the forced transport of Africans was lawful and whether Britain must provide restitution.",2026-09-07,day,occurred,1.4100,0.0000,2.7,412,17,378,11,3.3900,0.5700
+1438,1,1,Daniel Thomas slashes an inflatable dinghy with a knife in the Channel while a rescue worker is onboard.,2026-09-22,day,occurred,0.3700,0.7000,1.0,404,17,367,127,0.8500,0.3000
+1448,1,1,"Jamaican culture minister Olivia Grange leads a delegation to London, where it meets diaspora communities, MPs, church leaders and cultural institutions including the British Museum.",2026-09-01,month,occurred,0.4900,0.6100,1.3,416,17,384,11,1.7400,0.6800
+1451,1,1,"Greenpeace Japan publishes a report warning that four iconic autumn crops, including rice and sweet potatoes, are at risk from high temperatures.",2026-09-01,month,occurred,0.7300,0.7100,1.5,410,17,376,11,1.2100,0.8300
+1459,1,1,Fariba Hashima wins a silver medal at the Asian Games.,2026-09-22,day,occurred,0.6300,0.6100,0.5,395,17,349,11,1.6300,0.6900
+1463,1,1,Shadrack Sibiya appears briefly in a Johannesburg court.,2026-09-22,day,occurred,0.0300,0.9800,0.5,395,17,351,11,0.0700,0.9500
+1462,1,1,"Police authorities arrest Shadrack Sibiya, suspended deputy national police commissioner, in South Africa.",2026-09-21,day,occurred,0.9200,0.9300,1.2,402,17,364,11,1.0400,0.9600
+1456,1,1,"Japanese Prime Minister Sanae Takaichi and US President Donald Trump hold discussions on the sidelines of the UN General Assembly in New York, including a candid exchange about the ICC.",2026-09-22,day,occurred,0.9500,0.2000,2.5,417,17,391,94,2.9400,0.9400
+1464,1,1,Shadrack Sibiya is to face a bail hearing in Pretoria.,2026-09-29,day,planned,0.1100,0.9200,0.5,398,17,352,11,0.3900,0.6800
+1477,1,1,"María Corina Machado makes three attempts to return to Venezuela from Panama, all of which fail.",2026-09-01,month,occurred,1.0100,0.6800,2.5,402,17,358,92,1.8500,0.6300
+1470,1,1,Hundreds of protesters gather overnight outside the Retiro building to block the fourth eviction attempt.,2026-09-22,day,occurred,0.0300,0.9800,0.3,401,17,361,69,0.1400,0.8900
+1471,1,1,Protesters occupy the staircase leading to Maricarmen's flat behind the locked building door.,2026-09-23,day,occurred,0.0200,0.9900,0.0,402,17,357,11,0.0300,0.9800
+1499,1,1,Sam Altman of OpenAI addresses the UN Security Council in person on AI safety.,2026-09-23,day,occurred,1.1600,0.0300,3.3,400,17,356,10,3.9600,0.9700
+1475,1,1,Delcy Rodríguez addresses the UN General Assembly in New York.,2026-09-23,day,planned,0.5700,0.5100,2.5,394,17,351,198,2.3500,0.4400
+1474,1,1,"Venezuela's interim president Delcy Rodríguez meets US President Donald Trump at the Lotte New York Palace hotel in Manhattan, New York.",2026-09-22,day,occurred,1.3000,0.0000,3.2,411,17,379,123,2.7400,0.7500
+1500,1,1,Dario Amodei of Anthropic addresses the UN Security Council by video call on AI safety.,2026-09-23,day,occurred,1.0300,0.1300,3.2,403,17,358,11,3.7900,0.8200
+1502,1,1,Zelenskyy signs a drone deal with Finnish president Alexander Stubb in New York.,2026-09-23,day,occurred,2.0100,0.4800,2.3,400,17,358,11,2.7500,0.8000
+1503,1,1,US Secretary of State Marco Rubio meets Russian foreign minister Sergei Lavrov on the sidelines of the UN General Assembly.,2026-09-23,day,occurred,1.1500,0.0300,2.8,406,17,375,11,3.0500,0.9500
+1501,1,1,A Russian aerial bomb attack on the village of Oleksandrivka in Donetsk region kills five people and injures six.,2026-09-23,day,occurred,0.0500,0.9800,1.0,408,17,366,11,1.8300,0.0300
+1508,1,1,Drone strikes set a refinery in Moscow on fire.,2026-09-21,day,occurred,0.9400,0.4600,1.5,393,17,346,11,2.6600,0.6800
+1505,1,1,"Donald Trump meets Xi Jinping at Joint Base Andrews near New York, with a red carpet welcome instead of a White House visit.",2026-09-01,month,occurred,1.1100,0.0800,3.0,407,17,373,135,3.3100,0.6600
+1504,1,1,Palestinian representatives plan a walkout during Netanyahu's speech at the UN General Assembly in New York.,2026-09-24,day,planned,1.2800,0.0000,2.5,403,17,363,11,2.9200,0.8700
+1516,1,1,Reach announces 220 redundancies at its regional titles in England.,2026-09-01,month,occurred,0.9100,0.9200,0.5,399,17,347,11,0.9500,0.9200
+1506,1,1,Venezuela's interim president Delcy Rodríguez addresses the UN General Assembly for the first time since the abduction of Nicolás Maduro.,2026-09-01,month,occurred,0.8700,0.2800,3.3,410,17,376,169,2.7300,0.7200
+1524,1,1,Racist insults and hate messages are directed at judo star Teddy Riner online in Paris.,2026-09-01,month,occurred,0.3000,0.7300,1.0,402,17,356,9,1.1500,0.4800
+1528,1,1,Hundreds of people attend a celebratory coffee party at Katuaq in Nuuk.,2026-09-23,day,occurred,0.0200,0.9900,0.5,401,17,357,11,0.0200,0.9900
+1522,1,1,Members of the Democratic Socialists of America's New York City chapter rally at John F Kennedy airport against weapons being flown out for the Israeli military.,2026-09-23,day,occurred,0.0700,0.9600,1.2,412,17,375,132,0.9400,0.2300
+1534,1,1,"Leaders from Brazil, Norway and Spain join a high-level event on inequality on the sidelines of the UN General Assembly in New York.",2026-09-01,month,occurred,0.9500,0.2200,2.5,409,17,372,11,3.0600,0.9200
+1527,1,1,Greenland's prime minister Jens-Frederik Nielsen and foreign minister Múte B Egede land back in Nuuk from New York.,2026-09-23,day,occurred,0.1600,0.8800,1.8,412,17,373,149,0.9500,0.6800
+1521,1,1,Senate Democrats introduce a bill to sanction facilitators of the new West Bank settlement.,2026-09-23,day,occurred,1.1000,0.4100,2.2,400,17,358,142,2.4800,0.5700
+1545,1,1,Baiada opens its new $600m poultry processing plant in Tamworth.,2026-09-01,month,occurred,0.4600,0.6200,0.5,400,17,351,11,0.8300,0.7700
+1546,1,1,"The RSPCA updates its chicken welfare standards, including lower stocking density, variable light intensity and phasing out electrical water bath stunning.",2026-09-01,month,occurred,1.1800,0.8200,1.0,409,17,373,11,1.2200,0.8000
+1548,1,1,"Seven armed groups, including the TPLF, announce the formation of the Ethiopian Peoples' Forces Alliance for Survival aimed at deposing the government in Addis Ababa.",2026-09-20,day,occurred,1.0700,0.9200,1.5,417,17,388,11,1.8900,0.6100
+1549,1,1,The TPLF seizes control of three airports from federal police in Ethiopia.,2026-09-23,day,occurred,1.0700,0.9200,1.5,398,17,351,11,1.9700,0.5800
+1552,1,1,Ethiopian Airlines suspends flights to Lalibela because of nearby fighting.,2026-09-24,day,occurred,0.2900,0.7400,0.5,397,17,356,11,0.8000,0.5700
+1547,1,1,The RSPCA releases a new category of enhanced welfare standards focused on slower-growing breeds.,2026-09-01,month,occurred,1.0800,0.8800,1.2,400,17,359,67,1.4000,0.6500
+1555,1,1,"Rick Wakeman performs a piano concert for the rescued bears at Animals Asia's bear sanctuary in Tam Dao national park, Vietnam.",2026-09-01,month,occurred,0.1100,0.9200,0.5,407,17,379,10,0.9000,0.4500
+1556,1,1,"Rick Wakeman visits the bear sanctuary in Tam Dao national park, Vietnam, and sees a newly adopted bear.",2026-09-24,day,occurred,0.0600,0.9700,0.5,404,17,372,10,0.3100,0.7500
+1550,1,1,The TPLF takes control of the town of Abala on the Tigray-Afar border.,2026-09-23,day,occurred,0.4600,0.6200,1.5,403,17,353,100,1.2700,0.3700
+1557,1,1,A fire breaks out overnight at a Starlink satellite station in the Masovian voivodeship in central Poland.,2026-09-23,day,occurred,0.2900,0.7600,1.0,406,17,363,11,1.1300,0.0600
+1559,1,1,"EU industry ministers meet in Brussels, where France pushes for a narrow definition of Made in Europe starting with the EU27.",2026-09-24,day,occurred,1.5900,0.0000,2.3,407,17,368,11,2.7600,0.8000
+1551,1,1,The TPLF launches heavy artillery attacks in an attempt to take the town of Yallo near the Tigrayan border.,2026-09-24,day,occurred,0.5100,0.5700,1.5,407,17,366,141,1.5900,0.6000
+1558,1,1,Andy Burnham meets European Commission president Ursula von der Leyen on the sidelines of the UN General Assembly.,2026-09-01,month,occurred,0.2600,0.7900,1.0,404,17,366,165,1.8300,0.0300
+1570,1,1,"Russia launched drone and missile strikes on Kyiv and north-eastern Ukraine that killed eight people, including attacks on a maternity hospital and a farm.",2026-09-24,day,occurred,0.8800,0.5600,2.7,411,17,380,11,3.0800,0.8700
+1564,1,1,"New York City police arrest more than 100 demonstrators, including several local elected officials, during protests against Netanyahu's speech.",2026-09-24,day,occurred,0.0500,0.9800,1.5,410,17,366,168,1.8000,0.0000
+1567,1,1,UK foreign secretary Ed Miliband meets Iranian foreign minister Abbas Araghchi in New York for the first time.,2026-09-24,day,occurred,0.7600,0.3700,2.0,405,17,369,153,2.7600,0.8100
+1571,1,1,Russia carried out a separate attack on a vegetable storage facility at a farm in a village of the north-eastern Kharkiv region that killed six people and injured 12.,2026-09-24,day,occurred,0.1300,0.9000,1.5,418,17,379,11,2.0200,0.1600
+1572,1,1,Yemen's Saudi-backed government forces repelled overnight Houthi attacks on the supply route from Aden to Taiz.,2026-09-24,day,occurred,0.4400,0.6300,1.3,407,17,369,11,2.0800,0.7100
+1573,1,1,Lula's Workers' party plans a nationwide series of mobilisation events across Brazil.,2026-09-27,day,planned,0.9400,0.9500,1.0,401,17,356,11,1.2200,0.8200
+1574,1,1,The World Bank makes up to $170m in emergency financing available to Nepal for disaster response and recovery.,2026-09-01,month,occurred,1.0000,1.0000,1.5,405,17,360,11,1.0300,0.9800
+1575,1,1,The United States announces $31m in aid to Nepal for flood recovery.,2026-09-01,month,occurred,0.9700,0.9300,1.2,398,17,349,11,1.2900,0.7100
+1579,1,1,A UK intelligence chiefs' report on the collapse of natural systems and threats to security and defence was published.,2026-09-01,month,occurred,1.0200,0.7400,1.5,403,17,360,11,3.0000,0.5700
+1587,1,1,The private co-owners of the Tour Montparnasse vote against the project for the start of a first renovation phase.,2026-09-01,month,occurred,0.0800,0.9400,0.5,408,17,360,11,0.2500,0.8000
+1580,1,1,Ed Miliband raised national security warnings about climate change at the UN General Assembly in New York.,2026-09-01,month,occurred,0.5800,0.5000,2.5,402,17,357,11,3.2600,0.7300
+1585,1,1,"Alvega, in Portugal, records a maximum temperature of 41.7C.",2026-09-23,day,occurred,0.1300,0.9100,0.8,401,17,352,11,0.6900,0.4300
+1582,1,1,OpenAI informed the Australian government of the hack.,2026-09-01,month,occurred,0.8300,0.7200,1.0,393,17,343,74,1.6100,0.4500
+1589,1,1,The Italian government approves a decree capping newly arrived foreign students at 30% per classroom and banning the burqa and niqab in schools.,2026-09-24,day,occurred,1.0000,1.0000,1.5,412,17,370,11,1.2200,0.8200
+1596,1,1,Authorities detained dozens of PTI leaders and ministers or issued arrest warrants against them in Pakistan.,2026-09-01,month,occurred,1.0000,1.0000,1.0,400,17,364,11,1.1300,0.8900
+1599,1,1,Iran and the US plan to start negotiations on the future of Iran's civil nuclear programme.,2026-09-01,month,planned,2.4300,0.4300,3.2,400,17,357,11,3.3700,0.6900
+1597,1,1,PTI leaders announced on Friday that they were postponing the start of their nationwide march in Pakistan.,2026-09-25,day,occurred,0.9800,0.9800,1.0,403,17,360,11,1.0800,0.9300
+1611,1,1,"Russia strikes several datacentres and internet providers in Kyiv, causing temporary internet outages for about 100,000 households in Kyiv and the surrounding region.",2026-09-23,day,occurred,0.0100,0.9900,0.5,419,17,380,11,0.8500,0.2900
+1609,1,1,"Lian Yunzhi, a six-year-old from Chengdu, breaks the women's 3x3 average world record with an average time of 4.27 seconds at a speedcubing event in Guangzhou hosted by the World Cube Association.",2026-09-16,day,occurred,1.6100,0.0000,0.5,438,17,403,11,2.6100,0.3100
+1612,1,1,"Myroslav Laiuk and his wife have a picnic with prosecco, cheese and charcuterie in a park in the Obolon district of Kyiv.",2026-09-19,day,occurred,0.0200,1.0000,0.0,414,17,377,9,0.2900,0.7700
+1607,1,1,The Hague Group holds a meeting at the UN General Assembly to protect international law.,2026-09-25,day,occurred,0.9500,0.2000,2.5,398,17,353,108,3.1200,0.8900
+1613,1,1,A drone is shot down above Myroslav Laiuk and the people at a Podil terrace bar in Kyiv.,2026-09-20,day,occurred,0.1500,0.8800,1.5,406,17,364,11,1.1300,0.0700
+1610,1,1,Lian Yunzhi sets the women's 3x3 average world record of 4.52 seconds.,2026-09-01,month,occurred,2.0400,0.0800,0.8,406,17,358,208,2.7600,0.0000
+1622,1,1,A US patrol vessel intercepts the fishing boat Don Rufo in international waters near Ecuador and then blows it up.,2026-09-08,day,occurred,2.4700,0.5600,2.0,405,17,367,9,2.7700,0.7400
+1625,1,1,US forces conduct raids on land in Ecuador with US troops taking part.,2026-09-24,day,occurred,1.3600,0.5300,2.5,396,17,350,11,2.4700,0.5400
+1621,1,1,"Marco Rubio, the US secretary of state, visits Ecuador and is decorated by President Daniel Noboa in Quito.",2026-09-09,day,occurred,0.5500,0.5500,1.5,404,17,369,11,2.2600,0.5400
+1624,1,1,"US forces conduct the latest of eight operations against Ecuadorian boats, sinking the vessel after removing its crew.",2026-09-16,day,occurred,1.3600,0.4100,2.3,405,17,365,11,2.1000,0.7000
+1628,1,1,An explosion in a two-storey apartment block on Lysikratous in Athens' Plaka district causes the building to collapse and kills six people.,2026-09-25,day,occurred,0.0300,0.9800,0.5,413,17,371,11,0.1200,0.9100
+1629,1,1,"Emergency teams find the bodies of six victims, including four American tourists, in the ruins of the Plaka apartment block.",2026-09-26,day,occurred,1.0100,0.1600,1.0,406,17,365,11,1.7100,0.4600
+1630,1,1,Athens mayor Haris Doukas rushes to the blast site at Lysikratous 15 in Plaka.,2026-09-25,day,occurred,0.0400,0.9800,0.5,407,17,363,11,0.0800,0.9200
+1632,1,1,Protesters hold a demonstration in Madrid on a boulevard next to the penthouse used by the Madrid regional government.,2026-09-23,day,occurred,0.0300,0.9800,0.5,406,17,366,11,0.1500,0.8800
+1631,1,1,"A Ukrainian drone attack kills three people in Russia, according to Russian authorities.",2026-09-26,day,occurred,0.5200,0.5800,1.5,397,17,355,11,2.5100,0.5900
+1623,1,1,"The Ecuadorian navy rescues 10 fishers whose boat was blown up by US forces, after they had been adrift in the eastern Pacific.",2026-09-10,day,occurred,1.3000,0.3800,2.5,415,17,375,184,2.2300,0.5700
+1637,1,1,Moody's downgrades Poland's long-term sovereign credit rating to its lowest level since 2002.,2026-09-01,month,occurred,1.0200,0.9800,1.5,406,17,360,11,1.3700,0.6900
+1635,1,1,"MBDA opens a hi-tech weapons facility in Czosnów, near Warsaw.",2026-09-01,month,occurred,0.8100,0.5200,1.5,399,17,357,68,1.9800,0.5000
+1636,1,1,UK minister Luke Pollard visits Czosnów for the opening of the MBDA facility.,2026-09-01,month,occurred,0.5700,0.5200,1.5,401,17,357,156,2.0100,0.5200
+1651,1,1,"Military authorities in Kherson carry out a large-scale airdrop of food, water and medical supplies into Oleshky and surrounding areas using large drones.",2026-09-01,month,occurred,0.0500,0.9700,1.5,414,17,376,11,1.3900,0.0000
+1653,1,1,A food convoy heading to Oleshky is attacked.,2026-09-01,day,occurred,0.1700,0.8600,2.2,393,17,344,129,1.3200,0.0000
+1655,1,1,"Eight suspects armed with AK-47 rifles and pistols open fire at a bar in Wedela township, killing 17 people.",2026-09-26,day,occurred,0.1900,0.8300,0.5,410,17,368,11,0.7100,0.4200
+1656,1,1,"Gunmen open fire at a shisanyama venue in Lwandle near Cape Town, killing 10 people and wounding 11.",2026-09-27,day,occurred,0.0400,0.9800,0.5,414,17,369,11,0.3200,0.7300
+1652,1,1,A 'Save Oleshky' banner is lifted at a Ukraine-Hungary Nations League football match.,2026-09-25,day,occurred,0.2900,0.7900,1.2,403,17,362,140,1.6800,0.3500
+1658,1,1,MPs privately view the Holocaust knowledge exhibition at Portcullis House in Westminster.,2026-09-01,month,occurred,0.3000,0.7700,1.0,399,17,359,11,0.9400,0.8800
+1673,1,1,"Pope Leo XIV leads an open-air morning mass at Lourdes in front of an estimated 150,000 people.",2026-09-27,day,occurred,0.8400,0.2800,1.5,410,17,365,11,2.9100,0.5600
+1674,1,1,Pope Leo XIV privately meets seven survivors of child sexual abuse by French clergy in Lourdes.,2026-09-27,day,occurred,0.4600,0.6000,1.5,401,17,364,11,3.5900,0.6400
+1680,1,1,"Russian drones strike Kyiv and other parts of Ukraine, killing eight people and injuring several others.",2026-09-27,day,occurred,0.7600,0.7300,2.7,402,17,361,11,2.9400,0.8300
+1681,1,1,"A Russian drone attack hits a market in Sofiiska Borshchahivka on the western outskirts of Kyiv, killing two people and injuring about 10.",2026-09-27,day,occurred,0.1000,0.9100,1.0,419,17,378,11,1.9900,0.1500
+1682,1,1,"Russia hits the headquarters of Kyivstar, Ukraine's largest mobile service provider, in Kyiv.",2026-09-27,day,occurred,0.9300,0.8000,1.5,402,17,366,11,2.3400,0.4200
+1689,1,1,A reading of testimonies takes place at the culture house next to Mid Sweden University after the report handover.,2026-09-30,day,planned,0.0500,0.9700,0.5,405,17,358,11,0.1400,0.9000
+1683,1,1,"A guided Russian aerial bomb strikes an apartment building in Kharkiv, injuring 22 people including children.",2026-09-28,day,occurred,0.1400,0.9100,1.5,405,17,364,11,2.8600,0.7700
+1688,1,1,The Kin Museum of Contemporary Art gives a special tour of the works in its Turi exhibition after the report handover.,2026-09-30,day,planned,0.0100,1.0000,0.5,406,17,365,11,0.0100,0.9900
+1693,1,1,The stepson of Sir Ranulph Fiennes launches a crowdfunder to pay for specialist legal advice to locate the explorer.,2026-09-26,day,occurred,0.2000,0.8300,0.5,409,17,372,11,1.1400,0.6800
+1691,1,1,A court gives late-night clearance for the Orange Order to march on a historically significant road in Northern Ireland for the first time in nearly 30 years.,2026-09-01,month,occurred,0.1500,0.8800,0.8,413,17,373,11,0.9100,0.6000
+1692,1,1,Hundreds of protesters block the route of the contentious Orange Order parade in Northern Ireland.,2026-09-01,month,occurred,0.1000,0.9200,1.0,400,17,359,9,0.6200,0.4900
+1696,1,1,"Muneer Farie and his family flee their village in al-Wazeyah district, Taiz, as fighting approaches, and move to a displacement camp in al-Shimayateen, Taiz.",2026-09-01,month,occurred,0.0300,0.9800,0.5,425,17,388,11,0.8500,0.3000
+1690,1,1,"Andy Burnham, as prime minister, reveals a set of new Labour initiatives, including a help-to-buy loan scheme for first-time buyers and a vision for universal free social care.",2026-09-01,month,occurred,1.0000,0.9200,1.2,418,17,386,92,1.1000,0.9200
+1698,1,1,"Musaab Ibn Umayr school in Taiz closes its doors, depriving more than 600 pupils of their education.",2026-09-01,month,occurred,0.0100,0.9900,0.5,410,17,365,11,0.1800,0.8600
+1706,1,1,Nine RN senators are elected in the partial senate elections.,2026-09-27,day,occurred,1.0100,0.9800,1.0,393,17,345,9,1.0500,0.9400
+1702,1,1,"Armed men attack a hand-washing checkpoint in Beni territory, killing at least one person and wounding several others.",2026-09-26,day,occurred,0.0800,0.9400,0.5,409,17,363,11,0.6300,0.4800
+1707,1,1,Gabriel Amard of La France Insoumise is elected to a senate seat in the Rhône.,2026-09-27,day,occurred,0.7100,0.7500,0.5,402,17,358,11,0.9500,0.9400
+1697,1,1,"A missile falls near Musaab Ibn Umayr school in Taiz, exploding in sight of the students.",2026-09-01,month,occurred,0.0500,0.9800,0.8,404,17,361,115,1.0200,0.1600
+1705,1,1,"The National Rally and its allies win 14 seats in partial senate elections, held by an indirect vote of local officials.",2026-09-27,day,occurred,0.9700,0.9700,1.2,407,17,362,96,1.1700,0.8700
+1714,1,1,"A Russian jet-powered drone strikes a Ukrainian village near the Polish border, damaging a border checkpoint.",2026-09-28,day,occurred,1.2300,0.2500,2.8,401,17,366,11,2.8000,0.8200
+1716,1,1,Medical Services Pacific's mobile clinic parks outside McDonald's in downtown Suva and screens 97 people for HIV.,2026-09-01,month,occurred,0.0200,0.9800,0.5,407,17,370,11,0.1700,0.8600
+1711,1,1,Russian president Vladimir Putin signs a presidential decree increasing the size of the Russian army to 1.55 million active servicemen.,2026-09-28,day,occurred,1.5100,0.5700,3.2,409,17,370,103,2.9800,0.9200
+1713,1,1,Putin orders the Russian assets of German retailer Metro AG to be placed under temporary administration.,2026-09-28,day,occurred,1.5500,0.4400,2.3,400,17,358,121,2.7200,0.7600
+1721,1,1,Campaigners in Barcelona block major thoroughfares in Barcelona.,2026-09-28,day,occurred,0.0100,1.0000,0.5,398,17,352,11,0.0200,0.9900
+1722,1,1,"The Spanish government holds its weekly meeting, where it is expected to approve a royal decree on housing.",2026-09-29,day,planned,0.8100,0.8300,1.0,402,17,359,9,1.0100,0.9900
+1719,1,1,"Tran Hiep stops communicating with his wife, Chloe Dang, in Bangkok.",2026-09-18,day,occurred,0.0300,0.9900,0.2,397,17,358,62,0.0500,0.9500
+1720,1,1,Campaigners occupy the offices of Madrid's social housing agency in Madrid.,2026-09-28,day,occurred,0.0300,0.9800,0.5,398,17,354,11,0.1400,0.8900
+1723,1,1,A protest is held in Barcelona on Tuesday evening.,2026-09-29,day,planned,0.0100,1.0000,0.5,392,17,346,10,0.0100,0.9900
+1727,1,1,The two North Korean prisoners of war arrive in South Korea via a third country.,2026-09-01,month,occurred,1.7500,0.4900,1.5,398,17,351,11,2.4000,0.6000
+1729,1,1,Armed police arrest five men 300 metres from the perimeter of RAF Fairford.,2026-09-27,day,occurred,0.1200,0.9200,0.5,402,17,355,11,0.7400,0.5200
+1731,1,1,Armed police stop a local resident walking their dog near RAF Fairford and tell them to return home.,2026-09-26,day,occurred,0.0300,0.9800,0.5,404,17,357,11,0.3300,0.7300
+1730,1,1,Police release the five arrested men on bail.,2026-09-28,day,occurred,0.0300,0.9800,0.5,391,17,339,11,0.1000,0.9300
+1735,1,1,"Another Russian drone strikes a private medical centre near the National Academy of Sciences in Kyiv, killing at least one person.",2026-09-28,day,occurred,0.2200,0.8000,1.5,406,17,367,11,2.6500,0.6800
+1732,1,1,Police in London arrest a man and a woman after raids on homes in north London on suspicion of assisting Iran's foreign intelligence service.,2026-09-01,month,occurred,0.3400,0.7100,1.5,408,17,370,11,2.1500,0.2800
+1736,1,1,"A 3.5-metre bronze whaler shark was first spotted in a narrow canal in Busan, South Korea.",2026-09-18,day,occurred,0.0300,0.9800,0.5,407,17,364,11,0.0900,0.9400
+1728,1,1,South Korea's foreign ministry summons Ukraine's chargé d'affaires in Seoul and demands an apology at governmental level.,2026-09-28,day,occurred,1.3500,0.5700,1.5,405,17,370,123,1.8200,0.6000
+1738,1,1,"The Busan coastguard boats sprayed jets of water to push the shark towards the canal mouth, but the first attempt failed as the shark swam back into the canal.",2026-09-29,day,occurred,0.0100,0.9900,0.5,418,17,378,11,0.0800,0.9300
+1739,1,1,The Busan coastguard suspended the shark-driving operation again because the shark would not leave the waterway.,2026-09-29,day,occurred,0.0100,0.9900,0.5,406,17,359,11,0.0400,0.9800
+1757,1,1,"Peruvian Navy and military patrols conducted raids in the Tambopata National Reserve, destroying illegal gold mining operations and detonating dynamite charges on a dredging raft.",2026-09-29,day,occurred,0.1000,0.9200,0.5,419,17,387,11,1.2300,0.7300
+1737,1,1,The Busan coastguard tried to drive the shark out of the canal and suspended the operation six hours later on the advice of scientists.,2026-09-18,day,occurred,0.0100,0.9900,0.5,411,17,367,11,0.0900,0.9300
+1760,1,1,Miklós Seszták is detained by authorities in Hungary as part of a bribery investigation.,2026-09-28,day,occurred,0.7900,0.8200,1.0,403,17,357,11,1.0200,0.9800
+1759,1,1,Balázs Hankó is taken into custody by authorities in Hungary.,2026-09-28,day,occurred,0.3600,0.7000,1.0,396,17,350,11,0.8700,0.8800
+1758,1,1,"Hungary's parliament votes to suspend the immunity of Balázs Hankó, Miklós Seszták and Péter Magyar.",2026-09-28,day,occurred,0.9900,0.9800,1.5,411,17,371,126,1.0100,0.9900
+1769,1,1,"Jordan Bardella addresses a meeting of National Rally lawmakers and senators in parliament, calling the Mediapart report a total war against the party.",2026-09-29,day,occurred,0.6000,0.6600,1.0,410,17,375,11,1.4300,0.6300
+1767,1,1,Maricarmen Abascal accepts Urbagestión's offer to return to her Madrid apartment at a rent of €533 a month.,2026-09-29,day,occurred,0.0200,0.9800,0.5,413,17,370,11,0.0600,0.9600
+1772,1,1,"A meeting in Abu Dhabi attended by Benjamin Netanyahu, Sheikh Mohammed bin Zayed Al Nahyan and other Arab states, including Saudi representatives, discusses the future role of the UAE in Yemen.",2026-09-27,day,occurred,1.3700,0.4200,2.3,419,17,410,10,2.3900,0.6800
+1773,1,1,"Prince Khalid bin Salman Al Saud, the Saudi defence minister, meets Sheikh Mansour bin Zayed Al Nahyan, the UAE vice-president, in Riyadh to discuss Yemen.",2026-09-29,day,occurred,0.9700,0.2100,2.5,420,17,403,11,2.3300,0.7200
+1774,1,1,"Antarctic sea ice reaches its seasonal peak of 17.59 million square kilometres, about a million square kilometres below the average maximum.",2026-09-14,day,occurred,2.8000,0.0100,2.5,413,17,373,11,3.7600,0.8100
+1782,1,1,Russia strikes two datacentres in Kyiv overnight.,2026-09-29,day,occurred,0.7100,0.5800,2.3,393,17,347,11,2.5200,0.5800
+1783,1,1,Russia strikes a military-linked cargo vessel in the Black Sea overnight.,2026-09-29,day,occurred,2.3400,0.4200,2.7,395,17,354,11,2.8600,0.8800
+1786,1,1,Russia's foreign investment envoy Kirill Dmitriev meets US officials in Washington for talks on US-Russia energy projects and a peaceful resolution to the Russia-Ukraine conflict.,2026-09-28,day,occurred,1.0200,0.1600,3.2,418,17,394,11,3.1200,0.8900
+1787,1,1,Steve Witkoff and Jared Kushner hold discussions with Ukrainian officials in New York City.,2026-09-01,month,occurred,0.7000,0.4300,2.8,401,17,361,11,2.8200,0.8200
+1784,1,1,Russia strikes a vessel with military cargo in the Ukrainian port of Odesa overnight.,2026-09-29,day,occurred,1.9200,0.0700,2.8,398,17,359,11,2.9600,0.9100
+1790,1,1,"A Russian Tu-95 nuclear-capable strategic bomber crashes on a training mission in the Amur region, killing six crew members.",2026-09-29,day,occurred,0.9300,0.7200,1.0,409,17,371,11,2.0400,0.2000
+1785,1,1,"Russian glide bombs strike a school in the northern Ukrainian city of Sumy, killing two people and injuring six.",2026-09-29,day,occurred,0.1100,0.9000,2.5,405,17,365,114,2.4500,0.5200
+1789,1,1,Ukraine receives a NASAMS air defence system developed jointly by the US and Norway as an assistance package.,2026-09-28,day,occurred,1.5000,0.5700,2.8,403,17,362,11,2.9200,0.9000
+1813,1,1,A Chinese volunteer soldier in the unit is killed in a Russian attack.,2026-09-23,day,occurred,1.4900,0.0000,1.5,396,17,353,11,2.8300,0.6900
+1809,1,1,"Typhoon Dujuan causes flooding and landslides in Chiba prefecture, killing eight people and destroying dozens of homes.",2026-09-01,month,occurred,0.0700,0.9400,0.5,410,17,371,11,0.4900,0.5900
+1818,1,1,LabourList launches its polling data on party members at a conference fringe event.,2026-09-29,day,occurred,0.5200,0.5900,0.5,399,17,348,11,0.9800,0.9800
+1817,1,1,"Andy Burnham's father, Roy, dies.",2026-09-01,month,occurred,0.0700,0.9500,0.5,392,17,343,11,0.2600,0.7800
+1820,1,1,Amira Campbell protests outside the conference centre in Liverpool with 50 jobless young people.,2026-09-27,day,occurred,0.0500,0.9800,0.5,401,17,358,10,0.2300,0.8200
+1821,1,1,French police detain more than 400 people after teenagers blockade schools across France.,2026-09-29,day,occurred,0.9900,0.9800,1.2,400,17,349,11,1.0100,0.9900
+1819,1,1,Police arrest 82 people outside the Labour conference hall for holding Palestine Action signs.,2026-09-01,month,occurred,0.3900,0.6800,1.2,399,17,357,80,1.0900,0.8200
+1826,1,1,"A North Korean landmine blast injures three South Korean soldiers, including a battalion commander and an engineer, during a search operation south of the border.",2026-09-21,day,occurred,0.9500,0.2300,2.3,414,17,371,11,2.1800,0.7400
+1822,1,1,The US Supreme Court rules that the Trump administration can resume deporting immigrants to third countries.,2026-09-29,day,occurred,2.0400,0.2100,2.7,401,17,358,151,2.6000,0.6600
+1824,1,1,The Ukrainian government introduces a new two-tier air raid warning system designed to keep businesses operating.,2026-09-01,month,occurred,1.0000,1.0000,1.0,400,17,360,38,1.1600,0.8700
+1842,1,1,"The District real-estate trade show and summit gets under way in Madrid, attracting up to 15,000 people.",2026-09-01,month,occurred,0.3100,0.7500,0.5,409,17,360,11,1.1600,0.2700
+1845,1,1,Dozens of organisations in Europe launch the European Citizens' Initiative calling for EU-level measures to protect tenants.,2026-09-01,month,occurred,1.9200,0.1200,2.0,403,17,367,9,2.3600,0.6900
+1843,1,1,Housing campaigners from 140 organisations hold a counter-summit in Madrid against housing as a financial asset.,2026-09-01,month,occurred,0.7500,0.3700,1.5,410,17,363,11,2.7800,0.7700
+1848,1,1,Three men posing as police officers allegedly gang-raped a 17-year-old in a public park close to Delhi University.,2026-09-01,month,occurred,0.2300,0.8200,0.5,408,17,363,11,0.8000,0.7700
+1846,1,1,The Spanish government approves two housing decrees including a ban on evictions until 2030.,2026-09-01,month,occurred,1.0000,1.0000,1.2,405,17,353,11,1.0300,0.9800
+1844,1,1,Campaigners at the Madrid counter-summit launch a pan-European alliance demanding indefinite rental contracts and rent control.,2026-09-01,month,occurred,1.5700,0.0000,1.5,406,17,369,115,2.1200,0.9000
+1852,1,1,Hundreds of women march from Delhi University campus gates into the streets of Delhi in a 'smash the patriarchy' protest.,2026-09-30,day,occurred,0.0600,0.9700,0.5,409,17,369,11,0.6200,0.5800
+1849,1,1,"Men allegedly gang-raped and murdered a 17-year-old in Delhi's Swaroop Nagar neighbourhood after she went to meet friends, and her body was dumped in a field.",2026-09-01,month,occurred,0.2200,0.8200,0.5,420,17,389,11,1.1700,0.6700
+1858,1,1,Israeli authorities arrest the alleged assailant after flight FZ 1073 lands in Saudi Arabia.,2026-09-30,day,occurred,1.0900,0.4300,1.5,406,17,365,11,2.0900,0.7200
+1859,1,1,"More than 100 militant settlers overwhelm Israeli security forces and attack a Palestinian family trying to return to their homes in Jalud, West Bank.",2026-09-29,day,occurred,0.1500,0.8700,2.5,412,17,377,11,2.2000,0.6400
+1855,1,1,"Flight FZ 1073 abruptly descends from about 34,000ft to 17,000ft in less than two minutes.",2026-09-30,day,occurred,0.3100,0.7600,1.2,418,17,365,98,0.5600,0.5500
+1856,1,1,"Flight FZ 1073 sends emergency transponder squawk codes, including emergency and hijack signals, minutes after its sudden descent.",2026-09-30,day,occurred,0.5900,0.5200,2.0,411,17,372,128,1.3700,0.3700
+1861,1,1,A US Senate bill demanding a human rights report on Israel's occupation of the West Bank is narrowly defeated.,2026-09-29,day,occurred,0.9200,0.5900,2.2,403,17,364,104,2.7200,0.7600
+1860,1,1,The Netherlands' ban on imports of settlement goods comes into force.,2026-09-01,month,occurred,1.1800,0.8400,1.5,395,17,349,142,1.6100,0.4900
+1857,1,1,Flydubai crew travelling as passengers take control of flight FZ 1073 and land the aircraft safely at Tabuk airport in Saudi Arabia.,2026-09-30,day,occurred,0.2800,0.7900,1.5,413,17,379,159,0.8500,0.3000
+1864,1,1,The Israeli high court orders the Israeli state to evict settlers and secure the Tubasi family's return.,2026-09-01,month,occurred,0.5000,0.5900,1.5,403,17,360,159,1.9800,0.6100
+1865,1,1,Donald Trump speaks by phone with Benjamin Netanyahu about the incident on the flydubai flight.,2026-09-30,day,occurred,0.9000,0.2400,1.5,400,17,363,176,2.5600,0.6200

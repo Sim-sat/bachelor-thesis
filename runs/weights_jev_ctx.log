@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 165/199 [00:00<00:00, 1629.34it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1649.23it/s]
+664 Septembergruppen, 0 fertig, 664 offen
+100/664
+200/664
+300/664
+400/664
+500/664
+600/664
+fertig: 664 Gruppen, Tokens {'jev_in': 374402, 'jev_out': 11288}

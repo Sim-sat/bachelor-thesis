@@ -1,0 +1,15 @@
+{
+  "source": "runs/2026-12-10_weights/weights.csv",
+  "jev_model": "jev-latest",
+  "filter": "date startswith 2026-09",
+  "jev_question": {
+    "instructions": "How far-reaching are the concrete consequences of this news event? Judge what actually happened or was decided, not how important the topic sounds. Meetings, statements and anniversaries only count by what they changed.",
+    "criteria": [
+      "Local: consequences only for a city or region",
+      "National: consequences for one country",
+      "Regional: consequences for several neighbouring countries",
+      "International: consequences for many countries or major powers",
+      "Global: worldwide consequences for a large part of the world's population"
+    ]
+  }
+}
